@@ -54,6 +54,7 @@ export interface Hero {
   explorationDamage?: number; // damage in Exploration
   bestMarches?: string[]; // best 3-hero marches descriptions
   troopMix?: { infantry: number; lancer: number; marksman: number }; // %
+  economicTips?: { priority: string; march: string }; // نصائح أبطال الاقتصاد والجمع
 }
 
 export interface Generation {

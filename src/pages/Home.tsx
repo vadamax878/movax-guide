@@ -1,47 +1,10 @@
 import { Link } from 'react-router-dom';
+import Layout from '../components/layout/Layout';
 
 export default function Home() {
   return (
-    <div className="min-h-screen flex flex-col" dir="rtl">
-      <header className="border-b border-white/5 bg-[#050505]/80 backdrop-blur-sm sticky top-0 z-40">
-        <div className="container mx-auto px-4 md:px-8 h-16 md:h-20 flex items-center justify-between">
-          <Link
-            to="/"
-            className="font-heading font-bold text-2xl md:text-3xl text-white tracking-tight flex items-center gap-2"
-          >
-            <span className="text-amber-500">MOVAX</span> GUIDE
-          </Link>
-          <nav className="hidden md:flex items-center gap-1 md:gap-6 text-right">
-            <Link
-              to="/heroes"
-              className="text-sm md:text-base font-medium text-white/60 hover:text-white transition-colors"
-            >
-              الأبطال
-            </Link>
-            <Link
-              to="/generations"
-              className="text-sm md:text-base font-medium text-white/60 hover:text-white transition-colors"
-            >
-              الأجيال
-            </Link>
-            <Link
-              to="/events"
-              className="text-sm md:text-base font-medium text-white/60 hover:text-white transition-colors"
-            >
-              الفعاليات
-            </Link>
-            <Link
-              to="/about-ratings"
-              className="text-sm md:text-base font-medium text-white/60 hover:text-white transition-colors"
-            >
-              حول التقييم
-            </Link>
-          </nav>
-        </div>
-      </header>
-
-      <main className="flex-1 container mx-auto px-4 md:px-8 py-12 md:py-24">
-        <section className="glass-3d p-8 md:p-16 rounded-[30px] mb-16 md:mb-24 text-center">
+    <Layout>
+      <section className="glass-3d p-8 md:p-16 rounded-[30px] mb-16 md:mb-24 text-center">
           <h1 className="font-heading font-bold text-4xl md:text-6xl gold-text mb-6 tracking-tight">
             موسوعة Whiteout Survival
           </h1>
@@ -87,15 +50,6 @@ export default function Home() {
             </p>
           </div>
         </section>
-      </main>
-
-      <footer className="border-t border-white/5 bg-[#050505] py-10 mt-auto">
-        <div className="container mx-auto px-4 md:px-8 text-center">
-          <p className="text-white/40 text-sm font-arabic">
-            MOVAX GUIDE — موسوعة غير رسمية لألعاب Whiteout Survival.
-          </p>
-        </div>
-      </footer>
-    </div>
+      </Layout>
   );
 }

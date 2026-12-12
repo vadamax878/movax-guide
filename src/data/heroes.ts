@@ -311,6 +311,10 @@ export const HEROES: Hero[] = [
     explorationDamage: undefined,
     bestMarches: ['Jeronimo + Molly + Zinman (field march 97)', 'Jeronimo + Molly + Zinman (rally lead 76)', 'Jeronimo + Molly + Zinman (garrison 100)', 'Jeronimo + Molly + Zinman (Bear 100%)'],
     troopMix: { infantry: 50, lancer: 20, marksman: 30 },
+    economicTips: {
+      priority: 'ركّز على مهارات تقليل استهلاك الموارد في البناء.',
+      march: 'مش بطل جمع، ومش محتاج تبعته في مسيرة موارد مخصوصة.',
+    },
   },
   {
     id: 'jasser',
@@ -509,18 +513,18 @@ export const HEROES: Hero[] = [
     howToGet: ['Exploration', 'Lighthouse Intel', 'Hero Recruitment'],
     skills: [
       {
-        name: 'Axe Spin',
-        nameAr: 'دوران الفأس',
-        description: 'Axe spin: Atk 80–110% every 0.5s for 3s (6 hits).',
-        descriptionAr: 'دوران الفأس: ضرر بنسبة 80–110% من الهجوم كل 0.5 ثانية لمدة 3 ثوانٍ (6 ضربات).',
-        type: 'active',
+        name: 'Wood Production',
+        nameAr: 'إنتاج الخشب',
+        description: 'Increases city Wood production.',
+        descriptionAr: 'يزيد إنتاج الخشب في المدينة.',
+        type: 'expedition',
       },
       {
-        name: 'Damage Dealt',
-        nameAr: 'الضرر الموجه',
-        description: '+10–30% damage dealt.',
-        descriptionAr: '+10–30% ضرر موجه.',
-        type: 'passive',
+        name: 'Wood Gathering Speed',
+        nameAr: 'سرعة تجميع الخشب',
+        description: 'Increases Wood gathering speed from the map.',
+        descriptionAr: 'يزيد سرعة تجميع الخشب من الخريطة.',
+        type: 'expedition',
       },
     ],
     exclusiveGear: {
@@ -534,6 +538,10 @@ export const HEROES: Hero[] = [
     explorationDamage: undefined,
     bestMarches: [],
     troopMix: undefined,
+    economicTips: {
+      priority: 'المهارة الثانية أولاً لزيادة سرعة الجمع من الخريطة، ثم المهارة الأولى لزيادة الإنتاج داخل المدينة.',
+      march: 'استخدمه في مسيرات جمع الخشب.',
+    },
   },
   {
     id: 'gina',
@@ -554,31 +562,17 @@ export const HEROES: Hero[] = [
         type: 'active',
       },
       {
-        name: 'Attack Speed',
-        nameAr: 'سرعة الهجوم',
-        description: '+10–30% Attack Speed.',
-        descriptionAr: '+10–30% سرعة هجوم.',
-        type: 'passive',
-      },
-      {
-        name: 'Crit Rate',
-        nameAr: 'معدل الضربات الحرجة',
-        description: '+7–20% Crit Rate.',
-        descriptionAr: '+7–20% معدل الضربات الحرجة.',
-        type: 'passive',
-      },
-      {
         name: 'Stamina Cost',
         nameAr: 'تكلفة التحمل',
-        description: '−10–20% stamina cost.',
-        descriptionAr: '−10–20% تكلفة التحمل.',
+        description: 'Reduces stamina cost when attacking monsters.',
+        descriptionAr: 'يقلل تكلفة التحمل عند مهاجمة الوحوش.',
         type: 'expedition',
       },
       {
         name: 'March Speed',
         nameAr: 'سرعة المسير',
-        description: '+20–100% march speed (no troop combat buff).',
-        descriptionAr: '+20–100% سرعة المسير (بدون بUFF قتال للقوات).',
+        description: 'Increases march speed in the wilderness.',
+        descriptionAr: 'يزيد سرعة المسير في البرية.',
         type: 'expedition',
       },
     ],
@@ -593,6 +587,10 @@ export const HEROES: Hero[] = [
     explorationDamage: undefined,
     bestMarches: [],
     troopMix: undefined,
+    economicTips: {
+      priority: 'طوّر مهارة تقليل استهلاك الطاقة عند مهاجمة الوحوش لأقصى مستوى، ثم مهارة زيادة سرعة المسير في البرية.',
+      march: 'استخدمها في مسيرات صيد الوحوش على الخريطة.',
+    },
   },
   {
     id: 'jessie',
@@ -818,6 +816,10 @@ export const HEROES: Hero[] = [
     explorationDamage: undefined,
     bestMarches: [],
     troopMix: undefined,
+    economicTips: {
+      priority: 'المهارة الثانية أولاً لزيادة سرعة الجمع من الخريطة، ثم المهارة الأولى لزيادة الإنتاج داخل المدينة.',
+      march: 'استخدمه في مسيرات جمع الحديد.',
+    },
   },
   {
     id: 'cloris',
@@ -831,31 +833,17 @@ export const HEROES: Hero[] = [
     howToGet: ['Exploration', 'Lighthouse Intel', 'Hero Recruitment'],
     skills: [
       {
-        name: 'Rain of Arrows',
-        nameAr: 'مطر من السهام',
-        description: 'Launches a hail of arrows, dealing Attack*180/198/216/234/252% Area of Effect Damage around the target.',
-        descriptionAr: 'تطلق زخة من السهام، تسبب ضررًا موجيًا بنسبة 180/198/216/234/252% من الهجوم حول الهدف.',
-        type: 'active',
-      },
-      {
-        name: "Hunter's Mark",
-        nameAr: 'علامة الصياد',
-        description: 'Paints a bullseye on a target, raising damage inflicted on the target by 10/15/20/25/30% for this attack.',
-        descriptionAr: 'ترسم علامة استهداف على هدف، تزيد الضرر الموجه له بنسبة 10/15/20/25/30% لهذه الضربة.',
-        type: 'passive',
-      },
-      {
-        name: 'Top Hunter',
-        nameAr: 'أفضل صياد',
-        description: "Cloris, the tundra's best hunter, has single-handedly raised City Hunter's Hut Output by 5/10/15/20/25%.",
-        descriptionAr: 'كلوريس، أفضل صياد في التندرا، رفعت بمفردها إنتاج كوخ الصياد في المدينة بنسبة 5/10/15/20/25%.',
+        name: 'Meat Production',
+        nameAr: 'إنتاج اللحوم',
+        description: 'Increases city Meat production.',
+        descriptionAr: 'يزيد إنتاج اللحوم في المدينة.',
         type: 'expedition',
       },
       {
-        name: 'Predator',
-        nameAr: 'المفترس',
-        description: "Cloris knows the ecosystem like the back of her hand. +5/10/15/20/25% Meat Gathering Speed on the map.",
-        descriptionAr: 'كلوريس تعرف النظام البيئي معرفة دقيقة. +5/10/15/20/25% سرعة تجميع اللحوم على الخريطة.',
+        name: 'Meat Gathering Speed',
+        nameAr: 'سرعة تجميع اللحوم',
+        description: 'Increases Meat gathering speed from the map.',
+        descriptionAr: 'يزيد سرعة تجميع اللحوم من الخريطة.',
         type: 'expedition',
       },
     ],
@@ -876,6 +864,10 @@ export const HEROES: Hero[] = [
     explorationDamage: undefined,
     bestMarches: [],
     troopMix: undefined,
+    economicTips: {
+      priority: 'المهارة الثانية أولاً لزيادة سرعة الجمع من الخريطة، ثم المهارة الأولى لزيادة الإنتاج داخل المدينة.',
+      march: 'استخدمها في مسيرات جمع اللحوم.',
+    },
   },
   {
     id: 'ling-xue',
@@ -1070,6 +1062,10 @@ export const HEROES: Hero[] = [
     explorationDamage: undefined,
     bestMarches: [],
     troopMix: undefined,
+    economicTips: {
+      priority: 'المهارة الثانية أولاً لزيادة سرعة الجمع من الخريطة، ثم المهارة الأولى لزيادة الإنتاج داخل المدينة.',
+      march: 'استخدمه في مسيرات جمع الفحم.',
+    },
   },
   // ---------- Generation 2 ----------
   {

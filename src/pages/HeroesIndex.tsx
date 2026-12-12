@@ -4,6 +4,7 @@ import { GENERATIONS } from '../data/generations';
 import { RARITIES, TROOP_CLASSES } from '../constants';
 import { TroopClass, Rarity, GenerationNumber, Hero } from '../types';
 import HeroCard from '../components/heroes/HeroCard';
+import Layout from '../components/layout/Layout';
 
 const ALL_GENS: GenerationNumber[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19];
 const ALL_CLASSES: TroopClass[] = ['infantry', 'lancer', 'marksman'];
@@ -32,44 +33,8 @@ export default function HeroesIndex() {
   }, [genFilter, classFilter, rarityFilter, search]);
 
   return (
-    <div className="min-h-screen flex flex-col" dir="rtl">
-      <header className="border-b border-white/5 bg-[#050505]/80 backdrop-blur-sm sticky top-0 z-40">
-        <div className="container mx-auto px-4 md:px-8 h-16 md:h-20 flex items-center justify-between">
-          <div className="font-heading font-bold text-2xl md:text-3xl text-white tracking-tight flex items-center gap-2">
-            <span className="text-amber-500">MOVAX</span> GUIDE
-          </div>
-          <nav className="hidden md:flex items-center gap-1 md:gap-6 text-right">
-            <a
-              href="/"
-              className="text-sm md:text-base font-medium text-white/60 hover:text-white transition-colors"
-            >
-              الرئيسية
-            </a>
-            <a
-              href="/generations"
-              className="text-sm md:text-base font-medium text-white/60 hover:text-white transition-colors"
-            >
-              الأجيال
-            </a>
-            <a
-              href="/events"
-              className="text-sm md:text-base font-medium text-white/60 hover:text-white transition-colors"
-            >
-              الفعاليات
-            </a>
-            <a
-              href="/about-ratings"
-              className="text-sm md:text-base font-medium text-white/60 hover:text-white transition-colors"
-            >
-              حول التقييم
-            </a>
-          </nav>
-        </div>
-      </header>
-
-      <main className="flex-1 container mx-auto px-4 md:px-8 py-10 md:py-16">
-        <BreadcrumbsInline />
-        <div className="mb-8">
+    <Layout>
+      <div className="mb-8">
           <h1 className="font-heading font-bold text-3xl md:text-4xl gold-text mb-2 tracking-tight">
             الأبطال ({filtered.length} من {HEROES.length})
           </h1>
@@ -191,25 +156,6 @@ export default function HeroesIndex() {
             ))}
           </div>
         )}
-      </main>
-
-      <footer className="border-t border-white/5 bg-[#050505] py-8 mt-auto">
-        <div className="container mx-auto px-4 md:px-8 text-center">
-          <p className="text-white/40 text-sm font-arabic">MOVAX GUIDE — موسوعة غير رسمية لألعاب Whiteout Survival.</p>
-        </div>
-      </footer>
-    </div>
-  );
-}
-
-function BreadcrumbsInline() {
-  return (
-    <nav className="container mx-auto px-4 md:px-8 mb-4 flex items-center gap-1 text-white/40 text-xs sm:text-sm font-arabic">
-      <a href="/" className="hover:text-white transition-colors">الرئيسية</a>
-      <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M13 19l-7-7 7-7" />
-      </svg>
-      <span className="text-amber-500 font-medium">الأبطال</span>
-    </nav>
+      </Layout>
   );
 }
