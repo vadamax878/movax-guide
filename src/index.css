@@ -1,0 +1,12 @@
+body {
+  font-family: 'Tajawal', 'Montserrat', sans-serif;
+  background-color: #050505;
+  color: #e5e5e5;
+  overflow-x: hidden;
+}
+.font-arabic {
+  font-family: 'Tajawal', 'Amiri', serif;
+}
+.font-heading {
+  font-family: 'Amiri', 'Montserrat', serif;
+}

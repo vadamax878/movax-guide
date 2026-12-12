@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MOVAX GUIDE | موسوعة لعبة Whiteout Survival</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Montserrat:wght@200;400;600;700;800;900&family=Tajawal:wght@200;300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --gold-primary: #d4af37;
+        --gold-glow: rgba(212, 175, 55, 0.4);
+        --studio-dark: #050505;
+        --glass-bg: rgba(15, 15, 15, 0.6);
+        --neon-blue: #00f3ff;
+        --neon-green: #00ff9d;
+      }
+      body {
+        font-family: 'Tajawal', 'Montserrat', sans-serif;
+        background-color: var(--studio-dark);
+        color: #e5e5e5;
+        overflow-x: hidden;
+      }
+      .font-arabic {
+        font-family: 'Tajawal', 'Amiri', serif;
+      }
+      .font-heading {
+        font-family: 'Amiri', 'Montserrat', serif;
+      }
+      .glass-3d {
+        background: var(--glass-bg);
+        backdrop-filter: blur(25px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow:
+          0 25px 50px -12px rgba(0, 0, 0, 0.5),
+          inset 0 1px 1px rgba(255, 255, 255, 0.1);
+        transform-style: preserve-3d;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+      .glass-3d:hover {
+        transform: translateY(-5px) rotateX(2deg);
+        box-shadow:
+          0 35px 60px -15px rgba(0, 0, 0, 0.6),
+          inset 0 1px 1px rgba(255, 255, 255, 0.15);
+      }
+      .gold-text {
+        background: linear-gradient(135deg, #f1c40f 0%, #d4af37 50%, #9a7b00 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.3));
+      }
+      .gold-bg {
+        background: linear-gradient(135deg, #f1c40f 0%, #d4af37 100%);
+        box-shadow: 0 10px 20px -5px rgba(212, 175, 55, 0.4);
+      }
+      .animate-float-slow { animation: float-alt 8s ease-in-out infinite; }
+      @keyframes float-alt {
+        0%, 100% { transform: translateY(0) rotate(0); }
+        50% { transform: translateY(-15px) rotate(-3deg); }
+      }
+      ::-webkit-scrollbar { width: 8px; }
+      ::-webkit-scrollbar-track { background: #080808; }
+      ::-webkit-scrollbar-thumb {
+        background: #1a1a1a;
+        border-radius: 10px;
+        border: 2px solid #080808;
+      }
+      ::-webkit-scrollbar-thumb:hover { background: #d4af37; }
+    </style>
+    <script type="importmap">
+    {
+      "imports": {
+        "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+        "react/": "https://esm.sh/react@^19.2.3/",
+        "react": "https://esm.sh/react@^19.2.3"
+      }
+    }
+    </script>
+    <link rel="stylesheet" href="/index.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
