@@ -80,7 +80,23 @@ export interface Event {
   rewardsAr: string[];
   strategy: string;
   strategyAr: string;
+  tipsAr: string[]; // نصائح وحيل موجزة بالعربية
   relatedGenerations: GenerationNumber[];
+}
+
+export interface CombatPlan {
+  id: string;
+  slug: string;
+  name: string;
+  nameAr: string;
+  battleType: BattleType; // نوع المعركة التي تنطبق عليها الخطة
+  description: string;
+  descriptionAr: string;
+  recommendedHeroes: string[]; // معرّفات الأبطال الموصى بها
+  troopMix: { infantry: number; lancer: number; marksman: number }; // %
+  tipsAr: string[]; // نصائح الخطة بالعربية
+  formationNotes: string; // ملاحظات التشكيل
+  formationNotesAr: string;
 }
 
 export interface Constants {
