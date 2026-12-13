@@ -19,7 +19,7 @@ export default function HeroCard({ hero }: HeroCardProps) {
       <div className="glass-3d p-4 md:p-6 rounded-[24px] border border-white/5 hover:border-amber-500/30 transition-all hover:-translate-y-1 cursor-pointer">
         <div className="aspect-square w-full rounded-xl overflow-hidden mb-3 relative">
           <img
-            src={hero.image ?? '/images/heroes/placeholder.png'}
+            src={hero.image ?? '/images/heroes/placeholder.svg'}
             alt={hero.name}
             className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
             loading="lazy"

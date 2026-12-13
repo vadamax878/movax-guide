@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#0a0a0a" />
+  <circle cx="200" cy="200" r="160" fill="#6b7280" opacity="0.15" />
+  <circle cx="200" cy="200" r="140" fill="none" stroke="#6b7280" stroke-width="2" stroke-dasharray="40 20" opacity="0.4" />
+  <text x="200" y="170" font-family="'Amiri','Montserrat',sans-serif" font-size="140" font-weight="bold" fill="#6b7280" text-anchor="middle" opacity="0.8">?</text>
+  <text x="200" y="260" font-family="'Tajawal','Montserrat',sans-serif" font-size="24" fill="#e5e5e5" text-anchor="middle" font-weight="600">صورة غير متوفرة</text>
+</svg>

@@ -10,7 +10,7 @@ export const HEROES: Hero[] = [
     generation: 1,
     troopClass: 'infantry',
     rarity: 'mythic',
-    image: '/images/heroes/jeronimo.png',
+    image: '/images/heroes/jeronimo.svg',
     howToGet: ['VIP Packs', 'Hall of Chiefs'],
     skills: [
       {
@@ -86,7 +86,7 @@ export const HEROES: Hero[] = [
     generation: 1,
     troopClass: 'infantry',
     rarity: 'mythic',
-    image: '/images/heroes/natalia.png',
+    image: '/images/heroes/natalia.svg',
     howToGet: ['First Purchase', 'VIP Packs'],
     skills: [
       {
@@ -162,7 +162,7 @@ export const HEROES: Hero[] = [
     generation: 1,
     troopClass: 'lancer',
     rarity: 'mythic',
-    image: '/images/heroes/molly.png',
+    image: '/images/heroes/molly.svg',
     howToGet: [
       '7-Day Sign-in Gift',
       "Molly's Blessing",
@@ -244,7 +244,7 @@ export const HEROES: Hero[] = [
     generation: 1,
     troopClass: 'marksman',
     rarity: 'mythic',
-    image: '/images/heroes/zinman.png',
+    image: '/images/heroes/zinman.svg',
     howToGet: ['Lucky Wheel', 'Daily Deals', 'Mythic General Hero Shards'],
     skills: [
       {
@@ -324,7 +324,7 @@ export const HEROES: Hero[] = [
     generation: 1,
     troopClass: 'marksman',
     rarity: 'epic',
-    image: '/images/heroes/jasser.png',
+    image: '/images/heroes/jasser.svg',
     howToGet: ['Hero Recruitment'],
     skills: [
       {
@@ -387,7 +387,7 @@ export const HEROES: Hero[] = [
     generation: 1,
     troopClass: 'marksman',
     rarity: 'epic',
-    image: '/images/heroes/seo-yoon.png',
+    image: '/images/heroes/seo-yoon.svg',
     howToGet: ['Hero Recruitment'],
     skills: [
       {
@@ -450,7 +450,7 @@ export const HEROES: Hero[] = [
     generation: 1,
     troopClass: 'marksman',
     rarity: 'epic',
-    image: '/images/heroes/bahiti.png',
+    image: '/images/heroes/bahiti.svg',
     howToGet: ['Lighthouse Intel', 'Hero Recruitment', "Hero's Mission"],
     skills: [
       {
@@ -509,7 +509,7 @@ export const HEROES: Hero[] = [
     generation: 1,
     troopClass: 'infantry',
     rarity: 'rare',
-    image: '/images/heroes/eugene.png',
+    image: '/images/heroes/eugene.svg',
     howToGet: ['Exploration', 'Lighthouse Intel', 'Hero Recruitment'],
     skills: [
       {
@@ -551,7 +551,7 @@ export const HEROES: Hero[] = [
     generation: 1,
     troopClass: 'marksman',
     rarity: 'epic',
-    image: '/images/heroes/gina.png',
+    image: '/images/heroes/gina.svg',
     howToGet: ["Gina's Revenge"],
     skills: [
       {
@@ -600,7 +600,7 @@ export const HEROES: Hero[] = [
     generation: 1,
     troopClass: 'lancer',
     rarity: 'epic',
-    image: '/images/heroes/jessie.png',
+    image: '/images/heroes/jessie.svg',
     howToGet: ['Recruit', 'Lighthouse', 'Trials'],
     skills: [
       {
@@ -663,7 +663,7 @@ export const HEROES: Hero[] = [
     generation: 1,
     troopClass: 'lancer',
     rarity: 'epic',
-    image: '/images/heroes/patrick.png',
+    image: '/images/heroes/patrick.svg',
     howToGet: ['Recruit', 'Lighthouse', 'Alliance Championship'],
     skills: [
       {
@@ -725,7 +725,7 @@ export const HEROES: Hero[] = [
     generation: 1,
     troopClass: 'infantry',
     rarity: 'epic',
-    image: '/images/heroes/sergey.png',
+    image: '/images/heroes/sergey.svg',
     howToGet: ['Recruit', 'Lighthouse', 'Exploration'],
     skills: [
       {
@@ -787,7 +787,7 @@ export const HEROES: Hero[] = [
     generation: 1,
     troopClass: 'infantry',
     rarity: 'rare',
-    image: '/images/heroes/smith.png',
+    image: '/images/heroes/smith.svg',
     howToGet: ['Recruit', 'Lighthouse', 'Exploration'],
     skills: [
       {
@@ -829,7 +829,7 @@ export const HEROES: Hero[] = [
     generation: 1,
     troopClass: 'marksman',
     rarity: 'rare',
-    image: '/images/heroes/cloris.png',
+    image: '/images/heroes/cloris.svg',
     howToGet: ['Exploration', 'Lighthouse Intel', 'Hero Recruitment'],
     skills: [
       {
@@ -877,7 +877,7 @@ export const HEROES: Hero[] = [
     generation: 1,
     troopClass: 'lancer',
     rarity: 'epic',
-    image: '/images/heroes/ling-xue.png',
+    image: '/images/heroes/ling-xue.svg',
     howToGet: ['Hero Recruitment'],
     skills: [
       {
@@ -945,7 +945,7 @@ export const HEROES: Hero[] = [
     generation: 1,
     troopClass: 'lancer',
     rarity: 'epic',
-    image: '/images/heroes/lumak-bokan.png',
+    image: '/images/heroes/lumak-bokan.svg',
     howToGet: ['Hero Recruitment'],
     skills: [
       {
@@ -1013,7 +1013,7 @@ export const HEROES: Hero[] = [
     generation: 1,
     troopClass: 'lancer',
     rarity: 'rare',
-    image: '/images/heroes/charlie.png',
+    image: '/images/heroes/charlie.svg',
     howToGet: ['Exploration', 'Lighthouse Intel', 'Hero Recruitment'],
     skills: [
       {
@@ -1076,7 +1076,7 @@ export const HEROES: Hero[] = [
     generation: 2,
     troopClass: 'infantry',
     rarity: 'mythic',
-    image: '/images/heroes/flint.png',
+    image: '/images/heroes/flint.svg',
     howToGet: ['Lucky Wheel'],
     skills: [
       {
@@ -1152,7 +1152,7 @@ export const HEROES: Hero[] = [
     generation: 2,
     troopClass: 'lancer',
     rarity: 'mythic',
-    image: '/images/heroes/philly.png',
+    image: '/images/heroes/philly.svg',
     howToGet: ['King of Icefield', 'State of Power', 'Daily Deals'],
     skills: [
       {
@@ -1218,7 +1218,7 @@ export const HEROES: Hero[] = [
     generation: 2,
     troopClass: 'marksman',
     rarity: 'mythic',
-    image: '/images/heroes/alonso.png',
+    image: '/images/heroes/alonso.svg',
     howToGet: ['Hall of Heroes', 'Daily Deals'],
     skills: [
       {
@@ -1285,7 +1285,7 @@ export const HEROES: Hero[] = [
     generation: 3,
     troopClass: 'infantry',
     rarity: 'mythic',
-    image: '/images/heroes/logan.png',
+    image: '/images/heroes/logan.svg',
     howToGet: ['Hall of Heroes', 'Daily Deals'],
     skills: [
       {
@@ -1351,7 +1351,7 @@ export const HEROES: Hero[] = [
     generation: 3,
     troopClass: 'lancer',
     rarity: 'mythic',
-    image: '/images/heroes/mia.png',
+    image: '/images/heroes/mia.svg',
     howToGet: ['Lucky Wheel', 'Daily Deals'],
     skills: [
       {
@@ -1417,7 +1417,7 @@ export const HEROES: Hero[] = [
     generation: 3,
     troopClass: 'marksman',
     rarity: 'mythic',
-    image: '/images/heroes/greg.png',
+    image: '/images/heroes/greg.svg',
     howToGet: ['King of Icefield', 'State of Power', 'Daily Deals'],
     skills: [
       {
@@ -1484,7 +1484,7 @@ export const HEROES: Hero[] = [
     generation: 4,
     troopClass: 'infantry',
     rarity: 'mythic',
-    image: '/images/heroes/ahmose.png',
+    image: '/images/heroes/ahmose.svg',
     howToGet: ['King of Icefield', 'State of Power', 'Daily Deals'],
     skills: [],
     exclusiveGear: {
@@ -1507,7 +1507,7 @@ export const HEROES: Hero[] = [
     generation: 4,
     troopClass: 'marksman',
     rarity: 'mythic',
-    image: '/images/heroes/lynn.png',
+    image: '/images/heroes/lynn.svg',
     howToGet: ['Lucky Wheel'],
     skills: [],
     exclusiveGear: {
@@ -1530,7 +1530,7 @@ export const HEROES: Hero[] = [
     generation: 4,
     troopClass: 'lancer',
     rarity: 'mythic',
-    image: '/images/heroes/reina.png',
+    image: '/images/heroes/reina.svg',
     howToGet: ['Hall of Heroes', 'Daily Deals'],
     skills: [],
     exclusiveGear: {
@@ -1554,7 +1554,7 @@ export const HEROES: Hero[] = [
     generation: 5,
     troopClass: 'infantry',
     rarity: 'mythic',
-    image: '/images/heroes/hector.png',
+    image: '/images/heroes/hector.svg',
     howToGet: ['Lucky Wheel', 'Hall of Heroes', 'Daily Deals', 'Mythic General Hero Shards'],
     skills: [],
     exclusiveGear: {
@@ -1577,7 +1577,7 @@ export const HEROES: Hero[] = [
     generation: 5,
     troopClass: 'lancer',
     rarity: 'mythic',
-    image: '/images/heroes/norah.png',
+    image: '/images/heroes/norah.svg',
     howToGet: ['King of Icefield', 'State of Power', 'Daily Deals', 'Mythic General Hero Shards'],
     skills: [],
     exclusiveGear: {
@@ -1600,7 +1600,7 @@ export const HEROES: Hero[] = [
     generation: 5,
     troopClass: 'marksman',
     rarity: 'mythic',
-    image: '/images/heroes/gwen.png',
+    image: '/images/heroes/gwen.svg',
     howToGet: ['Hall of Heroes', 'Daily Deals', 'Mythic General Hero Shards'],
     skills: [],
     exclusiveGear: {
@@ -1624,7 +1624,7 @@ export const HEROES: Hero[] = [
     generation: 6,
     troopClass: 'infantry',
     rarity: 'mythic',
-    image: '/images/heroes/wu-ming.png',
+    image: '/images/heroes/wu-ming.svg',
     howToGet: ['Hall of Heroes'],
     skills: [],
     exclusiveGear: {
@@ -1647,7 +1647,7 @@ export const HEROES: Hero[] = [
     generation: 6,
     troopClass: 'lancer',
     rarity: 'mythic',
-    image: '/images/heroes/renee.png',
+    image: '/images/heroes/renee.svg',
     howToGet: ['Lucky Wheel'],
     skills: [],
     exclusiveGear: {
@@ -1670,7 +1670,7 @@ export const HEROES: Hero[] = [
     generation: 6,
     troopClass: 'marksman',
     rarity: 'mythic',
-    image: '/images/heroes/wayne.png',
+    image: '/images/heroes/wayne.svg',
     howToGet: ['Hall of Chiefs', 'King of Icefield', 'State of Power', 'Daily Deals', 'Hero Rally'],
     skills: [],
     exclusiveGear: {
@@ -1694,7 +1694,7 @@ export const HEROES: Hero[] = [
     generation: 7,
     troopClass: 'infantry',
     rarity: 'mythic',
-    image: '/images/heroes/edith.png',
+    image: '/images/heroes/edith.svg',
     howToGet: ['Hall of Chiefs', 'King of Icefield', 'State of Power', 'Daily Deals', 'Hero Rally'],
     skills: [],
     exclusiveGear: {
@@ -1717,7 +1717,7 @@ export const HEROES: Hero[] = [
     generation: 7,
     troopClass: 'lancer',
     rarity: 'mythic',
-    image: '/images/heroes/gordon.png',
+    image: '/images/heroes/gordon.svg',
     howToGet: ['Hall of Heroes'],
     skills: [],
     exclusiveGear: {
@@ -1740,7 +1740,7 @@ export const HEROES: Hero[] = [
     generation: 7,
     troopClass: 'marksman',
     rarity: 'mythic',
-    image: '/images/heroes/bradley.png',
+    image: '/images/heroes/bradley.svg',
     howToGet: ['Lucky Wheel'],
     skills: [],
     exclusiveGear: {
@@ -1764,7 +1764,7 @@ export const HEROES: Hero[] = [
     generation: 8,
     troopClass: 'infantry',
     rarity: 'mythic',
-    image: '/images/heroes/gatot.png',
+    image: '/images/heroes/gatot.svg',
     howToGet: ['Lucky Wheel', 'Mythic General Hero Shards'],
     skills: [],
     exclusiveGear: {
@@ -1787,7 +1787,7 @@ export const HEROES: Hero[] = [
     generation: 8,
     troopClass: 'lancer',
     rarity: 'mythic',
-    image: '/images/heroes/sonya.png',
+    image: '/images/heroes/sonya.svg',
     howToGet: [
       'Hall of Chiefs',
       'King of Icefield',
@@ -1817,7 +1817,7 @@ export const HEROES: Hero[] = [
     generation: 8,
     troopClass: 'marksman',
     rarity: 'mythic',
-    image: '/images/heroes/hendrik.png',
+    image: '/images/heroes/hendrik.svg',
     howToGet: ['Hall of Heroes', 'Mythic General Hero Shards'],
     skills: [],
     exclusiveGear: {
@@ -1841,7 +1841,7 @@ export const HEROES: Hero[] = [
     generation: 9,
     troopClass: 'infantry',
     rarity: 'mythic',
-    image: '/images/heroes/magnus.png',
+    image: '/images/heroes/magnus.svg',
     howToGet: ['Hall of Heroes'],
     skills: [],
     exclusiveGear: {
@@ -1864,7 +1864,7 @@ export const HEROES: Hero[] = [
     generation: 9,
     troopClass: 'lancer',
     rarity: 'mythic',
-    image: '/images/heroes/fred.png',
+    image: '/images/heroes/fred.svg',
     howToGet: ['Lucky Wheel'],
     skills: [],
     exclusiveGear: {
@@ -1887,7 +1887,7 @@ export const HEROES: Hero[] = [
     generation: 9,
     troopClass: 'marksman',
     rarity: 'mythic',
-    image: '/images/heroes/xura.png',
+    image: '/images/heroes/xura.svg',
     howToGet: ['Hall of Chiefs', 'King of Icefield', 'State of Power', 'Daily Deals'],
     skills: [],
     exclusiveGear: {
@@ -1911,7 +1911,7 @@ export const HEROES: Hero[] = [
     generation: 10,
     troopClass: 'infantry',
     rarity: 'mythic',
-    image: '/images/heroes/gregory.png',
+    image: '/images/heroes/gregory.svg',
     howToGet: [
       'Hall of Chiefs',
       'King of Icefield',
@@ -1941,7 +1941,7 @@ export const HEROES: Hero[] = [
     generation: 10,
     troopClass: 'lancer',
     rarity: 'mythic',
-    image: '/images/heroes/freya.png',
+    image: '/images/heroes/freya.svg',
     howToGet: ['Hall of Heroes', 'Mythic General Hero Shards'],
     skills: [],
     exclusiveGear: {
@@ -1964,7 +1964,7 @@ export const HEROES: Hero[] = [
     generation: 10,
     troopClass: 'marksman',
     rarity: 'mythic',
-    image: '/images/heroes/blanchette.png',
+    image: '/images/heroes/blanchette.svg',
     howToGet: ['Lucky Wheel', 'Mythic General Hero Shards'],
     skills: [],
     exclusiveGear: {
@@ -1988,7 +1988,7 @@ export const HEROES: Hero[] = [
     generation: 11,
     troopClass: 'infantry',
     rarity: 'mythic',
-    image: '/images/heroes/eleonora.png',
+    image: '/images/heroes/eleonora.svg',
     howToGet: ['Lucky Wheel', 'Mythic General Hero Shards', 'Foundry Shop'],
     skills: [],
     exclusiveGear: {
@@ -2011,7 +2011,7 @@ export const HEROES: Hero[] = [
     generation: 11,
     troopClass: 'lancer',
     rarity: 'mythic',
-    image: '/images/heroes/lloyd.png',
+    image: '/images/heroes/lloyd.svg',
     howToGet: [
       'Hall of Chiefs',
       'King of Icefield',
@@ -2042,7 +2042,7 @@ export const HEROES: Hero[] = [
     generation: 11,
     troopClass: 'marksman',
     rarity: 'mythic',
-    image: '/images/heroes/rufus.png',
+    image: '/images/heroes/rufus.svg',
     howToGet: ['Hall of Heroes', 'Mythic General Hero Shards', 'Foundry Shop'],
     skills: [],
     exclusiveGear: {
@@ -2066,7 +2066,7 @@ export const HEROES: Hero[] = [
     generation: 12,
     troopClass: 'infantry',
     rarity: 'mythic',
-    image: '/images/heroes/hervor.png',
+    image: '/images/heroes/hervor.svg',
     howToGet: ['Hall of Heroes', 'Mythic General Hero Shards', 'Foundry Shop'],
     skills: [],
     exclusiveGear: {
@@ -2089,7 +2089,7 @@ export const HEROES: Hero[] = [
     generation: 12,
     troopClass: 'lancer',
     rarity: 'mythic',
-    image: '/images/heroes/karol.png',
+    image: '/images/heroes/karol.svg',
     howToGet: ['Lucky Wheel', 'Mythic General Hero Shards', 'Foundry Shop'],
     skills: [],
     exclusiveGear: {
@@ -2112,7 +2112,7 @@ export const HEROES: Hero[] = [
     generation: 12,
     troopClass: 'marksman',
     rarity: 'mythic',
-    image: '/images/heroes/ligeia.png',
+    image: '/images/heroes/ligeia.svg',
     howToGet: [
       'Hall of Chiefs',
       'King of Icefield',
@@ -2144,7 +2144,7 @@ export const HEROES: Hero[] = [
     generation: 13,
     troopClass: 'infantry',
     rarity: 'mythic',
-    image: '/images/heroes/gisela.png',
+    image: '/images/heroes/gisela.svg',
     howToGet: [
       'Hall of Chiefs',
       'King of Icefield',
@@ -2175,7 +2175,7 @@ export const HEROES: Hero[] = [
     generation: 13,
     troopClass: 'lancer',
     rarity: 'mythic',
-    image: '/images/heroes/flora.png',
+    image: '/images/heroes/flora.svg',
     howToGet: ['Hall of Heroes', 'Mythic General Hero Shards', 'Foundry Shop'],
     skills: [],
     exclusiveGear: {
@@ -2198,7 +2198,7 @@ export const HEROES: Hero[] = [
     generation: 13,
     troopClass: 'marksman',
     rarity: 'mythic',
-    image: '/images/heroes/vulcanus.png',
+    image: '/images/heroes/vulcanus.svg',
     howToGet: ['Lucky Wheel', 'Mythic General Hero Shards', 'Foundry Shop'],
     skills: [],
     exclusiveGear: {
@@ -2222,7 +2222,7 @@ export const HEROES: Hero[] = [
     generation: 14,
     troopClass: 'infantry',
     rarity: 'mythic',
-    image: '/images/heroes/elif.png',
+    image: '/images/heroes/elif.svg',
     howToGet: ['Lucky Wheel', 'Mythic General Hero Shards', 'Foundry Shop'],
     skills: [],
     exclusiveGear: {
@@ -2245,7 +2245,7 @@ export const HEROES: Hero[] = [
     generation: 14,
     troopClass: 'lancer',
     rarity: 'mythic',
-    image: '/images/heroes/dominic.png',
+    image: '/images/heroes/dominic.svg',
     howToGet: [
       'Hall of Chiefs',
       'King of Icefield',
@@ -2275,7 +2275,7 @@ export const HEROES: Hero[] = [
     generation: 14,
     troopClass: 'marksman',
     rarity: 'mythic',
-    image: '/images/heroes/cara.png',
+    image: '/images/heroes/cara.svg',
     howToGet: ['Hall of Heroes', 'Mythic General Hero Shards', 'Foundry Shop'],
     skills: [],
     exclusiveGear: {
@@ -2299,7 +2299,7 @@ export const HEROES: Hero[] = [
     generation: 15,
     troopClass: 'infantry',
     rarity: 'mythic',
-    image: '/images/heroes/hank.png',
+    image: '/images/heroes/hank.svg',
     howToGet: ['Hall of Heroes', 'Mythic General Hero Shards', 'Foundry Shop'],
     skills: [],
     exclusiveGear: {
@@ -2322,7 +2322,7 @@ export const HEROES: Hero[] = [
     generation: 15,
     troopClass: 'lancer',
     rarity: 'mythic',
-    image: '/images/heroes/estrella.png',
+    image: '/images/heroes/estrella.svg',
     howToGet: ['Lucky Wheel', 'Mythic General Hero Shards', 'Foundry Shop'],
     skills: [],
     exclusiveGear: {
@@ -2345,7 +2345,7 @@ export const HEROES: Hero[] = [
     generation: 15,
     troopClass: 'marksman',
     rarity: 'mythic',
-    image: '/images/heroes/viveca.png',
+    image: '/images/heroes/viveca.svg',
     howToGet: [
       'Hall of Chiefs',
       'King of Icefield',
@@ -2377,7 +2377,7 @@ export const HEROES: Hero[] = [
     generation: 16,
     troopClass: 'infantry',
     rarity: 'mythic',
-    image: '/images/heroes/seigel.png',
+    image: '/images/heroes/seigel.svg',
     howToGet: [
       'King of Icefield',
       'State of Power',
@@ -2406,7 +2406,7 @@ export const HEROES: Hero[] = [
     generation: 16,
     troopClass: 'lancer',
     rarity: 'mythic',
-    image: '/images/heroes/ursar.png',
+    image: '/images/heroes/ursar.svg',
     howToGet: ['Hall of Heroes', 'Mythic General Hero Shards', 'Foundry Shop'],
     skills: [],
     exclusiveGear: {
@@ -2429,7 +2429,7 @@ export const HEROES: Hero[] = [
     generation: 16,
     troopClass: 'marksman',
     rarity: 'mythic',
-    image: '/images/heroes/aisling.png',
+    image: '/images/heroes/aisling.svg',
     howToGet: ['Lucky Wheel', 'Mythic General Hero Shards', 'Foundry Shop'],
     skills: [],
     exclusiveGear: {
@@ -2453,7 +2453,7 @@ export const HEROES: Hero[] = [
     generation: 17,
     troopClass: 'infantry',
     rarity: 'mythic',
-    image: '/images/heroes/aiden.png',
+    image: '/images/heroes/aiden.svg',
     howToGet: ['Lucky Wheel', 'Mythic General Hero Shards', 'Foundry Shop'],
     skills: [],
     exclusiveGear: {
@@ -2476,7 +2476,7 @@ export const HEROES: Hero[] = [
     generation: 17,
     troopClass: 'lancer',
     rarity: 'mythic',
-    image: '/images/heroes/bertha.png',
+    image: '/images/heroes/bertha.svg',
     howToGet: [
       'King of Icefield',
       'State of Power',
@@ -2506,7 +2506,7 @@ export const HEROES: Hero[] = [
     generation: 17,
     troopClass: 'marksman',
     rarity: 'mythic',
-    image: '/images/heroes/eleanor.png',
+    image: '/images/heroes/eleanor.svg',
     howToGet: ['Hall of Heroes', 'Mythic General Hero Shards', 'Foundry Shop'],
     skills: [],
     exclusiveGear: {
@@ -2530,7 +2530,7 @@ export const HEROES: Hero[] = [
     generation: 18,
     troopClass: 'infantry',
     rarity: 'mythic',
-    image: '/images/heroes/jordan.png',
+    image: '/images/heroes/jordan.svg',
     howToGet: [],
     skills: [],
     exclusiveGear: {
@@ -2553,7 +2553,7 @@ export const HEROES: Hero[] = [
     generation: 18,
     troopClass: 'lancer',
     rarity: 'mythic',
-    image: '/images/heroes/nikola.png',
+    image: '/images/heroes/nikola.svg',
     howToGet: [],
     skills: [],
     exclusiveGear: {
@@ -2576,7 +2576,7 @@ export const HEROES: Hero[] = [
     generation: 18,
     troopClass: 'marksman',
     rarity: 'mythic',
-    image: '/images/heroes/aisha.png',
+    image: '/images/heroes/aisha.svg',
     howToGet: [],
     skills: [],
     exclusiveGear: {
@@ -2600,7 +2600,7 @@ export const HEROES: Hero[] = [
     generation: 19,
     troopClass: 'infantry',
     rarity: 'mythic',
-    image: '/images/heroes/balor.png',
+    image: '/images/heroes/balor.svg',
     howToGet: ['Events'],
     skills: [
       {
@@ -2641,7 +2641,7 @@ export const HEROES: Hero[] = [
     generation: 19,
     troopClass: 'lancer',
     rarity: 'mythic',
-    image: '/images/heroes/luca.png',
+    image: '/images/heroes/luca.svg',
     howToGet: ['Hall of Heroes'],
     skills: [
       {
@@ -2682,7 +2682,7 @@ export const HEROES: Hero[] = [
     generation: 19,
     troopClass: 'marksman',
     rarity: 'mythic',
-    image: '/images/heroes/aurora.png',
+    image: '/images/heroes/aurora.svg',
     howToGet: ['Lucky Wheel'],
     skills: [
       {

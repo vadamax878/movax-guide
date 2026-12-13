@@ -53,7 +53,7 @@ export default function HeroPage() {
             <div className="col-span-1 md:col-span-1">
               <div className="aspect-square w-full rounded-2xl overflow-hidden mb-6 border border-white/10 shadow-2xl">
                 <img
-                  src={hero.image ?? '/images/heroes/placeholder.png'}
+                  src={hero.image ?? '/images/heroes/placeholder.svg'}
                   alt={hero.name}
                   className="w-full h-full object-cover"
                   loading="lazy"
