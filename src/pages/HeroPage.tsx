@@ -3,6 +3,7 @@ import { HERO_BY_SLUG } from '../data/heroes';
 import { RARITIES, TROOP_CLASSES, BATTLE_TYPES } from '../constants';
 import { RatingEntry } from '../types';
 import Layout from '../components/layout/Layout';
+import HeroBadge from '../components/heroes/HeroBadge';
 
 export default function HeroPage() {
   const { slug } = useParams();
@@ -52,12 +53,7 @@ export default function HeroPage() {
           <div className="relative z-10 grid md:grid-cols-3 gap-8 items-start">
             <div className="col-span-1 md:col-span-1">
               <div className="aspect-square w-full rounded-2xl overflow-hidden mb-6 border border-white/10 shadow-2xl">
-                <img
-                  src={hero.image ?? '/images/heroes/placeholder.svg'}
-                  alt={hero.name}
-                  className="w-full h-full object-cover"
-                  loading="lazy"
-                />
+                <HeroBadge hero={hero} />
               </div>
               <div className="flex justify-center gap-3">
                 <span className={`px-3 py-1.5 rounded-full text-xs font-bold ${rarity.color}`}>

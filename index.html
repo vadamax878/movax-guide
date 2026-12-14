@@ -10,17 +10,18 @@
     <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Montserrat:wght@200;400;600;700;800;900&family=Tajawal:wght@200;300;400;500;700&display=swap" rel="stylesheet">
     <style>
       :root {
-        --gold-primary: #d4af37;
-        --gold-glow: rgba(212, 175, 55, 0.4);
-        --studio-dark: #050505;
-        --glass-bg: rgba(15, 15, 15, 0.6);
-        --neon-blue: #00f3ff;
-        --neon-green: #00ff9d;
+        --bg-primary: #080B12;
+        --bg-secondary: #101722;
+        --bg-card: #151F2D;
+        --gold-accent: #D6AE63;
+        --cyan-accent: #55C8D9;
+        --text-primary: #F4F5F7;
+        --text-secondary: #929EAD;
       }
       body {
         font-family: 'Tajawal', 'Montserrat', sans-serif;
-        background-color: var(--studio-dark);
-        color: #e5e5e5;
+        background-color: var(--bg-primary);
+        color: var(--text-primary);
         overflow-x: hidden;
       }
       .font-arabic {
@@ -30,44 +31,61 @@
         font-family: 'Amiri', 'Montserrat', serif;
       }
       .glass-3d {
-        background: var(--glass-bg);
+        background: var(--bg-card);
         backdrop-filter: blur(25px);
-        border: 1px solid rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(214, 174, 99, 0.08);
         box-shadow:
           0 25px 50px -12px rgba(0, 0, 0, 0.5),
-          inset 0 1px 1px rgba(255, 255, 255, 0.1);
+          inset 0 1px 1px rgba(255, 255, 255, 0.05);
         transform-style: preserve-3d;
         transition: transform 0.3s ease, box-shadow 0.3s ease;
       }
       .glass-3d:hover {
-        transform: translateY(-5px) rotateX(2deg);
+        transform: translateY(-5px);
         box-shadow:
           0 35px 60px -15px rgba(0, 0, 0, 0.6),
-          inset 0 1px 1px rgba(255, 255, 255, 0.15);
+          inset 0 1px 1px rgba(214, 174, 99, 0.1);
       }
       .gold-text {
-        background: linear-gradient(135deg, #f1c40f 0%, #d4af37 50%, #9a7b00 100%);
+        background: linear-gradient(135deg, #f1c40f 0%, #D6AE63 100%);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
-        filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.3));
+        filter: drop-shadow(0 0 10px rgba(214, 174, 99, 0.3));
+      }
+      .cyan-text {
+        background: linear-gradient(135deg, #55C8D9 0%, #3aa8c0 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
       }
       .gold-bg {
-        background: linear-gradient(135deg, #f1c40f 0%, #d4af37 100%);
-        box-shadow: 0 10px 20px -5px rgba(212, 175, 55, 0.4);
+        background: linear-gradient(135deg, #D6AE63 0%, #b8924c 100%);
+        box-shadow: 0 10px 20px -5px rgba(214, 174, 99, 0.4);
       }
+      .cyan-bg {
+        background: linear-gradient(135deg, #55C8D9 0%, #3aa8c0 100%);
+        box-shadow: 0 10px 20px -5px rgba(85, 200, 217, 0.4);
+      }
+      .text-gold { color: #D6AE63; }
+      .text-cyan { color: #55C8D9; }
+      .text-primary { color: #F4F5F7; }
+      .text-secondary { color: #929EAD; }
+      .bg-card { background-color: #151F2D; }
+      .bg-secondary { background-color: #101722; }
+      .border-gold { border-color: #D6AE63; }
+      .border-cyan { border-color: #55C8D9; }
       .animate-float-slow { animation: float-alt 8s ease-in-out infinite; }
       @keyframes float-alt {
         0%, 100% { transform: translateY(0) rotate(0); }
         50% { transform: translateY(-15px) rotate(-3deg); }
       }
       ::-webkit-scrollbar { width: 8px; }
-      ::-webkit-scrollbar-track { background: #080808; }
+      ::-webkit-scrollbar-track { background: #080B12; }
       ::-webkit-scrollbar-thumb {
-        background: #1a1a1a;
+        background: #151F2D;
         border-radius: 10px;
-        border: 2px solid #080808;
+        border: 2px solid #080B12;
       }
-      ::-webkit-scrollbar-thumb:hover { background: #d4af37; }
+      ::-webkit-scrollbar-thumb:hover { background: #D6AE63; }
     </style>
     <script type="importmap">
     {

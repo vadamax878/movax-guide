@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import { HEROES_BY_GEN } from '../data/heroes';
 import { GENERATION_BY_ID } from '../data/generations';
-import { Hero } from '../types';
+import { Hero, BattleType } from '../types';
 import HeroCard from '../components/heroes/HeroCard';
 import Layout from '../components/layout/Layout';
 
@@ -256,6 +256,185 @@ export default function GenerationPage() {
         <div className="text-right mt-8 mb-4 text-[10px] text-white/30 font-arabic uppercase tracking-wider">
           لا توجد تقييمات أو تشكيلات غير موثقة.
         </div>
+
+        {num === 1 && (
+          <section className="glass-3d p-6 md:p-10 rounded-[24px] mb-12">
+            <h3 className="text-xs font-bold text-amber-400 uppercase tracking-wider text-right mb-6">
+              دليل الجيل الأول المفصل
+            </h3>
+
+            <div className="mb-8">
+              <h4 className="text-white font-bold text-lg mb-4 text-right">الأبطال حسب الندرة</h4>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                <div className="bg-white/5 p-4 rounded-xl border border-white/10">
+                  <h5 className="text-amber-400 text-sm font-bold mb-3">أسطورية مطلقة</h5>
+                  <ul className="space-y-2 text-white/70 text-xs font-arabic">
+                    <li>جيرونيمو (مشاة) — الأقوى شاملاً: 100 ميدان، 100 قائد رالي، 100 قائد دب، 100 استكشاف</li>
+                    <li>ناتاليا (مشاة) — استكشاف وميدان: 99 استكشاف، 98 ميدان، 98 حامية</li>
+                    <li>مولي (رمح) — دب وانضمام: 100 قائد دب، 100 استكشاف، 97 حامية</li>
+                    <li>زينمان (رماة) — اقتصاد وحامية: 100 قائد حامية، 100 قائد دب، 98 استكشاف</li>
+                  </ul>
+                </div>
+                <div className="bg-white/5 p-4 rounded-xl border border-white/10">
+                  <h5 className="text-purple-400 text-sm font-bold mb-3">أسطورية</h5>
+                  <ul className="space-y-2 text-white/70 text-xs font-arabic">
+                    <li>جاسر (رماة) — انضمام: 100 منضم دب، 97 منضم حامية، 96 منضم رالي</li>
+                    <li>سيو يون (رماة) — انضمام: 100 منضم دب، 97 منضم حامية، 96 منضم رالي</li>
+                    <li>باهيتي (رماة) — قائد رالي من مصدر المنارة أو التجنيد</li>
+                    <li>جيسي (رمح) — انضمام: 100 منضم رالي، 100 منضم حامية، 100 منضم دب</li>
+                    <li>باتريك (رمح) — دعم انضمام: 100 منضم رالي، 100 منضم حامية</li>
+                    <li>سيرغي (مشاة) — دفاع انضمام: 97 منضم رالي، 97 منضم حامية</li>
+                    <li>لينغ شيو (رمح) — استكشاف وميدان: 94 استكشاف، 38 ميدان، 77 قائد دب</li>
+                    <li>لوماك بوكان (رمح) — صيد وميدان: 94 استكشاف، 38 ميدان، 77 قائد دب</li>
+                    <li>جينا (رماة) — اقتصاد طاقة: صيد الوحوش، تقليل استهلاك الطاقة</li>
+                  </ul>
+                </div>
+                <div className="bg-white/5 p-4 rounded-xl border border-white/10">
+                  <h5 className="text-blue-400 text-sm font-bold mb-3">نادرة</h5>
+                  <ul className="space-y-2 text-white/70 text-xs font-arabic">
+                    <li>يوجين (مشاة) — اقتصاد خشب: إنتاج وتجميع الخشب</li>
+                    <li>سميث (مشاة) — اقتصاد حديد: إنتاج وتجميع الحديد</li>
+                    <li>كلوريس (رماة) — اقتصاد لحوم: إنتاج وتجميع اللحوم، 94 استكشاف</li>
+                    <li>تشارلي (رمح) — اقتصاد فحم: إنتاج وتجميع الفحم، 93 استكشاف</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div className="mb-8">
+              <h4 className="text-white font-bold text-lg mb-4 text-right">تقييمات الأبطال (0-100)</h4>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-right border-collapse">
+                  <thead>
+                    <tr className="border-b border-white/10">
+                      <th className="pb-3 text-xs font-bold text-white/60 uppercase">البطل</th>
+                      {GEN1_RATINGS_COLUMNS.map((col) => (
+                        <th key={col.key} className="pb-3 px-2 text-[10px] font-bold text-white/50 uppercase">
+                          {col.labelAr}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody className="text-white/70 text-xs font-arabic">
+                    {heroes.map((hero) => {
+                      const ratingMap: Record<string, number | undefined> = {};
+                      hero.ratings.forEach((r) => {
+                        ratingMap[r.battleType] = r.score;
+                      });
+                      return (
+                        <tr key={hero.id} className="border-b border-white/5 hover:bg-white/3 transition-colors">
+                          <td className="pb-3 font-bold">{hero.name}</td>
+                          {GEN1_RATINGS_COLUMNS.map((col) => {
+                            const score = ratingMap[col.key];
+                            return (
+                              <td key={col.key} className="px-2 text-[10px]">
+                                {score !== undefined ? score.toString() : '—'}
+                              </td>
+                            );
+                          })}
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div className="mb-8">
+              <h4 className="text-white font-bold text-lg mb-4 text-right">أفضل التشكيلات</h4>
+              <ul className="space-y-3 text-white/70 text-sm font-arabic leading-relaxed">
+                <li>جيرونيمو + مولي + زينمان — مسيرة الميدان (97)، قائد الرالي (76)، قائد الحامية (100)، قائد الدب (100)</li>
+                <li>ناتاليا + مولي + زينمان — مسيرة الميدان (97)، قائد الرالي (75)، قائد الحامية (100)، قائد الدب (95)</li>
+                <li>جيرونيمو + لوماك بوكان + زينمان — مسيرة الميدان (47)، قائد الحامية (78)</li>
+                <li>ناتاليا + لينغ شيو + زينمان — قائد الرالي (25)، قائد الحامية (80)</li>
+                <li>جيرونيمو + مولي + زينمان — استكشاف (100)</li>
+              </ul>
+            </div>
+
+            <div className="mb-8">
+              <h4 className="text-white font-bold text-lg mb-4 text-right">أبطال الاقتصاد ومستويات الإنفاق</h4>
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                {GEN1_ECONOMIC_HEROES.map((e) => (
+                  <div key={e.id} className="bg-white/5 p-4 rounded-xl border border-white/10 text-right">
+                    <p className="text-white font-bold mb-1">{e.name}</p>
+                    <p className="text-amber-400 text-xs mb-2">{e.resource}</p>
+                    <p className="text-white/60 text-[11px] leading-relaxed">{e.tip}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="mb-8">
+              <h4 className="text-white font-bold text-lg mb-4 text-right">الاستكشاف والتوقيت</h4>
+              <ul className="space-y-3 text-white/70 text-sm font-arabic leading-relaxed">
+                <li>الجيل الأول يفتح في اليوم 0 (بداية الدولة). لا توجد متطلبات فتح.</li>
+                <li>أفضل أبطال الاستكشاف: جيرونيمو (100)، ناتاليا (99)، مولي (100)، زينمان (98)، كلوريس (94)، لينغ شيو (94)، لوماك بوكان (94)، تشارلي (93).</li>
+                <li>الجيل الثاني يفتح في اليوم 40. أنجز بناء جيرونيمو ومولي وزينمان قبل اليوم 40.</li>
+                <li>تشكيلة الدب المثالية: 10% مشاة، 10% رمح، 80% رماة (أجيال 1، 8، 16، 19).</li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="text-white font-bold text-lg mb-4 text-right">الأسئلة الشائعة</h4>
+              <div className="space-y-4">
+                {GEN1_FAQ.map((faq, i) => (
+                  <div key={i} className="bg-white/5 p-4 rounded-xl border border-white/10 text-right">
+                    <p className="text-amber-400 text-xs font-bold mb-1">{faq.q}</p>
+                    <p className="text-white/70 text-sm font-arabic leading-relaxed">{faq.a}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
       </Layout>
   );
 }
+
+const GEN1_RATINGS_COLUMNS: { key: BattleType; labelAr: string }[] = [
+  { key: 'field_march', labelAr: 'مسيرة الميدان' },
+  { key: 'rally_lead', labelAr: 'قائد الرالي' },
+  { key: 'garrison_lead', labelAr: 'قائد الحامية' },
+  { key: 'bear_leader', labelAr: 'قائد الدب' },
+  { key: 'rally_join', labelAr: 'منضم للرالي' },
+  { key: 'garrison_join', labelAr: 'منضم للحامية' },
+  { key: 'bear_join', labelAr: 'منضم للدب' },
+  { key: 'exploration', labelAr: 'الاستكشاف' },
+  { key: 'arena_attack', labelAr: 'هجوم الساحة' },
+];
+
+const GEN1_ECONOMIC_HEROES = [
+  { id: 'eugene', name: 'يوجين', resource: 'الخشب', tip: 'طوّر المهارة الثانية أولاً لزيادة سرعة الجمع من الخريطة، ثم المهارة الأولى لزيادة الإنتاج داخل المدينة.' },
+  { id: 'smith', name: 'سميث', resource: 'الحديد', tip: 'طوّر المهارة الثانية أولاً لزيادة سرعة الجمع من الخريطة، ثم المهارة الأولى لزيادة الإنتاج داخل المدينة.' },
+  { id: 'cloris', name: 'كلوريس', resource: 'اللحوم', tip: 'طوّر المهارة الثانية أولاً لزيادة سرعة الجمع من الخريطة، ثم المهارة الأولى لزيادة الإنتاج داخل المدينة.' },
+  { id: 'charlie', name: 'تشارلي', resource: 'الفحم', tip: 'طوّر المهارة الثانية أولاً لزيادة سرعة الجمع من الخريطة، ثم المهارة الأولى لزيادة الإنتاج داخل المدينة.' },
+  { id: 'gina', name: 'جينا', resource: 'الطاقة', tip: 'طوّر مهارة تقليل استهلاك الطاقة عند مهاجمة الوحوش لأقصى مستوى، ثم مهارة زيادة سرعة المسير في البرية.' },
+  { id: 'zinman', name: 'زينمان', resource: 'تقليل تكلفة البناء', tip: 'ركّز على مهارات تقليل استهلاك الموارد في البناء. مش بطل جمع، ومش محتاج تبعته في مسيرة موارد مخصوصة.' },
+];
+
+const GEN1_FAQ: { q: string; a: string }[] = [
+  {
+    q: 'من هو أقوى بطل في الجيل الأول؟',
+    a: 'جيرونيمو هو الأقوى بشكل عام: 100 في مسيرة الميدان، قائد الرالي، وقائد الدب، و100 في الاستكشاف.',
+  },
+  {
+    q: 'أي الأبطال مجانيون؟',
+    a: 'مولي من هدايا تسجيل الدخول لمدة 7 أيام، ويمكن الحصول عليها أيضًا من بركة مولي، مخابرات المنارة، التجنيد، وقاعة الأبطال.',
+  },
+  {
+    q: 'أي الأبطال اقتصاديون (لجمع الموارد)?',
+    a: 'يوجين (خشب)، سميث (حديد)، كلوريس (لحوم)، تشارلي (فحم)، جينا (طاقة)، وزينمان (تقليل تكلفة البناء).',
+  },
+  {
+    q: 'ما هي أفضل تشكيلة للميدان؟',
+    a: 'جيرونيمو + مولي + زينمان (تقييم 97 في مسيرة الميدان).',
+  },
+  {
+    q: 'ما هي أفضل تشكيلة للدب؟',
+    a: 'جيرونيمو + مولي + زينمان (تقييم 100 لقائد الدب ومنضم للدب).',
+  },
+  {
+    q: 'متى يجب الترقية لجيل أعلى؟',
+    a: 'الجيل الأول يفتح في اليوم 0 (بداية الدولة). الجيل الثاني يفتح في اليوم 40. ركز على بناء جيرونيمو ومولي وزينمان قبل الانتقال.',
+  },
+];
