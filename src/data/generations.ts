@@ -23,7 +23,7 @@ export const GENERATIONS: Generation[] = [
     topHeroName: 'Jordan',
     topHeroNameAr: 'جوردان',
     topHeroBattleTypes: ['exploration'],
-    description: 'ي öffn في اليوم 1373 من ولاية الحرب.',
+    description: 'يفتح في اليوم 1373 من ولاية الحرب.',
   },
   {
     number: 17,
@@ -35,7 +35,7 @@ export const GENERATIONS: Generation[] = [
     topHeroName: 'Eleanor',
     topHeroNameAr: 'إلينور',
     topHeroBattleTypes: ['exploration', 'field_march', 'rally_lead', 'garrison_lead', 'bear_leader'],
-    description: 'ي öffn في اليوم 1289 من ولاية الحرب.',
+    description: 'يفتح في اليوم 1289 من ولاية الحرب.',
   },
   {
     number: 16,
@@ -47,7 +47,7 @@ export const GENERATIONS: Generation[] = [
     topHeroName: 'Aisling',
     topHeroNameAr: 'أيشلينغ',
     topHeroBattleTypes: ['exploration', 'field_march', 'rally_lead', 'garrison_lead'],
-    description: 'ي öffn في اليوم 1205 من ولاية الحرب.',
+    description: 'يفتح في اليوم 1205 من ولاية الحرب.',
   },
   {
     number: 15,
@@ -59,7 +59,7 @@ export const GENERATIONS: Generation[] = [
     topHeroName: 'Hank',
     topHeroNameAr: 'هانك',
     topHeroBattleTypes: ['exploration', 'field_march', 'garrison_lead'],
-    description: 'ي öffn في اليوم 1121 من ولاية الحرب.',
+    description: 'يفتح في اليوم 1121 من ولاية الحرب.',
   },
   {
     number: 14,
@@ -71,7 +71,7 @@ export const GENERATIONS: Generation[] = [
     topHeroName: 'Cara',
     topHeroNameAr: 'كارا',
     topHeroBattleTypes: ['exploration', 'garrison_lead'],
-    description: 'ي öffn في اليوم 1037 من ولاية الحرب.',
+    description: 'يفتح في اليوم 1037 من ولاية الحرب.',
   },
   {
     number: 13,
@@ -83,7 +83,7 @@ export const GENERATIONS: Generation[] = [
     topHeroName: 'Vulcanus',
     topHeroNameAr: 'فولكانوس',
     topHeroBattleTypes: ['exploration', 'rally_lead'],
-    description: 'ي öffn في اليوم 953 من ولاية الحرب.',
+    description: 'يفتح في اليوم 953 من ولاية الحرب.',
   },
   {
     number: 12,
@@ -95,7 +95,7 @@ export const GENERATIONS: Generation[] = [
     topHeroName: 'Ligeia',
     topHeroNameAr: 'ليجيا',
     topHeroBattleTypes: ['exploration', 'field_march', 'rally_lead', 'garrison_lead', 'bear_leader'],
-    description: 'ي öffn في اليوم 869 من ولاية الحرب.',
+    description: 'يفتح في اليوم 869 من ولاية الحرب.',
   },
   {
     number: 11,
@@ -107,7 +107,7 @@ export const GENERATIONS: Generation[] = [
     topHeroName: 'Rufus',
     topHeroNameAr: 'روفيوس',
     topHeroBattleTypes: ['exploration', 'field_march', 'rally_lead', 'garrison_lead', 'bear_leader'],
-    description: 'ي öffn في اليوم 785 من ولاية الحرب.',
+    description: 'يفتح في اليوم 785 من ولاية الحرب.',
   },
   {
     number: 10,
@@ -119,7 +119,7 @@ export const GENERATIONS: Generation[] = [
     topHeroName: 'Blanchette',
     topHeroNameAr: 'بلانشيت',
     topHeroBattleTypes: ['exploration', 'field_march', 'rally_lead', 'garrison_lead', 'bear_leader'],
-    description: 'ي öffn في اليوم 701 من ولاية الحرب.',
+    description: 'يفتح في اليوم 701 من ولاية الحرب.',
   },
   {
     number: 9,
@@ -131,7 +131,7 @@ export const GENERATIONS: Generation[] = [
     topHeroName: 'Xura',
     topHeroNameAr: 'كسورا',
     topHeroBattleTypes: ['field_march', 'rally_lead', 'garrison_lead', 'bear_leader'],
-    description: 'ي öffn في اليوم 617 من ولاية الحرب.',
+    description: 'يفتح في اليوم 617 من ولاية الحرب.',
   },
   {
     number: 8,
@@ -143,7 +143,7 @@ export const GENERATIONS: Generation[] = [
     topHeroName: 'Hendrik',
     topHeroNameAr: 'هيندريك',
     topHeroBattleTypes: ['exploration', 'field_march', 'rally_lead', 'garrison_lead', 'bear_leader'],
-    description: 'ي öffn في اليوم 533 من ولاية الحرب.',
+    description: 'يفتح في اليوم 533 من ولاية الحرب.',
   },
   {
     number: 7,
@@ -155,7 +155,7 @@ export const GENERATIONS: Generation[] = [
     topHeroName: 'Bradley',
     topHeroNameAr: 'برادلي',
     topHeroBattleTypes: ['exploration', 'garrison_lead', 'bear_leader'],
-    description: 'ي öffn في اليوم 449 من ولاية الحرب.',
+    description: 'يفتح في اليوم 449 من ولاية الحرب.',
   },
   {
     number: 6,
@@ -167,7 +167,7 @@ export const GENERATIONS: Generation[] = [
     topHeroName: 'Wayne',
     topHeroNameAr: 'واين',
     topHeroBattleTypes: ['exploration', 'field_march', 'garrison_lead', 'bear_leader'],
-    description: 'ي öffn في اليوم 365 من ولاية الحرب.',
+    description: 'يفتح في اليوم 365 من ولاية الحرب.',
   },
   {
     number: 5,
@@ -179,7 +179,7 @@ export const GENERATIONS: Generation[] = [
     topHeroName: 'Gwen',
     topHeroNameAr: 'غوين',
     topHeroBattleTypes: ['exploration', 'rally_lead', 'bear_leader'],
-    description: 'ي öffn في اليوم 281 من ولاية الحرب.',
+    description: 'يفتح في اليوم 281 من ولاية الحرب.',
   },
   {
     number: 4,
@@ -191,7 +191,7 @@ export const GENERATIONS: Generation[] = [
     topHeroName: 'Ahmose',
     topHeroNameAr: 'أحمس',
     topHeroBattleTypes: ['exploration', 'field_march', 'rally_lead', 'garrison_lead'],
-    description: 'ي öffn في اليوم 197 من ولاية الحرب.',
+    description: 'يفتح في اليوم 197 من ولاية الحرب.',
   },
   {
     number: 3,
@@ -203,7 +203,7 @@ export const GENERATIONS: Generation[] = [
     topHeroName: 'Logan',
     topHeroNameAr: 'لوغان',
     topHeroBattleTypes: ['exploration', 'field_march', 'rally_lead', 'garrison_lead'],
-    description: 'ي öffn في اليوم 113 من ولاية الحرب.',
+    description: 'يفتح في اليوم 113 من ولاية الحرب. يضم Logan و Mia و Greg - أبطال من الجيل الثالث.',
   },
   {
     number: 2,
@@ -215,7 +215,7 @@ export const GENERATIONS: Generation[] = [
     topHeroName: 'Flint',
     topHeroNameAr: 'فلينت',
     topHeroBattleTypes: ['field_march', 'rally_lead', 'garrison_lead'],
-    description: 'ي öffn في اليوم 40 من ولاية الحرب.',
+    description: 'يفتح في اليوم 40 من ولاية الحرب. يضم Flint و Philly و Alonso - أبطال أسطورية قويون للمعارك الميدانية والهجمات الجماعية.',
   },
   {
     number: 1,
@@ -230,7 +230,7 @@ export const GENERATIONS: Generation[] = [
     topHeroName: 'Jeronimo',
     topHeroNameAr: 'جيرونيمو',
     topHeroBattleTypes: ['field_march', 'arena_attack', 'bear_leader'],
-    description: 'الجيل الابتدائي عند بدء الدولة. يضم 17 بطلاً (نادرة، أسطورية، وأسطورية مطلقة).',
+    description: 'الجيل الابتدائي عند بدء الدولة. يضم 17 بطلاً (نادرة، أسطورية، وأسطورية مطلقة). أبطاله Jeronimo و Zinman و Molly هم من أقوى الأبطال في المراحل المبكرة.',
   },
 ];
 

@@ -22,7 +22,6 @@ export default function HeroCard({ hero }: HeroCardProps) {
             src={hero.image ?? '/images/heroes/placeholder.svg'}
             alt={hero.name}
             className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
-            loading="lazy"
           />
           <div className="absolute top-2 left-2 flex gap-1">
             <span className={`px-2 py-1 rounded text-[10px] font-bold ${rarity.color}`}>{rarity.labelAr}</span>

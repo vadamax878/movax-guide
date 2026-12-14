@@ -4,7 +4,7 @@ import GenerationCard from '../components/generations/GenerationCard';
 import Layout from '../components/layout/Layout';
 
 export default function GenerationsIndex() {
-  const sorted = [...GENERATIONS].sort((a, b) => b.number - a.number);
+  const sorted = [...GENERATIONS].sort((a, b) => a.number - b.number);
 
   return (
     <Layout>
