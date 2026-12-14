@@ -203,7 +203,7 @@ export const GENERATIONS: Generation[] = [
     topHeroName: 'Logan',
     topHeroNameAr: 'لوغان',
     topHeroBattleTypes: ['exploration', 'field_march', 'rally_lead', 'garrison_lead'],
-    description: 'يفتح في اليوم 113 من ولاية الحرب. يضم Logan و Mia و Greg - أبطال من الجيل الثالث.',
+    description: 'يفتح في اليوم 113 من ولاية الحرب. يضم Logan و Mia و Greg - أبطال من الجيل الثالث. Logan هو #1 أو متساوي #1 في الاستكشاف، المعارك الميدانية، قيادة الهجوم الجماعي، وقيادة الحامية.',
   },
   {
     number: 2,
@@ -215,7 +215,7 @@ export const GENERATIONS: Generation[] = [
     topHeroName: 'Flint',
     topHeroNameAr: 'فلينت',
     topHeroBattleTypes: ['field_march', 'rally_lead', 'garrison_lead'],
-    description: 'يفتح في اليوم 40 من ولاية الحرب. يضم Flint و Philly و Alonso - أبطال أسطورية قويون للمعارك الميدانية والهجمات الجماعية.',
+    description: 'يفتح في اليوم 40 من ولاية الحرب. يضم Flint و Philly و Alonso - أبطال أسطورية قويون للمعارك الميدانية والهجمات الجماعية. Flint هو #1 أو متساوي #1 في المعارك الميدانية، قيادة الهجوم الجماعي، وقيادة الحامية.',
   },
   {
     number: 1,
@@ -230,7 +230,7 @@ export const GENERATIONS: Generation[] = [
     topHeroName: 'Jeronimo',
     topHeroNameAr: 'جيرونيمو',
     topHeroBattleTypes: ['field_march', 'arena_attack', 'bear_leader'],
-    description: 'الجيل الابتدائي عند بدء الدولة. يضم 17 بطلاً (نادرة، أسطورية، وأسطورية مطلقة). أبطاله Jeronimo و Zinman و Molly هم من أقوى الأبطال في المراحل المبكرة.',
+    description: 'الجيل الابتدائي عند بدء الدولة. يضم 17 بطلاً (نادرة، أسطورية، وأسطورية مطلقة). أبطاله Jeronimo و Zinman و Molly هم من أقوى الأبطال في المراحل المبكرة. Jeronimo هو الأقوى بشكل عام: #1 في المعارك الميدانية وهجوم الساحة، ويقود أفضل فريق لصيد الدب.',
   },
 ];
 

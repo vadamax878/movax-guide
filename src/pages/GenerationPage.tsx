@@ -5,6 +5,130 @@ import { Hero } from '../types';
 import HeroCard from '../components/heroes/HeroCard';
 import Layout from '../components/layout/Layout';
 
+const GEN_HERO_NOTES: Record<number, Record<string, { role: string; bestUse: string; tip: string }>> = {
+  1: {
+    jeronimo: {
+      role: 'أقوى بطل شامل',
+      bestUse: 'المعارك الميدانية، هجوم الساحة، قيادة صيد الدب',
+      tip: 'بنيّه أولاً، فهو يتصدر معظم أنواع المعارك في الجيل الأول.',
+    },
+    zinman: {
+      role: 'دعم واقتصاد',
+      bestUse: 'قيادة الحامية، دعم الهجوم الجماعي، تقليل تكلفة البناء',
+      tip: 'مهاراته تقلل استهلاك الموارد في البناء وتزيد سرعة الجمع.',
+    },
+    molly: {
+      role: 'دعم وصيد الدب',
+      bestUse: 'انضمام للهجمات الجماعية، قيادة صيد الدب',
+      tip: 'مجانية من هدايا تسجيل الدخول لمدة 7 أيام.',
+    },
+    natalia: {
+      role: 'مشاة أسطورية',
+      bestUse: 'المعارك الميدانية، استكشاف',
+      tip: 'تفتح عبر الشراء الأول أو حزم VIP.',
+    },
+    jasser: {
+      role: 'رماة أسطوري',
+      bestUse: 'انضمام للهجمات الجماعية والحصون',
+      tip: 'ي obtuvo من التجنيد.',
+    },
+    'seo-yoon': {
+      role: 'رماة أسطوري',
+      bestUse: 'انضمام للهجمات الجماعية والحصون',
+      tip: 'يزيد سرعة الشفاء للمدينة.',
+    },
+    bahiti: {
+      role: 'رماة أسطوري',
+      bestUse: 'قيادة هجوم جماعي',
+      tip: 'من مصدر منارة الضوء أو التجنيد.',
+    },
+    eugene: {
+      role: 'اقتصاد - خشب',
+      bestUse: 'مسيرات جمع الخشب',
+      tip: 'طوّر المهارة الثانية أولاً لزيادة سرعة الجمع.',
+    },
+    gina: {
+      role: 'اقتصاد - طاقة',
+      bestUse: 'مسيرات صيد الوحوش',
+      tip: 'تقليل استهلاك الطاقة عند مهاجمة الوحوش.',
+    },
+    jessie: {
+      role: 'رماح أسطوري',
+      bestUse: 'انضمام للهجمات الجماعية والحصون وصيد الدب',
+      tip: 'جميع مهارات الانضمام عند 100.',
+    },
+    patrick: {
+      role: 'رماح أسطوري',
+      bestUse: 'انضمام للهجمات الجماعية والحصون',
+      tip: 'داعم شفاء للحشود.',
+    },
+    sergey: {
+      role: 'مشاة أسطوري',
+      bestUse: 'انضمام للهجمات الجماعية والحصون',
+      tip: 'داعم دفاعي للحشود.',
+    },
+    smith: {
+      role: 'اقتصاد - حديد',
+      bestUse: 'مسيرات جمع الحديد',
+      tip: 'طوّر المهارة الثانية أولاً لزيادة سرعة الجمع.',
+    },
+    cloris: {
+      role: 'اقتصاد - لحم',
+      bestUse: 'مسيرات جمع اللحوم',
+      tip: 'طوّر المهارة الثانية أولاً لزيادة سرعة الجمع.',
+    },
+    'ling-xue': {
+      role: 'رماح أسطوري',
+      bestUse: 'المعارك الميدانية، قيادة الحامية',
+      tip: 'تقليل هجوم القوات المعادية.',
+    },
+    'lumak-bokan': {
+      role: 'رماح أسطوري',
+      bestUse: 'المعارك الميدانية، صيد الوحوش',
+      tip: 'يزيد سرعة مسير الصيد.',
+    },
+    charlie: {
+      role: 'اقتصاد - فحم',
+      bestUse: 'مسيرات جمع الفحم',
+      tip: 'طوّر المهارة الثانية أولاً لزيادة سرعة الجمع.',
+    },
+  },
+  2: {
+    flint: {
+      role: 'أقوى بطل في الجيل الثاني',
+      bestUse: 'المعارك الميدانية، قيادة الهجوم الجماعي، قيادة الحامية',
+      tip: '#1 أو متساوي #1 في Field march و Rally lead و Garrison lead.',
+    },
+    alonso: {
+      role: 'رماة أسطوري',
+      bestUse: 'المعارك الميدانية، قيادة الهجوم الجماعي',
+      tip: 'دعم قوي لرماة الجيل الثاني.',
+    },
+    philly: {
+      role: 'داعم طبي',
+      bestUse: 'دعم الهجمات الجماعية والحصون',
+      tip: 'يعيد صحة الأبطال والمسيرات.',
+    },
+  },
+  3: {
+    logan: {
+      role: 'أقوى بطل في الجيل الثالث',
+      bestUse: 'الاستكشاف، المعارك الميدانية، قيادة الهجوم الجماعي، قيادة الحامية',
+      tip: '#1 أو متساوي #1 في Exploration و Field march و Rally lead و Garrison lead.',
+    },
+    mia: {
+      role: 'رماة',
+      bestUse: 'دعم المعارك',
+      tip: 'بطل من الجيل الثالث.',
+    },
+    greg: {
+      role: 'رماح',
+      bestUse: 'دعم المعارك',
+      tip: 'بطل من الجيل الثالث.',
+    },
+  },
+};
+
 export default function GenerationPage() {
   const { gen } = useParams();
   const num = gen ? parseInt(gen.replace('gen-', ''), 10) : NaN;
@@ -32,6 +156,7 @@ export default function GenerationPage() {
   }
 
   const heroes: Hero[] = HEROES_BY_GEN.get(num as never) ?? [];
+  const heroNotes = GEN_HERO_NOTES[num] ?? {};
 
   return (
     <Layout>
@@ -78,11 +203,23 @@ export default function GenerationPage() {
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-5 md:gap-7">
             {heroes.length > 0 ? (
-              heroes.map((hero) => (
-                <Link key={hero.id} to={`/heroes/${hero.slug}`}>
-                  <HeroCard hero={hero} />
-                </Link>
-              ))
+              heroes.map((hero) => {
+                const note = heroNotes[hero.id];
+                return (
+                  <Link key={hero.id} to={`/heroes/${hero.slug}`} className="group block">
+                    <HeroCard hero={hero} />
+                    {note && (
+                      <div className="mt-3 p-3 rounded-xl bg-white/5 border border-white/10 text-right">
+                        <p className="text-white/70 text-xs font-arabic leading-relaxed">
+                          <span className="text-amber-400 font-bold block mb-1">{note.role}</span>
+                          {note.bestUse}
+                        </p>
+                        <p className="text-white/50 text-[10px] mt-2 font-arabic">{note.tip}</p>
+                      </div>
+                    )}
+                  </Link>
+                );
+              })
             ) : (
               <div className="col-span-full text-center py-10 border border-dashed border-white/10 rounded-xl bg-white/5">
                 <p className="text-white/50 text-sm font-arabic">لا توجد أبطال مسجلة لهذا الجيل.</p>
@@ -95,10 +232,24 @@ export default function GenerationPage() {
           <h3 className="text-xs font-bold text-amber-400 uppercase tracking-wider text-right mb-4">
             من تبني أولاً؟
           </h3>
-          <div className="text-center py-10 border border-dashed border-white/10 rounded-xl bg-white/5">
-            <p className="text-white/50 text-sm font-arabic">
-              لا تتوفر توصيات بناء موثقة لهذا الجيل من المصدر المرجعي (wosunraveled.com).
-            </p>
+          <div className="bg-white/5 p-6 rounded-xl border border-white/10">
+            <ul className="space-y-3 text-white/70 text-sm font-arabic leading-relaxed">
+              {generation.strongestFirst.map((heroId, i) => {
+                const hero = heroes.find((h) => h.id === heroId);
+                const note = heroNotes[heroId];
+                return (
+                  <li key={heroId} className="flex items-start gap-3">
+                    <span className="text-amber-500 font-bold">#{i + 1}</span>
+                    <div>
+                      <p className="text-white font-bold">{hero?.nameAr || heroId}</p>
+                      {note && (
+                        <p className="text-white/60 text-xs">{note.bestUse}</p>
+                      )}
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         </section>
 
