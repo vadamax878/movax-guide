@@ -159,9 +159,9 @@ export default function HeroPage() {
             </div>
           ) : (
             <div className="text-center py-10 border border-dashed border-white/10 rounded-xl bg-white/5">
-              <p className="text-white/50 text-sm font-arabic">
-                لا تتوفر تقييمات رقمية موثقة لهذا البطل من المصدر المرجعي (wosunraveled.com).
-              </p>
+                <p className="text-white/50 text-sm font-arabic">
+                  لا تتوفر تقييمات رقمية موثقة لهذا البطل.
+                </p>
             </div>
           )}
         </section>
@@ -192,9 +192,9 @@ export default function HeroPage() {
             </ul>
           ) : (
             <div className="text-center py-8 border border-dashed border-white/10 rounded-xl bg-white/5">
-              <p className="text-white/50 text-sm font-arabic">
-                لا تتوفر بيانات عن أفضل المسيرات لهذا البطل من المصدر المرجعي.
-              </p>
+                <p className="text-white/50 text-sm font-arabic">
+                  لا تتوفر بيانات عن أفضل المسيرات لهذا البطل.
+                </p>
             </div>
           )}
         </section>
@@ -221,7 +221,7 @@ export default function HeroPage() {
         ) : null}
 
         <div className="text-right mt-8 mb-4 text-[10px] text-white/30 font-arabic uppercase tracking-wider">
-          مصدر البيانات: wosunraveled.com — يتم تحديث البيانات عند إصدار أجيال جديدة أو تعديلات توازن اللعبة.
+          لا توجد تقييمات أو تشكيلات غير موثقة.
         </div>
       </Layout>
   );

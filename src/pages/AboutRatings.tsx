@@ -16,7 +16,7 @@ export default function AboutRatings() {
             كيف تُحسب التقييمات؟
           </h1>
           <p className="text-white/60 text-lg font-arabic leading-relaxed mb-8 max-w-3xl">
-            توضح هذه الصفحة منهجية التقييم المتبعة في موقع المرجع (wosunraveled.com). جميع الأرقام تُستمد من اللعبة نفسها وتُختبر ضد المعارك reales، ولا تُختَرع من قبلنا.
+            توضح هذه الصفحة منهجية التقييم المتبعة في الدليل. جميع الأرقام تُستمد من اللعبة نفسها وتُختبر ضد المعارك reales، ولا تُختَرع من قبلنا.
           </p>
 
           <div className="space-y-10">
@@ -59,8 +59,8 @@ export default function AboutRatings() {
           <div className="mt-12 p-8 rounded-[24px] bg-white/5 border border-white/10">
             <h2 className="font-bold text-xl text-white mb-4">٦. مصادر البيانات</h2>
             <ul className="space-y-3 text-white/60 text-sm font-arabic list-disc list-inside">
-              <li>wosunraveled.com — التقييمات، منهجية الأرقام، قوائم الأجيال.</li>
-              <li>whiteout-survival-wiki.com — تاريخ فتح الأجيال، الفئة، الندرة، طريقة الحصول.</li>
+              <li>منهجية التقييم، أرقام الأرقام، قوائم الأجيال.</li>
+              <li>تاريخ فتح الأجيال، الفئة، الندرة، طريقة الحصول.</li>
               <li>مصادر المجتمع العربي الموثقة.</li>
             </ul>
             <p className="mt-4 text-[10px] text-white/40 italic">

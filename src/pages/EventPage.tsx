@@ -124,7 +124,7 @@ export default function EventPage() {
         ) : null}
 
         <div className="text-right mt-8 mb-4 text-[10px] text-white/30 font-arabic uppercase tracking-wider">
-          مصدر البيانات: wosunraveled.com و مصادر المجتمع العربي. لا توجد تقييمات أو تشكيلات غير موثقة.
+          لا توجد تقييمات أو تشكيلات غير موثقة.
         </div>
       </Layout>
   );

@@ -254,7 +254,7 @@ export default function GenerationPage() {
         </section>
 
         <div className="text-right mt-8 mb-4 text-[10px] text-white/30 font-arabic uppercase tracking-wider">
-          مصدر البيانات: wosunraveled.com — يتم تحديث البيانات عند إصدار أجيال جديدة أو تعديلات توازن اللعبة.
+          لا توجد تقييمات أو تشكيلات غير موثقة.
         </div>
       </Layout>
   );
