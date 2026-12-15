@@ -47,10 +47,6 @@ export default function EventsIndex() {
                   </span>
                 ))}
               </div>
-              <div className="flex items-center gap-2 text-xs sm:text-sm text-white/50 font-arabic">
-                <span className="text-amber-500">•</span>
-                مرتبطة بأجيال: {event.relatedGenerations.map((g: number) => `Gen ${g}`).join('، ')}
-              </div>
             </div>
           ))}
         </div>

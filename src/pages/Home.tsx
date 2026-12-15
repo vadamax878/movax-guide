@@ -3,9 +3,6 @@ import { useState } from 'react';
 import { HEROES } from '../data/heroes';
 import { GENERATIONS } from '../data/generations';
 import { EVENTS } from '../data/events';
-import { RARITIES, TROOP_CLASSES } from '../constants';
-import { Hero } from '../types';
-import HeroBadge from '../components/heroes/HeroBadge';
 import Layout from '../components/layout/Layout';
 
 const QUICK_ACCESS = [
@@ -25,14 +22,11 @@ const LATEST_EVENTS = EVENTS.slice(0, 4);
 export default function Home() {
   const [search, setSearch] = useState('');
 
-  const filteredHeroes = HEROES.filter((h: Hero) => {
-    if (!search) return true;
-    const q = search.trim().toLocaleLowerCase('ar');
-    return (
-      h.name.toLocaleLowerCase('ar').includes(q) ||
-      h.nameAr.toLocaleLowerCase('ar').includes(q)
-    );
-  });
+  const q = search.trim().toLocaleLowerCase('ar');
+  const filteredHeroes = HEROES.filter((h) => h.name.toLocaleLowerCase('ar').includes(q) || h.nameAr.toLocaleLowerCase('ar').includes(q));
+  const filteredGenerations = GENERATIONS.filter((g) => g.topHeroName.toLocaleLowerCase('ar').includes(q) || g.description.toLocaleLowerCase('ar').includes(q));
+  const filteredEvents = EVENTS.filter((e) => e.name.toLocaleLowerCase('ar').includes(q) || e.nameAr.toLocaleLowerCase('ar').includes(q) || e.descriptionAr.toLocaleLowerCase('ar').includes(q));
+  const totalResults = filteredHeroes.length + filteredGenerations.length + filteredEvents.length;
 
   return (
     <Layout>
@@ -109,64 +103,16 @@ export default function Home() {
           <div className="glass-3d p-1 md:p-1.5 rounded-[24px] border border-white/10 inline-block">
             <input
               type="text"
-              placeholder="ابحث عن بطل، جيل، فعالية، دليل، مبنى..."
+              placeholder="ابحث عن بطل، جيل، فعالية..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="w-full px-4 md:px-6 py-3 md:py-4 bg-transparent border-none text-primary text-sm md:text-base font-arabic focus:outline-none placeholder:text-secondary/50"
             />
-            <div className="text-[10px] text-secondary/50 mt-2 font-arabic">
-              {filteredHeroes.length} نتيجة للأبطال
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Featured Heroes */}
-      <section className="mb-16 md:mb-24">
-        <div className="container mx-auto px-4 md:px-8">
-          <div className="flex items-center justify-between mb-8 md:mb-12 text-right">
-            <div>
-              <h2 className="font-heading font-bold text-3xl md:text-4xl text-primary mb-2">الأبطال المميزون</h2>
-              <p className="text-secondary text-sm">أبرز أبطال اللعبة من جميع الأجيال</p>
-            </div>
-            <Link
-              to="/heroes"
-              className="text-[11px] font-bold text-gold hover:text-cyan-400 transition-colors flex items-center gap-1"
-            >
-            عرض الكل <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M13 19l-7-7 7-7" /></svg>
-            </Link>
-          </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-5 md:gap-7">
-            {filteredHeroes.map((hero: Hero) => {
-              const rarity = RARITIES[hero.rarity]!;
-              const troopClass = TROOP_CLASSES[hero.troopClass]!;
-              return (
-                <Link
-                  key={hero.id}
-                  to={`/heroes/${hero.slug}`}
-                  className="group block"
-                >
-                  <div className="glass-3d p-4 md:p-6 rounded-[24px] border border-white/5 hover:border-white/20 transition-all hover:-translate-y-1 cursor-pointer">
-                    <div className="aspect-square w-full rounded-xl overflow-hidden mb-3 relative">
-                      <HeroBadge hero={hero} />
-                      <div className="absolute top-2 left-2 flex gap-1">
-                        <span className={`px-2 py-1 rounded text-[10px] font-bold ${rarity.color}`}>{rarity.labelAr}</span>
-                        <span className="bg-white/10 px-2 py-1 rounded text-[10px] text-white/80 font-bold">Gen {hero.generation}</span>
-                      </div>
-                    </div>
-                    <div className="text-right">
-                      <h3 className="font-bold text-base md:text-lg text-primary mb-1 group-hover:text-gold transition-colors">
-                        {hero.name}
-                      </h3>
-                      <p className="text-amber-400 text-xs md:text-sm font-medium mb-2">{hero.nameAr}</p>
-                      <div className="flex flex-wrap justify-end gap-1.5 text-[10px] md:text-xs">
-                        <span className="bg-white/5 px-2 py-1 rounded text-white/60">{troopClass.labelAr}</span>
-                      </div>
-                    </div>
-                  </div>
-                </Link>
-              );
-            })}
+            {search.trim() && (
+              <div className="text-[10px] text-secondary/50 mt-2 font-arabic">
+                {totalResults} نتيجة ({filteredHeroes.length} أبطال، {filteredGenerations.length} أجيال، {filteredEvents.length} فعاليات)
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -260,7 +206,7 @@ export default function Home() {
                   ))}
                 </div>
                 <div className="text-[10px] md:text-xs text-secondary/60 font-arabic">
-                  مرتبطة بأجيال: {event.relatedGenerations.map((g: number) => `Gen ${g}`).join('، ')}
+                  فعالية
                 </div>
               </div>
             ))}
