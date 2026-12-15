@@ -53,3 +53,7 @@ Thumbs.db
 ehthumbs.db
 Desktop.ini
 $RECYCLE.BIN
+
+# Encyclopedia registry local artifacts (git history is the rollback)
+data/registry/backups/
+data/registry/cache/

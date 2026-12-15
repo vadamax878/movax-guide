@@ -6,10 +6,23 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "seed:registry": "node scripts/build-registry-seed.mjs",
+    "collect:json": "node scripts/collectors/json-collector.mjs",
+    "collect:wiki": "node scripts/collectors/wiki-collector.mjs",
+    "collect": "node scripts/collectors/json-collector.mjs && node scripts/collectors/wiki-collector.mjs",
+    "apply:candidates": "node scripts/apply-candidates.mjs",
+    "verify:encyclopedia": "node scripts/verify-encyclopedia.mjs",
     "preview": "vite preview",
     "lint": "eslint src --ext .ts,.tsx --fix || true",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run || true"
+    "test": "vitest run || true",
+    "ingest:heroes": "node scripts/ingest-heroes-batch.mjs",
+    "ingest:sections": "node scripts/ingest-sections-batch.mjs",
+    "gen:sections": "node scripts/generate-site-sections.mjs",
+    "collect:ar-names": "node scripts/collectors/wiki-ar-names-collector.mjs",
+    "collect:ar-research": "node scripts/collectors/wiki-ar-research-collector.mjs",
+    "sync:names": "node scripts/sync-arabic-names.mjs",
+    "collect:missing-heroes": "node scripts/collectors/missing-heroes-collector.mjs"
   },
   "dependencies": {
     "react": "^19.2.3",

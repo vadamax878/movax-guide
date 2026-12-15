@@ -10,7 +10,9 @@ import Development from './pages/Development';
 import Economy from './pages/Economy';
 import Pets from './pages/Pets';
 import AboutRatings from './pages/AboutRatings';
+import SectionHub from './pages/SectionHub';
 import NotFound from './pages/NotFound';
+import { LangProvider } from './i18n';
 
 const router = createBrowserRouter([
   { path: '/', element: <Home /> },
@@ -24,9 +26,14 @@ const router = createBrowserRouter([
   { path: '/economy', element: <Economy /> },
   { path: '/pets', element: <Pets /> },
   { path: '/about-ratings', element: <AboutRatings /> },
+  { path: '/sections/:topic', element: <SectionHub /> },
   { path: '*', element: <NotFound /> },
 ]);
 
 export default function App() {
-  return <RouterProvider router={router} />;
+  return (
+    <LangProvider>
+      <RouterProvider router={router} />
+    </LangProvider>
+  );
 }

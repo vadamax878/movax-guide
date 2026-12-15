@@ -21,7 +21,7 @@ export const GENERATIONS: Generation[] = [
     heroes: ['jordan', 'aisha', 'nikola'],
     strongestFirst: ['jordan', 'aisha', 'nikola'],
     topHeroName: 'Jordan',
-    topHeroNameAr: 'جوردان',
+    topHeroNameAr: 'غوردان',
     topHeroBattleTypes: ['exploration'],
     description: 'يفتح في اليوم 1373 من ولاية الحرب.',
   },

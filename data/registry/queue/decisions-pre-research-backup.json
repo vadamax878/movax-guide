@@ -1,0 +1,2149 @@
+{
+  "version": "1.0.0",
+  "exportedAt": "2026-12-15T14:35:56.016Z",
+  "note": "Final-phase batch: Arabic names paired EN<->AR by identical card portrait on official wiki. Applied as verified (never official).",
+  "decisions": [
+    {
+      "uid": "hero:cloris",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "كلوريس",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:charlie",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "تشارلي",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:smith",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "الحداد",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:eugene",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "يوجين",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:jessie",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "جيسي",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:gina",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "جينا",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:sergey",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "سيرجي",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:patrick",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "باتريك",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:bahiti",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "باهيتي",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:jasser",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "جاسر",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:seo-yoon",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "سيو يون",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:lumak-bokan",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "لوماك بوكان",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:ling-xue",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "لينغ شو",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:natalia",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "ناتاليا",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:zinman",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "زينمان",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:molly",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "مولي",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:jeronimo",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "جيرونيمو",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:flint",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "فلينت",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:philly",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "فيلي",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:alonso",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "ألونسو",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:greg",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "جريغ",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:mia",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "ميا",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:logan",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "لوجان",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:ahmose",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "أحمس",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:reina",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "رينا",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:lynn",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "لين",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:hector",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "هيكتور",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:norah",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "نوره",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:gwen",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "جوين",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:wayne",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "واين",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:renee",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "رينيه",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:wu-ming",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "وو مينغ",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:edith",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "إديث",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:bradley",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "برادلي",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:gordon",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "جوردون",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:gatot",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "جاتوت",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:sonya",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "سونيا",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:hendrik",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "هيندريك",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:xura",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "شورا",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:fred",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "فريد",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:magnus",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "ماغنوس",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:gregory",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "جريجوري",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:freya",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "فريا",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:blanchette",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "بلانشيت",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:rufus",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "روفوس",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:eleonora",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "إليونورا",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:lloyd",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "لويد",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:ligeia",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "ليجيا",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:karol",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "كارول",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:hervor",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "هيرفور",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:gisela",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "جيزيلا",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:flora",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "فلورا",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:vulcanus",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "فولكانوس",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:hank",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "هانك",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:viveca",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "فيفيكا",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:estrella",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "إستريلا",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:seigel",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "سيغل",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:aisling",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "آيسلينغ",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:ursar",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "أورصار",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:aiden",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "أيدن",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:bertha",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "بيرثا",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:eleanor",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "إليانور",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:jordan",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "غوردان",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:nikola",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "نيكولا",
+      "action": "approve"
+    },
+    {
+      "uid": "hero:aisha",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "عائشة",
+      "action": "approve"
+    },
+    {
+      "uid": "event:daybreak-expedition",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "حملة الفجر",
+      "action": "approve"
+    },
+    {
+      "uid": "event:dream-memory",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "ذاكرة الأحلام",
+      "action": "approve"
+    },
+    {
+      "uid": "event:treasure-hunter",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "صائد الكنوز",
+      "action": "approve"
+    },
+    {
+      "uid": "event:state-of-power",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "SVS مقاطعة القوة",
+      "action": "approve"
+    },
+    {
+      "uid": "event:canyon-clash",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "صراع الوادي",
+      "action": "approve"
+    },
+    {
+      "uid": "event:ginas-revenge",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "انتقام جينا",
+      "action": "approve"
+    },
+    {
+      "uid": "event:fishing-event",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "مسابقة الصيد",
+      "action": "approve"
+    },
+    {
+      "uid": "event:heroes-mission",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "مهمة البطل",
+      "action": "approve"
+    },
+    {
+      "uid": "event:vision-of-dawn",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "رؤية الفجر",
+      "action": "approve"
+    },
+    {
+      "uid": "event:hall-of-heroes",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "قاعة الأبطال",
+      "action": "approve"
+    },
+    {
+      "uid": "event:sunfire-castle",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "قلعة نار الشمس",
+      "action": "approve"
+    },
+    {
+      "uid": "event:tundra-trading-station",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "محطة تداول الحقل الثلجي",
+      "action": "approve"
+    },
+    {
+      "uid": "event:hero-rally",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "حشد البطل",
+      "action": "approve"
+    },
+    {
+      "uid": "event:hall-of-chiefs",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "قاعة الحكام",
+      "action": "approve"
+    },
+    {
+      "uid": "event:alliance-mobilization",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "تعبئة التحالف",
+      "action": "approve"
+    },
+    {
+      "uid": "event:bear-trap",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "صيد الدببة",
+      "action": "approve"
+    },
+    {
+      "uid": "event:mercenary-prestige",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "هيبة المرتزقة",
+      "action": "approve"
+    },
+    {
+      "uid": "event:king-of-icefield",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "ملك الحقل الجليدي",
+      "action": "approve"
+    },
+    {
+      "uid": "pet:cave-hyena",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "ضبع الكهف",
+      "action": "approve"
+    },
+    {
+      "uid": "pet:arctic-wolf",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "ذئب القطب الشمالي",
+      "action": "approve"
+    },
+    {
+      "uid": "pet:musk-ox",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "ثور المسك",
+      "action": "approve"
+    },
+    {
+      "uid": "pet:giant-tapir",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "تابير عملاق",
+      "action": "approve"
+    },
+    {
+      "uid": "pet:titan-roc",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "رخ ضخم",
+      "action": "approve"
+    },
+    {
+      "uid": "pet:giant-elk",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "أيل عملاق",
+      "action": "approve"
+    },
+    {
+      "uid": "pet:snow-leopard",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "نمر الثلج",
+      "action": "approve"
+    },
+    {
+      "uid": "pet:cave-lion",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "أسد الكهف",
+      "action": "approve"
+    },
+    {
+      "uid": "pet:snow-ape",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "قرد الثلج",
+      "action": "approve"
+    },
+    {
+      "uid": "pet:iron-rhino",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "وحيد القرن الحديدي",
+      "action": "approve"
+    },
+    {
+      "uid": "pet:saber-tooth-tiger",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "نمر شاحذ الاسنان",
+      "action": "approve"
+    },
+    {
+      "uid": "pet:mammoth",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "ماموث",
+      "action": "approve"
+    },
+    {
+      "uid": "pet:frost-gorilla",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "غوريلا الصقيع",
+      "action": "approve"
+    },
+    {
+      "uid": "pet:frostscale-chameleon",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "الحرباء ذات الحراشف الجليدية",
+      "action": "approve"
+    },
+    {
+      "uid": "building:furnace",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "حجرة الاحتراق للكريستال الناري",
+      "action": "approve"
+    },
+    {
+      "uid": "building:hunters-hut",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "كوخ الصيد",
+      "action": "approve"
+    },
+    {
+      "uid": "building:coal-mine",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "منجم الفحم",
+      "action": "approve"
+    },
+    {
+      "uid": "building:sawmill",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "المنشرة",
+      "action": "approve"
+    },
+    {
+      "uid": "building:iron-mine",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "منجم الحديد",
+      "action": "approve"
+    },
+    {
+      "uid": "building:storehouse",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "المستودع",
+      "action": "approve"
+    },
+    {
+      "uid": "building:embassy",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "السفارة",
+      "action": "approve"
+    },
+    {
+      "uid": "building:command-center",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "مركز القيادة",
+      "action": "approve"
+    },
+    {
+      "uid": "building:infirmary",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "المستوصف",
+      "action": "approve"
+    },
+    {
+      "uid": "building:research-center",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "مركز البحوث",
+      "action": "approve"
+    },
+    {
+      "uid": "building:infantry-camp",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "معسكر المشاة",
+      "action": "approve"
+    },
+    {
+      "uid": "building:lancer-camp",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "معسكر رماة الرمح",
+      "action": "approve"
+    },
+    {
+      "uid": "building:marksman-camp",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "معسكر الرماية",
+      "action": "approve"
+    },
+    {
+      "uid": "building:cookhouse",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "المطبخ",
+      "action": "approve"
+    },
+    {
+      "uid": "building:shelter",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "المأوى",
+      "action": "approve"
+    },
+    {
+      "uid": "building:clinic",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "المستشفى",
+      "action": "approve"
+    },
+    {
+      "uid": "building:war-academy",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "أكاديمية الحرب",
+      "action": "approve"
+    },
+    {
+      "uid": "building:barricade",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "المتراس",
+      "action": "approve"
+    },
+    {
+      "uid": "expert:justus",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "جوستوس",
+      "action": "approve"
+    },
+    {
+      "uid": "expert:gareth",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "غاريث",
+      "action": "approve"
+    },
+    {
+      "uid": "expert:kathy",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "كاثي",
+      "action": "approve"
+    },
+    {
+      "uid": "expert:ronne",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "روني",
+      "action": "approve"
+    },
+    {
+      "uid": "expert:valeria",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "فاليريا",
+      "action": "approve"
+    },
+    {
+      "uid": "expert:fabian",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "فابيان",
+      "action": "approve"
+    },
+    {
+      "uid": "expert:baldur",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "بالدور",
+      "action": "approve"
+    },
+    {
+      "uid": "expert:romulus",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "رومولوس",
+      "action": "approve"
+    },
+    {
+      "uid": "expert:holger",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "هولجر",
+      "action": "approve"
+    },
+    {
+      "uid": "expert:cyrille",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "سيريل",
+      "action": "approve"
+    },
+    {
+      "uid": "expert:agnes",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "أغنيس",
+      "action": "approve"
+    },
+    {
+      "uid": "item:recall-xp",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "نقاط خبرة طريق الاستدعاء",
+      "action": "approve"
+    },
+    {
+      "uid": "item:dreambell",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "جرس الحلم",
+      "action": "approve"
+    },
+    {
+      "uid": "item:dream-fishbit",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "قطع سمك الحلم",
+      "action": "approve"
+    },
+    {
+      "uid": "item:shot-token",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "رمز القناص",
+      "action": "approve"
+    },
+    {
+      "uid": "item:lucky-pouch",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "الحقيبة المحظوظة",
+      "action": "approve"
+    },
+    {
+      "uid": "item:generosity-emblem",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "شعار الكرم",
+      "action": "approve"
+    },
+    {
+      "uid": "item:harbor-of-hope-blueprint",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "مخطط مرفأ الأمل",
+      "action": "approve"
+    },
+    {
+      "uid": "item:kathy-sigil",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "ختم كاثي",
+      "action": "approve"
+    },
+    {
+      "uid": "item:ronne-sigil",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "ختم روني",
+      "action": "approve"
+    },
+    {
+      "uid": "item:3rd-anniversary-badge",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "شارة الذكرى السنوية الثالثة",
+      "action": "approve"
+    },
+    {
+      "uid": "item:frostjade",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "يشم الصقيع",
+      "action": "approve"
+    },
+    {
+      "uid": "item:map-fragment",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "قطعة من الخريطة",
+      "action": "approve"
+    },
+    {
+      "uid": "item:snowbuster-toolkit-chest",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "صندوق أدوات كاسر الثلوج",
+      "action": "approve"
+    },
+    {
+      "uid": "item:celebration-firework",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "الألعاب النارية",
+      "action": "approve"
+    },
+    {
+      "uid": "item:fuel-supply-chest",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "صندوق امدادات الوقود",
+      "action": "approve"
+    },
+    {
+      "uid": "item:custom-mission-voucher",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "قسيمة مهمه مخصصة",
+      "action": "approve"
+    },
+    {
+      "uid": "item:romulus-sigil",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "ختم رومولوس",
+      "action": "approve"
+    },
+    {
+      "uid": "item:fabian-sigil",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "شارة فابيان",
+      "action": "approve"
+    },
+    {
+      "uid": "item:baldurs-sigil",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "ختم بالدور",
+      "action": "approve"
+    },
+    {
+      "uid": "item:arena-star-chest",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "صندوق نجم الساحة",
+      "action": "approve"
+    },
+    {
+      "uid": "item:seekers-chest",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "صندوق الباحث",
+      "action": "approve"
+    },
+    {
+      "uid": "item:shot-token",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "رمز القناص",
+      "action": "approve"
+    },
+    {
+      "uid": "item:magicians-cloak",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "رداء الساحر",
+      "action": "approve"
+    },
+    {
+      "uid": "item:disguise-wand",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "عصا التمويه",
+      "action": "approve"
+    },
+    {
+      "uid": "item:match-stake",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "حصة المباراة",
+      "action": "approve"
+    },
+    {
+      "uid": "item:champion-stake",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "حصة البطل",
+      "action": "approve"
+    },
+    {
+      "uid": "item:snapshot-of-time-2025",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "لقطة من الزمن 2025",
+      "action": "approve"
+    },
+    {
+      "uid": "item:1st-anniversary-badge",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "شارة الذكرى السنوية الاولى",
+      "action": "approve"
+    },
+    {
+      "uid": "item:2nd-anniversary-badge",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "شارة الذكرى السنوية الثانية",
+      "action": "approve"
+    },
+    {
+      "uid": "item:celebration-firework-2nd-anniversary",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "الألعاب النارية الاحتفالية(الذكرى السنوية الثانية)",
+      "action": "approve"
+    },
+    {
+      "uid": "item:chief-charm",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "تمائم الحاكم",
+      "action": "approve"
+    },
+    {
+      "uid": "item:valeria-sigil",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "ختم فاليريا",
+      "action": "approve"
+    },
+    {
+      "uid": "item:mythic-general-scene-fragment-pack",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "حزمة اجزاء المشهد العامة الخيالية",
+      "action": "approve"
+    },
+    {
+      "uid": "item:epic-general-scene-fragment-pack",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "حزمة اجزاء المشهد العامة الملحمية",
+      "action": "approve"
+    },
+    {
+      "uid": "item:rare-general-scene-fragment-pack",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "حزمة اجزاء المشهد العامة النادرة",
+      "action": "approve"
+    },
+    {
+      "uid": "item:general-master-fragment",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "جزء أساسي عام",
+      "action": "approve"
+    },
+    {
+      "uid": "item:adventure-coin",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "عملة المغامرة",
+      "action": "approve"
+    },
+    {
+      "uid": "item:dazzling-radiance-treasure",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "كنز الاشعاع المبهر",
+      "action": "approve"
+    },
+    {
+      "uid": "item:exquisite-radiance-treasure",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "كنز الاشعاع الرائع",
+      "action": "approve"
+    },
+    {
+      "uid": "item:premium-radiance-treasure",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "كنز الاشعاع المتميز",
+      "action": "approve"
+    },
+    {
+      "uid": "item:common-radiance-treasure",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "كنز الاشعاع الشائع",
+      "action": "approve"
+    },
+    {
+      "uid": "item:controllers-chest",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "صندوق المتحكم",
+      "action": "approve"
+    },
+    {
+      "uid": "item:rulers-chest",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "صندوق الحاكم",
+      "action": "approve"
+    },
+    {
+      "uid": "item:warriors-chest",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "صندوق المحارب",
+      "action": "approve"
+    },
+    {
+      "uid": "item:treasure-box",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "صندوق كنز",
+      "action": "approve"
+    },
+    {
+      "uid": "item:vivid-falmes",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "ألسنة لهب زاهية",
+      "action": "approve"
+    },
+    {
+      "uid": "item:dream-mark",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "علامة أحلام",
+      "action": "approve"
+    },
+    {
+      "uid": "item:wish-voucher",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "قسيمة الامنيات",
+      "action": "approve"
+    },
+    {
+      "uid": "item:scaled-crystal",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "الكريستال المتدرج",
+      "action": "approve"
+    },
+    {
+      "uid": "item:dragonmark",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "علامة التنين",
+      "action": "approve"
+    },
+    {
+      "uid": "item:allys-chest",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "صندوق الحليف",
+      "action": "approve"
+    },
+    {
+      "uid": "item:prestige-badge",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "شارة الهيبة",
+      "action": "approve"
+    },
+    {
+      "uid": "item:rare-exploration-skill-manual",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "دليل الاستكشاف النادر",
+      "action": "approve"
+    },
+    {
+      "uid": "item:vip-xp",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "نقاط VIP",
+      "action": "approve"
+    },
+    {
+      "uid": "item:blazing-meteor-puzzle-piece",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "أحجية النيزك المشتعل",
+      "action": "approve"
+    },
+    {
+      "uid": "item:frost-sphere-puzzle-piece",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "احجية كرة الصقيع",
+      "action": "approve"
+    },
+    {
+      "uid": "item:vip-time",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "وقت VIP",
+      "action": "approve"
+    },
+    {
+      "uid": "item:expedition",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "الحملة الاستكشافية",
+      "action": "approve"
+    },
+    {
+      "uid": "item:march-accelerator-ii",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "سرعة الزحف 2",
+      "action": "approve"
+    },
+    {
+      "uid": "item:march-accelerator-i",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "سرعة الزحف 1",
+      "action": "approve"
+    },
+    {
+      "uid": "item:silver-shell",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "الصدفة الفضية",
+      "action": "approve"
+    },
+    {
+      "uid": "item:custom-city-skin-chest",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "صندوق مظهر المدينة المخصص",
+      "action": "approve"
+    },
+    {
+      "uid": "item:custom-march-skin-chest",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "صندوق مظهر الزحف المخصص",
+      "action": "approve"
+    },
+    {
+      "uid": "item:custom-teleport-skin-chest",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "صندوق مظهر النقل الفوري المخصص",
+      "action": "approve"
+    },
+    {
+      "uid": "item:marvelous-tile-remove",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "المربع المدهش: إزالة",
+      "action": "approve"
+    },
+    {
+      "uid": "item:marvelous-tile-reconstruct",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "المربع المدهش: إعادة بناء",
+      "action": "approve"
+    },
+    {
+      "uid": "item:marvelous-tile-withdraw",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "المربع المدهش: سحب",
+      "action": "approve"
+    },
+    {
+      "uid": "item:rally",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "الحشد",
+      "action": "approve"
+    },
+    {
+      "uid": "item:fiery-heart",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "قلب ناري",
+      "action": "approve"
+    },
+    {
+      "uid": "item:sail-of-conquest",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "شراع الفتح",
+      "action": "approve"
+    },
+    {
+      "uid": "item:book-of-knowledge",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "كتاب المعرفة",
+      "action": "approve"
+    },
+    {
+      "uid": "item:common-expert-sigil",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "ختم الخبير الشائع",
+      "action": "approve"
+    },
+    {
+      "uid": "item:holger-sigil",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "ختم هولجر",
+      "action": "approve"
+    },
+    {
+      "uid": "item:agnes-sigil",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "ختم أغنيس",
+      "action": "approve"
+    },
+    {
+      "uid": "item:cyrille-sigil",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "ختم سيريل",
+      "action": "approve"
+    },
+    {
+      "uid": "item:frontier-supply",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "إمدادات الطليعة",
+      "action": "approve"
+    },
+    {
+      "uid": "item:trek-supplies",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "إمدادات السفر",
+      "action": "approve"
+    },
+    {
+      "uid": "item:compass",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "بوصلة",
+      "action": "approve"
+    },
+    {
+      "uid": "item:crystallite-core",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "نواة كريستالية",
+      "action": "approve"
+    },
+    {
+      "uid": "item:fire-crystal",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "كريستال ناري",
+      "action": "approve"
+    },
+    {
+      "uid": "item:fire-crystal-shard",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "شظية كريستال ناري",
+      "action": "approve"
+    },
+    {
+      "uid": "item:frosty-prospector",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "مخطط الكنز",
+      "action": "approve"
+    },
+    {
+      "uid": "item:ocean-scanner",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "ماسح المحيط",
+      "action": "approve"
+    },
+    {
+      "uid": "item:strengthening-serum",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "مصل تقوية",
+      "action": "approve"
+    },
+    {
+      "uid": "item:energizing-potion",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "جرعة التنشيط",
+      "action": "approve"
+    },
+    {
+      "uid": "item:taming-manual",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "دليل الترويض",
+      "action": "approve"
+    },
+    {
+      "uid": "item:common-wild-mark",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "علامة برية شائعة",
+      "action": "approve"
+    },
+    {
+      "uid": "item:advanced-wild-mark",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "علامة برية متقدمة",
+      "action": "approve"
+    },
+    {
+      "uid": "item:fyre-crystal-chest",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "صندوق كريستال ناري",
+      "action": "approve"
+    },
+    {
+      "uid": "item:pet-food",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "طعام حيوان أليف",
+      "action": "approve"
+    },
+    {
+      "uid": "item:frostsea-chief-chest",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "صندوق حاكم البحر المتجمد",
+      "action": "approve"
+    },
+    {
+      "uid": "item:frostsea-construction-chest",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "صندوق تسريع البحر المتجمد",
+      "action": "approve"
+    },
+    {
+      "uid": "item:fire-crystal-ember-2",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "جمرة كريستال ناري",
+      "action": "approve"
+    },
+    {
+      "uid": "item:custom-epic-hero-shard-chest",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "صندوق شظايا البطل الملحمي المخصص",
+      "action": "approve"
+    },
+    {
+      "uid": "item:gem-of-enigma",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "جوهرة انيجما",
+      "action": "approve"
+    },
+    {
+      "uid": "item:ahmose-lucky-chest",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "صندوق حظ [البطل]",
+      "action": "approve"
+    },
+    {
+      "uid": "item:transfer-pass",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "تذكرة الانتقال",
+      "action": "approve"
+    },
+    {
+      "uid": "item:frostsea-gear-chest",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "صندوق عتاد البحر المتجمد",
+      "action": "approve"
+    },
+    {
+      "uid": "item:refined-fire-crystal",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "كريستال ناري مكرر",
+      "action": "approve"
+    },
+    {
+      "uid": "item:truck-voucher",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "قسيمة شاحنة",
+      "action": "approve"
+    },
+    {
+      "uid": "item:icefisher-voucher",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "قسيمة الصيد في الجليد",
+      "action": "approve"
+    },
+    {
+      "uid": "item:lost-coin",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "العملة المفقودة",
+      "action": "approve"
+    },
+    {
+      "uid": "item:skin-token",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "رمز المظهر",
+      "action": "approve"
+    },
+    {
+      "uid": "item:pocket-watch",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "ساعة الجيب",
+      "action": "approve"
+    },
+    {
+      "uid": "item:pickaxe",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "الفأس",
+      "action": "approve"
+    },
+    {
+      "uid": "item:snow-shovel",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "مجرفة الثلج",
+      "action": "approve"
+    },
+    {
+      "uid": "item:charm-secrets",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "أسرار تميمة",
+      "action": "approve"
+    },
+    {
+      "uid": "item:training-capacity-enhance-2h",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "تعزيز القدرات التدريبية (2ساعة)",
+      "action": "approve"
+    },
+    {
+      "uid": "item:horn-of-the-cryptid",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "قرن الوحش الغامض",
+      "action": "approve"
+    },
+    {
+      "uid": "item:mark-of-valor",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "علامة الشجاعة",
+      "action": "approve"
+    },
+    {
+      "uid": "item:lucky-chip",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "رقاقة الحظ",
+      "action": "approve"
+    },
+    {
+      "uid": "item:scattered-parts",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "اجزاء متفرقة",
+      "action": "approve"
+    },
+    {
+      "uid": "item:trade-voucher",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "قسائم التداول",
+      "action": "approve"
+    },
+    {
+      "uid": "item:fortune-token",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "رموز الحظ",
+      "action": "approve"
+    },
+    {
+      "uid": "item:thorn-of-enigma",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "ثورن انيجما",
+      "action": "approve"
+    },
+    {
+      "uid": "item:lantern",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "فانوس",
+      "action": "approve"
+    },
+    {
+      "uid": "item:reel-stabilizer",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "مُثبت البكرة",
+      "action": "approve"
+    },
+    {
+      "uid": "item:horn-of-poseidon",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "بوق بوسيدون",
+      "action": "approve"
+    },
+    {
+      "uid": "item:random-chief-charm-material-chest",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "صندوق مواد تميمة الحاكم العشوائي",
+      "action": "approve"
+    },
+    {
+      "uid": "item:gold-key",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "المفتاح الذهبي",
+      "action": "approve"
+    },
+    {
+      "uid": "item:platinum-key",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "المفتاح البلاتيني",
+      "action": "approve"
+    },
+    {
+      "uid": "item:explosive-arrowhead",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "رؤوس أسهم متفجرة",
+      "action": "approve"
+    },
+    {
+      "uid": "item:mythic-expedition-skill-manual",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "تعليمات حملة استكشافية خيالية",
+      "action": "approve"
+    },
+    {
+      "uid": "item:mystery-badge",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "شارة الغموض",
+      "action": "approve"
+    },
+    {
+      "uid": "item:rare-general-hero-shard",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "شظية البطل العام النادر",
+      "action": "approve"
+    },
+    {
+      "uid": "item:epic-general-hero-shard",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "شظية البطل العام الملحمي",
+      "action": "approve"
+    },
+    {
+      "uid": "item:mythic-general-hero-shard",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "شظية البطل العام الخيالي",
+      "action": "approve"
+    },
+    {
+      "uid": "item:chief-gear-variety-chest",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "صندوق عتاد الحاكم المتنوع",
+      "action": "approve"
+    },
+    {
+      "uid": "item:treasure-hunt-chest",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "صندوق البحث عن الكنز",
+      "action": "approve"
+    },
+    {
+      "uid": "item:lucky-hero-gear-chest",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "صندوق عتاد البطل المحظوظ",
+      "action": "approve"
+    },
+    {
+      "uid": "item:custom-epic-hero-gear-chest",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "صندوق عتاد البطل الملحمي المخصص",
+      "action": "approve"
+    },
+    {
+      "uid": "item:custom-mythic-hero-gear-chest",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "صندوق عتاد البطل الخيالي المخصص",
+      "action": "approve"
+    },
+    {
+      "uid": "item:frostsea-xp-chest",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "صندوق خبرة البحر المتجمد",
+      "action": "approve"
+    },
+    {
+      "uid": "item:frostsea-mastery-chest",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "صندوق إتقان البحر المتجمد",
+      "action": "approve"
+    },
+    {
+      "uid": "item:frostsea-speedup-chest",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "صندوق تسريع البحر المتجمد",
+      "action": "approve"
+    },
+    {
+      "uid": "item:frostsea-hero-chest",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "صندوق بطل البحر المتجمد",
+      "action": "approve"
+    },
+    {
+      "uid": "item:frostsea-tech-chest",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "صندوق تقنية البحر المتجمد",
+      "action": "approve"
+    },
+    {
+      "uid": "item:frostsea-training-chest",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "صندوق تدريب البحر المتجمد",
+      "action": "approve"
+    },
+    {
+      "uid": "item:frostsea-fishing-chest",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "صندوق صيد البحر المتجمد",
+      "action": "approve"
+    },
+    {
+      "uid": "item:mercenary-help-chest",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "صندوق مساعدة المرتزقة",
+      "action": "approve"
+    },
+    {
+      "uid": "item:pet-advancement-materials-custom-chest",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "صندوق مواد تقدم حيوان أليف مخصص",
+      "action": "approve"
+    },
+    {
+      "uid": "item:loot-2",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "غنيمة",
+      "action": "approve"
+    },
+    {
+      "uid": "item:lv-1-custom-resource-chest",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "صندوق الموارد المخصص من المستوى 2",
+      "action": "approve"
+    },
+    {
+      "uid": "item:scattered-supplies",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "مستلزمات متناثرة",
+      "action": "approve"
+    },
+    {
+      "uid": "item:war-chant-custom-chest",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "صندوق مخصص أنشودة الحرب",
+      "action": "approve"
+    },
+    {
+      "uid": "item:chief-rename-card",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "بطاقة إعادة تسمية الحاكم",
+      "action": "approve"
+    },
+    {
+      "uid": "item:authority",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "السلطة",
+      "action": "approve"
+    },
+    {
+      "uid": "item:loyalty",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "الولاء",
+      "action": "approve"
+    },
+    {
+      "uid": "item:starry-lighthouse-blueprint",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "مخطط المنارة المرصعة بالنجوم",
+      "action": "approve"
+    },
+    {
+      "uid": "item:general-accessory-construction-contract",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "عقد بناء الإكسسوارات العامة",
+      "action": "approve"
+    },
+    {
+      "uid": "item:mythic-general-decoration-component",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "مكون الزخارف العامة الخيالية",
+      "action": "approve"
+    },
+    {
+      "uid": "item:island-prosperity",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "الازدهار",
+      "action": "approve"
+    },
+    {
+      "uid": "item:frost-star",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "نجوم الجليد",
+      "action": "approve"
+    },
+    {
+      "uid": "item:life-essence",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "جوهر الحياة",
+      "action": "approve"
+    },
+    {
+      "uid": "item:chief-gear-materials-chest",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "صندوق مواد عتاد الحاكم",
+      "action": "approve"
+    },
+    {
+      "uid": "item:rare-expedition-skill-manual",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "تعليمات حملة استكشافية نادرة",
+      "action": "approve"
+    },
+    {
+      "uid": "item:epic-expedition-skill-manual",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "تعليمات حملة استكشافية ملحمية",
+      "action": "approve"
+    },
+    {
+      "uid": "item:epic-exploration-skill-manual",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "دليل الاستكشاف الملحمي",
+      "action": "approve"
+    },
+    {
+      "uid": "item:mythic-exploration-skill-manual",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "دليل الاستكشاف الخيالي",
+      "action": "approve"
+    },
+    {
+      "uid": "item:chief-stamina",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "قدرة تحمل الحاكم",
+      "action": "approve"
+    },
+    {
+      "uid": "item:steel",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "صلب",
+      "action": "approve"
+    },
+    {
+      "uid": "item:hero-xp",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "خبرة البطل",
+      "action": "approve"
+    },
+    {
+      "uid": "item:iron",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "حديد",
+      "action": "approve"
+    },
+    {
+      "uid": "item:coal",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "فحم",
+      "action": "approve"
+    },
+    {
+      "uid": "item:wood",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "خشب",
+      "action": "approve"
+    },
+    {
+      "uid": "item:meat",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "اللحم",
+      "action": "approve"
+    },
+    {
+      "uid": "item:advanced-teleporter",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "ناقل متقدم",
+      "action": "approve"
+    },
+    {
+      "uid": "item:alliance-teleporter",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "ناقل التحالف",
+      "action": "approve"
+    },
+    {
+      "uid": "item:territory-teleporter",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "ناقل الإقليم",
+      "action": "approve"
+    },
+    {
+      "uid": "item:random-teleporter",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "ناقل عشوائي",
+      "action": "approve"
+    },
+    {
+      "uid": "item:mithril",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "ميثريل",
+      "action": "approve"
+    },
+    {
+      "uid": "item:lunar-amber",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "الكهرمان القمري",
+      "action": "approve"
+    },
+    {
+      "uid": "item:hardened-alloy",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "سبيكة صلبة",
+      "action": "approve"
+    },
+    {
+      "uid": "item:loyalty-tag",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "علامة الولاء",
+      "action": "approve"
+    },
+    {
+      "uid": "item:charm-design",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "تصميم تميمة",
+      "action": "approve"
+    },
+    {
+      "uid": "item:charm-guide",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "دليل تميمة",
+      "action": "approve"
+    },
+    {
+      "uid": "item:gems",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "الجواهر",
+      "action": "approve"
+    },
+    {
+      "uid": "item:design-plans",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "خطط التصميم",
+      "action": "approve"
+    },
+    {
+      "uid": "item:polishing-solution",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "محلول التلميع",
+      "action": "approve"
+    },
+    {
+      "uid": "item:essence-stones",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "أحجار الجوهر",
+      "action": "approve"
+    }
+  ]
+}

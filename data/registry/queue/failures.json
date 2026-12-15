@@ -1,0 +1,51 @@
+{
+  "version": "1.0.0",
+  "updatedAt": "2026-12-15T13:55:22.894Z",
+  "failures": [
+    {
+      "ts": "2026-12-15T13:52:39.590Z",
+      "sourceId": "official-wiki",
+      "message": "hero name zip mismatch EN=68 AR=91; no candidates written for heroes",
+      "detail": {
+        "enSlugs": 68,
+        "arNames": 91
+      }
+    },
+    {
+      "ts": "2026-12-15T13:52:45.588Z",
+      "sourceId": "official-wiki",
+      "message": "event name zip mismatch EN=66 AR=84; no candidates written for events",
+      "detail": {
+        "enSlugs": 66,
+        "arNames": 84
+      }
+    },
+    {
+      "ts": "2026-12-15T13:53:47.303Z",
+      "sourceId": "official-wiki",
+      "message": "hero card count mismatch EN=68 AR=69; no candidates written for heroes",
+      "detail": {
+        "en": 68,
+        "ar": 69
+      }
+    },
+    {
+      "ts": "2026-12-15T13:53:52.401Z",
+      "sourceId": "official-wiki",
+      "message": "event card count mismatch EN=67 AR=62; no candidates written for events",
+      "detail": {
+        "en": 67,
+        "ar": 62
+      }
+    },
+    {
+      "ts": "2026-12-15T13:55:22.894Z",
+      "sourceId": "official-wiki",
+      "message": "hero list size differs EN=68 AR=69; zipped 68 aligned pairs, extras ignored",
+      "detail": {
+        "en": 68,
+        "ar": 69
+      }
+    }
+  ]
+}

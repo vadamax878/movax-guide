@@ -1,0 +1,422 @@
+{"ts":"2026-12-15T13:50:14.886Z","action":"registry-seeded","detail":"Seeded from existing project data: 71 heroes, 55 events, 19 generations; names bank 134 entries; facts 213"}
+{"ts":"2026-12-15T14:15:57.251Z","action":"name-ar-confirmed-verified","uid":"event:dream-memory","ar":"ذاكرة الأحلام","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:15:57.251Z","action":"name-ar-confirmed-verified","uid":"event:maze","ar":"المتاهة","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:15:57.251Z","action":"name-ar-confirmed-verified","uid":"event:ginas-revenge","ar":"انتقام جينا","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:15:57.251Z","action":"name-ar-confirmed-verified","uid":"event:first-purchase","ar":"أول عملية شراء","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:15:57.251Z","action":"name-ar-confirmed-verified","uid":"event:heroes-mission","ar":"مهمة البطل","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:15:57.251Z","action":"name-ar-confirmed-verified","uid":"event:hall-of-heroes","ar":"قاعة الأبطال","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:16:10.017Z","action":"phase1-closed","detail":"infrastructure complete; 6 event AR-name confirmations -> verified (never official from single source); hero name candidates 23 + Mythic + Smith/Jordan/Nikola/Aisha untouched; apply hardened (suspect zip blocked without force)","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:16:50.861Z","action":"phase2-batch-heroes-generations","detail":"libHeroes=65 siteHeroes=71 added=279 updated=195 confirmed=195 needsReview=279 conflicts=0 siteMissingLib=jordan,nikola,aisha,balor,luca,aurora","sourceId":"wsd"}
+{"ts":"2026-12-15T14:22:52.948Z","action":"phase2-batch-sections","detail":"entitiesAdded=780 factsAdded=1009 factsUpdated=0 {\"events\":\"matched=29 unmatchedLib=alliance-championship,alliance-showdown,beast-whisperer,city-development,crazy-joe,crystal-reactivation-2,defeat-nearby-beasts,develop-new-tech-2,develop-new-tech,foundry-battle,frostfire-mine,frosty-fortune-skin-event,grow-your-heroes,home-beyond,icefire-warhymn-league,journey-of-light,plan-your-city,power-up,romance-season,shining-city-pack,silver-shell-events,stand-of-arms,state-merger,state-transfer-event,symphony-of-change,the-labyrinth,trial-event,trusted-chief,tundra-adventure,tundra-games,tundra-star,tundra-trade-route,vault-of-enigma,war-preparation,wild-brawl,working-overtime-2\",\"pets\":14,\"troops\":3,\"buildings\":27,\"research\":290,\"experts\":11,\"chiefGear\":6,\"chiefCharms\":3,\"heroGear\":4,\"items\":422}","sourceId":"wsd"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:cloris","oldValue":"كلوريس","newValue":"كلوريس","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:charlie","oldValue":"تشارلي","newValue":"تشارلي","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:smith","oldValue":"سميث","newValue":"الحداد","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:eugene","oldValue":"يوجين","newValue":"يوجين","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:jessie","oldValue":"جيسي","newValue":"جيسي","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:gina","oldValue":"جينا","newValue":"جينا","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:sergey","oldValue":"سيرغي","newValue":"سيرجي","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:patrick","oldValue":"باتريك","newValue":"باتريك","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:bahiti","oldValue":"باهيتي","newValue":"باهيتي","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:jasser","oldValue":"جاسر","newValue":"جاسر","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:seo-yoon","oldValue":"سيو يون","newValue":"سيو يون","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:lumak-bokan","oldValue":"لوماك بوكان","newValue":"لوماك بوكان","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:ling-xue","oldValue":"لينغ شيو","newValue":"لينغ شو","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:natalia","oldValue":"ناتاليا","newValue":"ناتاليا","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:zinman","oldValue":"زينمان","newValue":"زينمان","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:molly","oldValue":"مولي","newValue":"مولي","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:jeronimo","oldValue":"جيرونيمو","newValue":"جيرونيمو","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:flint","oldValue":"فلينت","newValue":"فلينت","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:philly","oldValue":"فيلي","newValue":"فيلي","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:alonso","oldValue":"ألونسو","newValue":"ألونسو","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:greg","oldValue":"جريج","newValue":"جريغ","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:mia","oldValue":"ميا","newValue":"ميا","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:logan","oldValue":"لوغان","newValue":"لوجان","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:ahmose","oldValue":"أحمس","newValue":"أحمس","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:reina","oldValue":"رينا","newValue":"رينا","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:lynn","oldValue":"لين","newValue":"لين","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:hector","oldValue":"هيكتور","newValue":"هيكتور","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:norah","oldValue":"نورا","newValue":"نوره","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:gwen","oldValue":"غوين","newValue":"جوين","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:wayne","oldValue":"واين","newValue":"واين","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:renee","oldValue":"رينيه","newValue":"رينيه","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:wu-ming","oldValue":"وو مينج","newValue":"وو مينغ","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:edith","oldValue":"إديث","newValue":"إديث","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:bradley","oldValue":"برادلي","newValue":"برادلي","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:gordon","oldValue":"غوردون","newValue":"جوردون","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:gatot","oldValue":"غاتوت","newValue":"جاتوت","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:sonya","oldValue":"سونيا","newValue":"سونيا","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:hendrik","oldValue":"هيندريك","newValue":"هيندريك","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:xura","oldValue":"كسورا","newValue":"شورا","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:fred","oldValue":"فريد","newValue":"فريد","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:magnus","oldValue":"مانوس","newValue":"ماغنوس","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:gregory","oldValue":"غريغوري","newValue":"جريجوري","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:freya","oldValue":"فريا","newValue":"فريا","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:blanchette","oldValue":"بلانشيت","newValue":"بلانشيت","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:rufus","oldValue":"روفيوس","newValue":"روفوس","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:eleonora","oldValue":"إليونورا","newValue":"إليونورا","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:lloyd","oldValue":"لويد","newValue":"لويد","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:ligeia","oldValue":"ليجيا","newValue":"ليجيا","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:karol","oldValue":"كارول","newValue":"كارول","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:hervor","oldValue":"هيرفور","newValue":"هيرفور","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:gisela","oldValue":"جيزيلا","newValue":"جيزيلا","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:flora","oldValue":"فلورا","newValue":"فلورا","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:vulcanus","oldValue":"فولكانوس","newValue":"فولكانوس","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:hank","oldValue":"هانك","newValue":"هانك","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:viveca","oldValue":"فيفكا","newValue":"فيفيكا","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:estrella","oldValue":"إستريلا","newValue":"إستريلا","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:seigel","oldValue":"سيغيل","newValue":"سيغل","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:aisling","oldValue":"أيشلينغ","newValue":"آيسلينغ","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:ursar","oldValue":"أورسار","newValue":"أورصار","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:aiden","oldValue":"أيدن","newValue":"أيدن","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:bertha","oldValue":"برثا","newValue":"بيرثا","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:eleanor","oldValue":"إلينور","newValue":"إليانور","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:jordan","oldValue":"جوردان","newValue":"غوردان","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:nikola","oldValue":"نيكولا","newValue":"نيكولا","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"hero:aisha","oldValue":"عائشة","newValue":"عائشة","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"event:daybreak-expedition","oldValue":"مغامرة الفجر (Daybreak Expedition)","newValue":"حملة الفجر","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"event:treasure-hunter","oldValue":"صائد الكنوز (Treasure Hunter)","newValue":"صائد الكنوز","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"event:state-of-power","oldValue":"قوة الدولة (SVS)","newValue":"SVS مقاطعة القوة","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"event:canyon-clash","oldValue":"صراع الوادي (Canyon Clash)","newValue":"صراع الوادي","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"event:fishing-event","oldValue":"بطولة الصيد (صيد السمك)","newValue":"مسابقة الصيد","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"event:vision-of-dawn","oldValue":"رؤية الفجر (Vision of Dawn)","newValue":"رؤية الفجر","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"event:sunfire-castle","oldValue":"قلعة الشمس (Sunfire Castle)","newValue":"قلعة نار الشمس","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"event:tundra-trading-station","oldValue":"محطة تجارة التندرا (Tundra Trading Station)","newValue":"محطة تداول الحقل الثلجي","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"event:hero-rally","oldValue":"هجوم البطل","newValue":"حشد البطل","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"event:hall-of-chiefs","oldValue":"قاعة الزعماء (Hall of Chiefs)","newValue":"قاعة الحكام","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"event:alliance-mobilization","oldValue":"تعبئة التحالف (Alliance Mobilization)","newValue":"تعبئة التحالف","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"event:bear-trap","oldValue":"صيد الدب (Bear Trap)","newValue":"صيد الدببة","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"event:mercenary-prestige","oldValue":"هيبة المرتزقة (Mercenary Prestige)","newValue":"هيبة المرتزقة","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"event:king-of-icefield","oldValue":"ملك الجليد","newValue":"ملك الحقل الجليدي","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"pet:cave-hyena","oldValue":null,"newValue":"ضبع الكهف","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"pet:arctic-wolf","oldValue":null,"newValue":"ذئب القطب الشمالي","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"pet:musk-ox","oldValue":null,"newValue":"ثور المسك","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"pet:giant-tapir","oldValue":null,"newValue":"تابير عملاق","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"pet:titan-roc","oldValue":null,"newValue":"رخ ضخم","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"pet:giant-elk","oldValue":null,"newValue":"أيل عملاق","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"pet:snow-leopard","oldValue":null,"newValue":"نمر الثلج","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"pet:cave-lion","oldValue":null,"newValue":"أسد الكهف","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"pet:snow-ape","oldValue":null,"newValue":"قرد الثلج","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"pet:iron-rhino","oldValue":null,"newValue":"وحيد القرن الحديدي","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"pet:saber-tooth-tiger","oldValue":null,"newValue":"نمر شاحذ الاسنان","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"pet:mammoth","oldValue":null,"newValue":"ماموث","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"pet:frost-gorilla","oldValue":null,"newValue":"غوريلا الصقيع","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"pet:frostscale-chameleon","oldValue":null,"newValue":"الحرباء ذات الحراشف الجليدية","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"building:furnace","oldValue":null,"newValue":"حجرة الاحتراق للكريستال الناري","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"building:hunters-hut","oldValue":null,"newValue":"كوخ الصيد","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"building:coal-mine","oldValue":null,"newValue":"منجم الفحم","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"building:sawmill","oldValue":null,"newValue":"المنشرة","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"building:iron-mine","oldValue":null,"newValue":"منجم الحديد","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"building:storehouse","oldValue":null,"newValue":"المستودع","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"building:embassy","oldValue":null,"newValue":"السفارة","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"building:command-center","oldValue":null,"newValue":"مركز القيادة","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"building:infirmary","oldValue":null,"newValue":"المستوصف","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"building:research-center","oldValue":null,"newValue":"مركز البحوث","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"building:infantry-camp","oldValue":null,"newValue":"معسكر المشاة","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"building:lancer-camp","oldValue":null,"newValue":"معسكر رماة الرمح","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"building:marksman-camp","oldValue":null,"newValue":"معسكر الرماية","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"building:cookhouse","oldValue":null,"newValue":"المطبخ","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"building:shelter","oldValue":null,"newValue":"المأوى","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"building:clinic","oldValue":null,"newValue":"المستشفى","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"building:war-academy","oldValue":null,"newValue":"أكاديمية الحرب","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"building:barricade","oldValue":null,"newValue":"المتراس","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"expert:justus","oldValue":null,"newValue":"جوستوس","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"expert:gareth","oldValue":null,"newValue":"غاريث","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"expert:kathy","oldValue":null,"newValue":"كاثي","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"expert:ronne","oldValue":null,"newValue":"روني","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"expert:valeria","oldValue":null,"newValue":"فاليريا","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"expert:fabian","oldValue":null,"newValue":"فابيان","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"expert:baldur","oldValue":null,"newValue":"بالدور","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"expert:romulus","oldValue":null,"newValue":"رومولوس","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"expert:holger","oldValue":null,"newValue":"هولجر","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"expert:cyrille","oldValue":null,"newValue":"سيريل","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"expert:agnes","oldValue":null,"newValue":"أغنيس","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:recall-xp","oldValue":null,"newValue":"نقاط خبرة طريق الاستدعاء","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:dreambell","oldValue":null,"newValue":"جرس الحلم","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:dream-fishbit","oldValue":null,"newValue":"قطع سمك الحلم","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:shot-token","oldValue":null,"newValue":"رمز القناص","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:lucky-pouch","oldValue":null,"newValue":"الحقيبة المحظوظة","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:generosity-emblem","oldValue":null,"newValue":"شعار الكرم","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:harbor-of-hope-blueprint","oldValue":null,"newValue":"مخطط مرفأ الأمل","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:kathy-sigil","oldValue":null,"newValue":"ختم كاثي","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:ronne-sigil","oldValue":null,"newValue":"ختم روني","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:3rd-anniversary-badge","oldValue":null,"newValue":"شارة الذكرى السنوية الثالثة","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:frostjade","oldValue":null,"newValue":"يشم الصقيع","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:map-fragment","oldValue":null,"newValue":"قطعة من الخريطة","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:snowbuster-toolkit-chest","oldValue":null,"newValue":"صندوق أدوات كاسر الثلوج","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:celebration-firework","oldValue":null,"newValue":"الألعاب النارية","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:fuel-supply-chest","oldValue":null,"newValue":"صندوق امدادات الوقود","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:custom-mission-voucher","oldValue":null,"newValue":"قسيمة مهمه مخصصة","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:romulus-sigil","oldValue":null,"newValue":"ختم رومولوس","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:fabian-sigil","oldValue":null,"newValue":"شارة فابيان","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:baldurs-sigil","oldValue":null,"newValue":"ختم بالدور","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:arena-star-chest","oldValue":null,"newValue":"صندوق نجم الساحة","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:seekers-chest","oldValue":null,"newValue":"صندوق الباحث","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:magicians-cloak","oldValue":null,"newValue":"رداء الساحر","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:disguise-wand","oldValue":null,"newValue":"عصا التمويه","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:match-stake","oldValue":null,"newValue":"حصة المباراة","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:champion-stake","oldValue":null,"newValue":"حصة البطل","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:snapshot-of-time-2025","oldValue":null,"newValue":"لقطة من الزمن 2025","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:1st-anniversary-badge","oldValue":null,"newValue":"شارة الذكرى السنوية الاولى","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:2nd-anniversary-badge","oldValue":null,"newValue":"شارة الذكرى السنوية الثانية","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:celebration-firework-2nd-anniversary","oldValue":null,"newValue":"الألعاب النارية الاحتفالية(الذكرى السنوية الثانية)","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:chief-charm","oldValue":null,"newValue":"تمائم الحاكم","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:valeria-sigil","oldValue":null,"newValue":"ختم فاليريا","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:mythic-general-scene-fragment-pack","oldValue":null,"newValue":"حزمة اجزاء المشهد العامة الخيالية","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:epic-general-scene-fragment-pack","oldValue":null,"newValue":"حزمة اجزاء المشهد العامة الملحمية","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:rare-general-scene-fragment-pack","oldValue":null,"newValue":"حزمة اجزاء المشهد العامة النادرة","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:general-master-fragment","oldValue":null,"newValue":"جزء أساسي عام","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:adventure-coin","oldValue":null,"newValue":"عملة المغامرة","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:dazzling-radiance-treasure","oldValue":null,"newValue":"كنز الاشعاع المبهر","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:exquisite-radiance-treasure","oldValue":null,"newValue":"كنز الاشعاع الرائع","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:premium-radiance-treasure","oldValue":null,"newValue":"كنز الاشعاع المتميز","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:common-radiance-treasure","oldValue":null,"newValue":"كنز الاشعاع الشائع","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:controllers-chest","oldValue":null,"newValue":"صندوق المتحكم","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:rulers-chest","oldValue":null,"newValue":"صندوق الحاكم","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:warriors-chest","oldValue":null,"newValue":"صندوق المحارب","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:treasure-box","oldValue":null,"newValue":"صندوق كنز","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:vivid-falmes","oldValue":null,"newValue":"ألسنة لهب زاهية","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:dream-mark","oldValue":null,"newValue":"علامة أحلام","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:wish-voucher","oldValue":null,"newValue":"قسيمة الامنيات","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:scaled-crystal","oldValue":null,"newValue":"الكريستال المتدرج","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:dragonmark","oldValue":null,"newValue":"علامة التنين","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:allys-chest","oldValue":null,"newValue":"صندوق الحليف","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:prestige-badge","oldValue":null,"newValue":"شارة الهيبة","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:rare-exploration-skill-manual","oldValue":null,"newValue":"دليل الاستكشاف النادر","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:vip-xp","oldValue":null,"newValue":"نقاط VIP","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:blazing-meteor-puzzle-piece","oldValue":null,"newValue":"أحجية النيزك المشتعل","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:frost-sphere-puzzle-piece","oldValue":null,"newValue":"احجية كرة الصقيع","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:vip-time","oldValue":null,"newValue":"وقت VIP","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:expedition","oldValue":null,"newValue":"الحملة الاستكشافية","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:march-accelerator-ii","oldValue":null,"newValue":"سرعة الزحف 2","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:march-accelerator-i","oldValue":null,"newValue":"سرعة الزحف 1","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:silver-shell","oldValue":null,"newValue":"الصدفة الفضية","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:custom-city-skin-chest","oldValue":null,"newValue":"صندوق مظهر المدينة المخصص","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:custom-march-skin-chest","oldValue":null,"newValue":"صندوق مظهر الزحف المخصص","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:custom-teleport-skin-chest","oldValue":null,"newValue":"صندوق مظهر النقل الفوري المخصص","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:marvelous-tile-remove","oldValue":null,"newValue":"المربع المدهش: إزالة","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:marvelous-tile-reconstruct","oldValue":null,"newValue":"المربع المدهش: إعادة بناء","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:marvelous-tile-withdraw","oldValue":null,"newValue":"المربع المدهش: سحب","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:rally","oldValue":null,"newValue":"الحشد","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:fiery-heart","oldValue":null,"newValue":"قلب ناري","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:sail-of-conquest","oldValue":null,"newValue":"شراع الفتح","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:book-of-knowledge","oldValue":null,"newValue":"كتاب المعرفة","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:common-expert-sigil","oldValue":null,"newValue":"ختم الخبير الشائع","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:holger-sigil","oldValue":null,"newValue":"ختم هولجر","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:agnes-sigil","oldValue":null,"newValue":"ختم أغنيس","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:cyrille-sigil","oldValue":null,"newValue":"ختم سيريل","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:frontier-supply","oldValue":null,"newValue":"إمدادات الطليعة","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:trek-supplies","oldValue":null,"newValue":"إمدادات السفر","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:compass","oldValue":null,"newValue":"بوصلة","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:crystallite-core","oldValue":null,"newValue":"نواة كريستالية","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:fire-crystal","oldValue":null,"newValue":"كريستال ناري","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:fire-crystal-shard","oldValue":null,"newValue":"شظية كريستال ناري","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:frosty-prospector","oldValue":null,"newValue":"مخطط الكنز","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:ocean-scanner","oldValue":null,"newValue":"ماسح المحيط","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:strengthening-serum","oldValue":null,"newValue":"مصل تقوية","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:energizing-potion","oldValue":null,"newValue":"جرعة التنشيط","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:taming-manual","oldValue":null,"newValue":"دليل الترويض","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:common-wild-mark","oldValue":null,"newValue":"علامة برية شائعة","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:advanced-wild-mark","oldValue":null,"newValue":"علامة برية متقدمة","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:fyre-crystal-chest","oldValue":null,"newValue":"صندوق كريستال ناري","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:pet-food","oldValue":null,"newValue":"طعام حيوان أليف","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:frostsea-chief-chest","oldValue":null,"newValue":"صندوق حاكم البحر المتجمد","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:frostsea-construction-chest","oldValue":null,"newValue":"صندوق تسريع البحر المتجمد","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:fire-crystal-ember-2","oldValue":null,"newValue":"جمرة كريستال ناري","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:custom-epic-hero-shard-chest","oldValue":null,"newValue":"صندوق شظايا البطل الملحمي المخصص","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:gem-of-enigma","oldValue":null,"newValue":"جوهرة انيجما","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:ahmose-lucky-chest","oldValue":null,"newValue":"صندوق حظ [البطل]","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:transfer-pass","oldValue":null,"newValue":"تذكرة الانتقال","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:frostsea-gear-chest","oldValue":null,"newValue":"صندوق عتاد البحر المتجمد","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:refined-fire-crystal","oldValue":null,"newValue":"كريستال ناري مكرر","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:truck-voucher","oldValue":null,"newValue":"قسيمة شاحنة","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:icefisher-voucher","oldValue":null,"newValue":"قسيمة الصيد في الجليد","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:lost-coin","oldValue":null,"newValue":"العملة المفقودة","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:skin-token","oldValue":null,"newValue":"رمز المظهر","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:pocket-watch","oldValue":null,"newValue":"ساعة الجيب","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:pickaxe","oldValue":null,"newValue":"الفأس","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:snow-shovel","oldValue":null,"newValue":"مجرفة الثلج","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:charm-secrets","oldValue":null,"newValue":"أسرار تميمة","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:training-capacity-enhance-2h","oldValue":null,"newValue":"تعزيز القدرات التدريبية (2ساعة)","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:horn-of-the-cryptid","oldValue":null,"newValue":"قرن الوحش الغامض","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:mark-of-valor","oldValue":null,"newValue":"علامة الشجاعة","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:lucky-chip","oldValue":null,"newValue":"رقاقة الحظ","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:scattered-parts","oldValue":null,"newValue":"اجزاء متفرقة","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:trade-voucher","oldValue":null,"newValue":"قسائم التداول","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:fortune-token","oldValue":null,"newValue":"رموز الحظ","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:thorn-of-enigma","oldValue":null,"newValue":"ثورن انيجما","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:lantern","oldValue":null,"newValue":"فانوس","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:reel-stabilizer","oldValue":null,"newValue":"مُثبت البكرة","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:horn-of-poseidon","oldValue":null,"newValue":"بوق بوسيدون","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:random-chief-charm-material-chest","oldValue":null,"newValue":"صندوق مواد تميمة الحاكم العشوائي","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:gold-key","oldValue":null,"newValue":"المفتاح الذهبي","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:platinum-key","oldValue":null,"newValue":"المفتاح البلاتيني","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:explosive-arrowhead","oldValue":null,"newValue":"رؤوس أسهم متفجرة","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:mythic-expedition-skill-manual","oldValue":null,"newValue":"تعليمات حملة استكشافية خيالية","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:mystery-badge","oldValue":null,"newValue":"شارة الغموض","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:rare-general-hero-shard","oldValue":null,"newValue":"شظية البطل العام النادر","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:epic-general-hero-shard","oldValue":null,"newValue":"شظية البطل العام الملحمي","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:mythic-general-hero-shard","oldValue":null,"newValue":"شظية البطل العام الخيالي","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:chief-gear-variety-chest","oldValue":null,"newValue":"صندوق عتاد الحاكم المتنوع","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:treasure-hunt-chest","oldValue":null,"newValue":"صندوق البحث عن الكنز","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:lucky-hero-gear-chest","oldValue":null,"newValue":"صندوق عتاد البطل المحظوظ","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:custom-epic-hero-gear-chest","oldValue":null,"newValue":"صندوق عتاد البطل الملحمي المخصص","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:custom-mythic-hero-gear-chest","oldValue":null,"newValue":"صندوق عتاد البطل الخيالي المخصص","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:frostsea-xp-chest","oldValue":null,"newValue":"صندوق خبرة البحر المتجمد","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:frostsea-mastery-chest","oldValue":null,"newValue":"صندوق إتقان البحر المتجمد","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:frostsea-speedup-chest","oldValue":null,"newValue":"صندوق تسريع البحر المتجمد","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:frostsea-hero-chest","oldValue":null,"newValue":"صندوق بطل البحر المتجمد","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:frostsea-tech-chest","oldValue":null,"newValue":"صندوق تقنية البحر المتجمد","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:frostsea-training-chest","oldValue":null,"newValue":"صندوق تدريب البحر المتجمد","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:frostsea-fishing-chest","oldValue":null,"newValue":"صندوق صيد البحر المتجمد","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:mercenary-help-chest","oldValue":null,"newValue":"صندوق مساعدة المرتزقة","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:pet-advancement-materials-custom-chest","oldValue":null,"newValue":"صندوق مواد تقدم حيوان أليف مخصص","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:loot-2","oldValue":null,"newValue":"غنيمة","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:lv-1-custom-resource-chest","oldValue":null,"newValue":"صندوق الموارد المخصص من المستوى 2","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:scattered-supplies","oldValue":null,"newValue":"مستلزمات متناثرة","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:war-chant-custom-chest","oldValue":null,"newValue":"صندوق مخصص أنشودة الحرب","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:chief-rename-card","oldValue":null,"newValue":"بطاقة إعادة تسمية الحاكم","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:authority","oldValue":null,"newValue":"السلطة","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:loyalty","oldValue":null,"newValue":"الولاء","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:starry-lighthouse-blueprint","oldValue":null,"newValue":"مخطط المنارة المرصعة بالنجوم","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:general-accessory-construction-contract","oldValue":null,"newValue":"عقد بناء الإكسسوارات العامة","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:mythic-general-decoration-component","oldValue":null,"newValue":"مكون الزخارف العامة الخيالية","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:island-prosperity","oldValue":null,"newValue":"الازدهار","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:frost-star","oldValue":null,"newValue":"نجوم الجليد","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:life-essence","oldValue":null,"newValue":"جوهر الحياة","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:chief-gear-materials-chest","oldValue":null,"newValue":"صندوق مواد عتاد الحاكم","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:rare-expedition-skill-manual","oldValue":null,"newValue":"تعليمات حملة استكشافية نادرة","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:epic-expedition-skill-manual","oldValue":null,"newValue":"تعليمات حملة استكشافية ملحمية","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:epic-exploration-skill-manual","oldValue":null,"newValue":"دليل الاستكشاف الملحمي","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:mythic-exploration-skill-manual","oldValue":null,"newValue":"دليل الاستكشاف الخيالي","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:chief-stamina","oldValue":null,"newValue":"قدرة تحمل الحاكم","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:steel","oldValue":null,"newValue":"صلب","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:hero-xp","oldValue":null,"newValue":"خبرة البطل","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:iron","oldValue":null,"newValue":"حديد","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:coal","oldValue":null,"newValue":"فحم","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:wood","oldValue":null,"newValue":"خشب","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:meat","oldValue":null,"newValue":"اللحم","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:advanced-teleporter","oldValue":null,"newValue":"ناقل متقدم","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:alliance-teleporter","oldValue":null,"newValue":"ناقل التحالف","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:territory-teleporter","oldValue":null,"newValue":"ناقل الإقليم","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:random-teleporter","oldValue":null,"newValue":"ناقل عشوائي","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:mithril","oldValue":null,"newValue":"ميثريل","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:lunar-amber","oldValue":null,"newValue":"الكهرمان القمري","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:hardened-alloy","oldValue":null,"newValue":"سبيكة صلبة","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:loyalty-tag","oldValue":null,"newValue":"علامة الولاء","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:charm-design","oldValue":null,"newValue":"تصميم تميمة","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:charm-guide","oldValue":null,"newValue":"دليل تميمة","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:gems","oldValue":null,"newValue":"الجواهر","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:design-plans","oldValue":null,"newValue":"خطط التصميم","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:polishing-solution","oldValue":null,"newValue":"محلول التلميع","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:35:58.033Z","action":"name-ar-applied-verified","uid":"item:essence-stones","oldValue":null,"newValue":"أحجار الجوهر","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:36:15.839Z","action":"sync-arabic-names-to-site","detail":"heroesNameArSynced=21 eventsNameArSynced=14 siteSkillsIngested=0","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:36:44.863Z","action":"sync-arabic-names-to-site","detail":"heroesNameArSynced=0 eventsNameArSynced=0 siteSkillsIngested=3","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:38:10.689Z","action":"sync-arabic-names-to-site","detail":"heroesNameArSynced=21 eventsNameArSynced=14 siteSkillsIngested=0 entitiesMirrored=222","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:40:11.865Z","action":"missing-heroes-skills-ingested","detail":"jordan: skills=9 (expl=3 expd=6 talent=0) arHref=none | nikola: skills=9 (expl=3 expd=6 talent=0) arHref=none | aisha: skills=9 (expl=3 expd=6 talent=0) arHref=none","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:41:12.198Z","action":"missing-heroes-skills-ingested","detail":"jordan: skills=9 (expl=3 expd=6 talent=0) arHref=/ar/hero/%d8%ba%d9%88%d8%b1%d8%af%d8%a7%d9%86 | nikola: skills=9 (expl=3 expd=6 talent=0) arHref=/ar/hero/%d9%86%d9%8a%d9%83%d9%88%d9%84%d8%a7 | aisha: skills=9 (expl=3 expd=6 talent=0) arHref=/ar/hero/%d8%b9%d8%a7%d8%a6%d8%b4%d8%a9","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:lancer-armor-vi","oldValue":null,"newValue":"VI درع رامي الرماح","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:lancer-armor-v","oldValue":null,"newValue":"V درع رامي الرماح","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:lancer-armor-iv","oldValue":null,"newValue":"IV درع رامي الرماح","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:lancer-armor-iii","oldValue":null,"newValue":"III درع رامي الرماح","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:lancer-armor-ii","oldValue":null,"newValue":"II درع رامي الرماح","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:lancer-armor-i","oldValue":null,"newValue":"I درع رامي الرماح","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:marksman-armor-vi","oldValue":null,"newValue":"VI درع الرماة","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:marksman-armor-v","oldValue":null,"newValue":"V درع الرماة","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:marksman-armor-iv","oldValue":null,"newValue":"IV درع الرماة","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:marksman-armor-iii","oldValue":null,"newValue":"III درع الرماة","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:marksman-armor-ii","oldValue":null,"newValue":"II درع الرماة","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:marksman-armor-i","oldValue":null,"newValue":"I درع الرماة","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:lancer-upgrade-vi","oldValue":null,"newValue":"VI ترقية الرمح","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:lancer-upgrade-v","oldValue":null,"newValue":"V ترقية الرمح","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:lancer-upgrade-iv","oldValue":null,"newValue":"IV ترقية الرمح","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:lancer-upgrade-iii","oldValue":null,"newValue":"III ترقية الرمح","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:lancer-upgrade-ii","oldValue":null,"newValue":"II ترقية الرمح","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:lancer-upgrade-i","oldValue":null,"newValue":"I ترقية الرمح","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:targeted-sniping-vi","oldValue":null,"newValue":"VI القنص المستهدف","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:targeted-sniping-v","oldValue":null,"newValue":"V القنص المستهدف","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:targeted-sniping-iv","oldValue":null,"newValue":"IV القنص المستهدف","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:targeted-sniping-iii","oldValue":null,"newValue":"III توسع الفوج","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:targeted-sniping-ii","oldValue":null,"newValue":"II القنص المستهدف","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:targeted-sniping-i","oldValue":null,"newValue":"I القنص المستهدف","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:regimental-expansion-vi","oldValue":null,"newValue":"VI توسع الفوج","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:regimental-expansion-v","oldValue":null,"newValue":"V توسع الفوج","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:regimental-expansion-iv","oldValue":null,"newValue":"IV توسع الفوج","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:regimental-expansion-iii","oldValue":null,"newValue":"III توسع الفوج","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:regimental-expansion-ii","oldValue":null,"newValue":"II توسع الفوج","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:regimental-expansion-i","oldValue":null,"newValue":"I توسع الفوج","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:assaut-techniques-vi","oldValue":null,"newValue":"VI تقنيات الاعتداء","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:assaut-techniques-v","oldValue":null,"newValue":"V تقنيات الاعتداء","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:assaut-techniques-iv","oldValue":null,"newValue":"IV تقنيات الاعتداء","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:assaut-techniques-iii","oldValue":null,"newValue":"III تقنيات الاعتداء","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:assaut-techniques-ii","oldValue":null,"newValue":"II تقنيات الاعتداء","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:assaut-techniques-i","oldValue":null,"newValue":"I تقنيات الاعتداء","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:survival-techniques-vi","oldValue":null,"newValue":"VI تقنيات البقاء علي قيد الحياة","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:survival-techniques-v","oldValue":null,"newValue":"V تقنيات البقاء علي قيد الحياة","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:survival-techniques-iv","oldValue":null,"newValue":"IV تقنيات البقاء علي قيد الحياة","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:survival-techniques-iii","oldValue":null,"newValue":"III تقنيات البقاء علي قيد الحياة","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:survival-techniques-ii","oldValue":null,"newValue":"II تقنيات البقاء علي قيد الحياة","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:survival-techniques-i","oldValue":null,"newValue":"I تقنيات البقاء علي قيد الحياة","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:bulwark-formations-vi","oldValue":null,"newValue":"VI تشكيلات الحصن","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:bulwark-formations-v","oldValue":null,"newValue":"V تشكيلات الحصن","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:bulwark-formations-iv","oldValue":null,"newValue":"IV تشكيلات الحصن","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:bulwark-formations-iii","oldValue":null,"newValue":"III تشكيلات الحصن","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:bulwark-formations-ii","oldValue":null,"newValue":"II تشكيلات الحصن","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:bulwark-formations-i","oldValue":null,"newValue":"I تشكيلات الحصن","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:picket-lines-vi","oldValue":null,"newValue":"VI خطوط الاعتصام","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:picket-lines-v","oldValue":null,"newValue":"V خطوط الاعتصام","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:picket-lines-iv","oldValue":null,"newValue":"IV خطوط الاعتصام","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:picket-lines-iii","oldValue":null,"newValue":"III خطوط الاعتصام","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:picket-lines-ii","oldValue":null,"newValue":"II خطوط الاعتصام","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:picket-lines-i","oldValue":null,"newValue":"I خطوط الاعتصام","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:shield-upgrade-vi","oldValue":null,"newValue":"VI ترقية الدرع","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:shield-upgrade-v","oldValue":null,"newValue":"V ترقية الدرع","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:shield-upgrade-iv","oldValue":null,"newValue":"IV ترقية الدرع","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:shield-upgrade-iii","oldValue":null,"newValue":"III ترقية الدرع","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:shield-upgrade-ii","oldValue":null,"newValue":"II ترقية الدرع","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:shield-upgrade-i","oldValue":null,"newValue":"I ترقية الدرع","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:defensive-formation-vi","oldValue":null,"newValue":"VI تشكيلات دفاعية","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:defensive-formation-v","oldValue":null,"newValue":"V تشكيلات دفاعية","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:defensive-formation-iv","oldValue":null,"newValue":"IV تشكيلات دفاعية","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:defensive-formation-iii","oldValue":null,"newValue":"III تشكيلات دفاعية","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:defensive-formation-ii","oldValue":null,"newValue":"II تشكيلات دفاعية","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:defensive-formation-i","oldValue":null,"newValue":"I تشكيلات دفاعية","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:skirmishing-vi","oldValue":null,"newValue":"VI مناوشات","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:skirmishing-v","oldValue":null,"newValue":"V مناوشات","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:skirmishing-iv","oldValue":null,"newValue":"IV مناوشات","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:skirmishing-iii","oldValue":null,"newValue":"III مناوشات","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:skirmishing-ii","oldValue":null,"newValue":"II مناوشات","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:skirmishing-i","oldValue":null,"newValue":"I مناوشات","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:precision-targeting-vi","oldValue":null,"newValue":"VI استهداف دقيق","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:precision-targeting-v","oldValue":null,"newValue":"V استهداف دقيق","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:precision-targeting-iv","oldValue":null,"newValue":"IV استهداف دقيق","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:precision-targeting-iii","oldValue":null,"newValue":"III استهداف دقيق","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:precision-targeting-ii","oldValue":null,"newValue":"II استهداف دقيق","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:precision-targeting-i","oldValue":null,"newValue":"I استهداف دقيق","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:close-combat-vi","oldValue":null,"newValue":"VI قتال قريب","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:close-combat-v","oldValue":null,"newValue":"V قتال قريب","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:close-combat-iv","oldValue":null,"newValue":"IV قتال قريب","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:close-combat-iii","oldValue":null,"newValue":"III قتال قريب","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:close-combat-ii","oldValue":null,"newValue":"II قتال قريب","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:close-combat-i","oldValue":null,"newValue":"I قتال قريب","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:reprisal-tactics-vi","oldValue":null,"newValue":"VI تكتيكات الانتقام","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:reprisal-tactics-v","oldValue":null,"newValue":"V تكتيكات الانتقام","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:reprisal-tactics-iv","oldValue":null,"newValue":"IV تكتيكات الانتقام","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:reprisal-tactics-iii","oldValue":null,"newValue":"III تكتيكات الانتقام","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:reprisal-tactics-ii","oldValue":null,"newValue":"II تكتيكات الانتقام","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:reprisal-tactics-i","oldValue":null,"newValue":"I تكتيكات الانتقام","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:special-defensive-training-vi","oldValue":null,"newValue":"VI التدريب الدفاعي الخاص","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:special-defensive-training-v","oldValue":null,"newValue":"V التدريب الدفاعي الخاص","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:special-defensive-training-iv","oldValue":null,"newValue":"IV التدريب الدفاعي الخاص","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:special-defensive-training-iii","oldValue":null,"newValue":"III التدريب الدفاعي الخاص","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:special-defensive-training-ii","oldValue":null,"newValue":"II التدريب الدفاعي الخاص","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:special-defensive-training-i","oldValue":null,"newValue":"I التدريب الدفاعي الخاص","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:weapons-prep-vi","oldValue":null,"newValue":"VI إعداد الأسلحة","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:weapons-prep-v","oldValue":null,"newValue":"V إعداد الأسلحة","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:weapons-prep-iv","oldValue":null,"newValue":"IV إعداد الأسلحة","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:weapons-prep-iii","oldValue":null,"newValue":"III إعداد الأسلحة","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:weapons-prep-ii","oldValue":null,"newValue":"II إعداد الأسلحة","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:29.311Z","action":"name-ar-applied-verified","uid":"research:weapons-prep-i","oldValue":null,"newValue":"I إعداد الأسلحة","sourceId":"official-wiki"}
+{"ts":"2026-12-15T14:53:39.750Z","action":"sync-arabic-names-to-site","detail":"heroesNameArSynced=0 eventsNameArSynced=0 siteSkillsIngested=0 entitiesMirrored=102","sourceId":"official-wiki"}
+{"ts":"2026-12-15T15:09:42.460Z","action":"name-ar-corrected-wiki-error","uid":"research:targeted-sniping-iii","reason":"Official wiki AR listing itself shows wrong name (regimental expansion) at this position; neighbors confirm targeted-sniping pattern. Reverted to needs-review without inventing a name.","sourceId":"official-wiki"}
+{"ts":"2026-12-15T15:09:48.092Z","action":"sync-arabic-names-to-site","detail":"heroesNameArSynced=0 eventsNameArSynced=0 siteSkillsIngested=0 entitiesMirrored=0","sourceId":"official-wiki"}
+{"ts":"2026-12-15T15:10:34.038Z","action":"entity-name-ar-cleared","uid":"research:targeted-sniping-iii","reason":"Mirror of names-bank correction (wiki AR error); site sections already regenerated with arName null."}

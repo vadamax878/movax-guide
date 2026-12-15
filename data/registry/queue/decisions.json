@@ -1,0 +1,721 @@
+{
+  "version": "1.0.0",
+  "exportedAt": "2026-12-15T14:53:22.688Z",
+  "note": "Final-phase batch: Arabic research names from official wiki AR listing, roman-validated pairing, EN-name bridge (Assaut normalized). Applied as verified (never official).",
+  "decisions": [
+    {
+      "uid": "research:lancer-armor-vi",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "VI درع رامي الرماح",
+      "action": "approve"
+    },
+    {
+      "uid": "research:lancer-armor-v",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "V درع رامي الرماح",
+      "action": "approve"
+    },
+    {
+      "uid": "research:lancer-armor-iv",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "IV درع رامي الرماح",
+      "action": "approve"
+    },
+    {
+      "uid": "research:lancer-armor-iii",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "III درع رامي الرماح",
+      "action": "approve"
+    },
+    {
+      "uid": "research:lancer-armor-ii",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "II درع رامي الرماح",
+      "action": "approve"
+    },
+    {
+      "uid": "research:lancer-armor-i",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "I درع رامي الرماح",
+      "action": "approve"
+    },
+    {
+      "uid": "research:marksman-armor-vi",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "VI درع الرماة",
+      "action": "approve"
+    },
+    {
+      "uid": "research:marksman-armor-v",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "V درع الرماة",
+      "action": "approve"
+    },
+    {
+      "uid": "research:marksman-armor-iv",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "IV درع الرماة",
+      "action": "approve"
+    },
+    {
+      "uid": "research:marksman-armor-iii",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "III درع الرماة",
+      "action": "approve"
+    },
+    {
+      "uid": "research:marksman-armor-ii",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "II درع الرماة",
+      "action": "approve"
+    },
+    {
+      "uid": "research:marksman-armor-i",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "I درع الرماة",
+      "action": "approve"
+    },
+    {
+      "uid": "research:lancer-upgrade-vi",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "VI ترقية الرمح",
+      "action": "approve"
+    },
+    {
+      "uid": "research:lancer-upgrade-v",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "V ترقية الرمح",
+      "action": "approve"
+    },
+    {
+      "uid": "research:lancer-upgrade-iv",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "IV ترقية الرمح",
+      "action": "approve"
+    },
+    {
+      "uid": "research:lancer-upgrade-iii",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "III ترقية الرمح",
+      "action": "approve"
+    },
+    {
+      "uid": "research:lancer-upgrade-ii",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "II ترقية الرمح",
+      "action": "approve"
+    },
+    {
+      "uid": "research:lancer-upgrade-i",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "I ترقية الرمح",
+      "action": "approve"
+    },
+    {
+      "uid": "research:targeted-sniping-vi",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "VI القنص المستهدف",
+      "action": "approve"
+    },
+    {
+      "uid": "research:targeted-sniping-v",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "V القنص المستهدف",
+      "action": "approve"
+    },
+    {
+      "uid": "research:targeted-sniping-iv",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "IV القنص المستهدف",
+      "action": "approve"
+    },
+    {
+      "uid": "research:targeted-sniping-iii",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "III توسع الفوج",
+      "action": "approve"
+    },
+    {
+      "uid": "research:targeted-sniping-ii",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "II القنص المستهدف",
+      "action": "approve"
+    },
+    {
+      "uid": "research:targeted-sniping-i",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "I القنص المستهدف",
+      "action": "approve"
+    },
+    {
+      "uid": "research:regimental-expansion-vi",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "VI توسع الفوج",
+      "action": "approve"
+    },
+    {
+      "uid": "research:regimental-expansion-v",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "V توسع الفوج",
+      "action": "approve"
+    },
+    {
+      "uid": "research:regimental-expansion-iv",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "IV توسع الفوج",
+      "action": "approve"
+    },
+    {
+      "uid": "research:regimental-expansion-iii",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "III توسع الفوج",
+      "action": "approve"
+    },
+    {
+      "uid": "research:regimental-expansion-ii",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "II توسع الفوج",
+      "action": "approve"
+    },
+    {
+      "uid": "research:regimental-expansion-i",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "I توسع الفوج",
+      "action": "approve"
+    },
+    {
+      "uid": "research:assaut-techniques-vi",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "VI تقنيات الاعتداء",
+      "action": "approve"
+    },
+    {
+      "uid": "research:assaut-techniques-v",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "V تقنيات الاعتداء",
+      "action": "approve"
+    },
+    {
+      "uid": "research:assaut-techniques-iv",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "IV تقنيات الاعتداء",
+      "action": "approve"
+    },
+    {
+      "uid": "research:assaut-techniques-iii",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "III تقنيات الاعتداء",
+      "action": "approve"
+    },
+    {
+      "uid": "research:assaut-techniques-ii",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "II تقنيات الاعتداء",
+      "action": "approve"
+    },
+    {
+      "uid": "research:assaut-techniques-i",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "I تقنيات الاعتداء",
+      "action": "approve"
+    },
+    {
+      "uid": "research:survival-techniques-vi",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "VI تقنيات البقاء علي قيد الحياة",
+      "action": "approve"
+    },
+    {
+      "uid": "research:survival-techniques-v",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "V تقنيات البقاء علي قيد الحياة",
+      "action": "approve"
+    },
+    {
+      "uid": "research:survival-techniques-iv",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "IV تقنيات البقاء علي قيد الحياة",
+      "action": "approve"
+    },
+    {
+      "uid": "research:survival-techniques-iii",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "III تقنيات البقاء علي قيد الحياة",
+      "action": "approve"
+    },
+    {
+      "uid": "research:survival-techniques-ii",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "II تقنيات البقاء علي قيد الحياة",
+      "action": "approve"
+    },
+    {
+      "uid": "research:survival-techniques-i",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "I تقنيات البقاء علي قيد الحياة",
+      "action": "approve"
+    },
+    {
+      "uid": "research:bulwark-formations-vi",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "VI تشكيلات الحصن",
+      "action": "approve"
+    },
+    {
+      "uid": "research:bulwark-formations-v",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "V تشكيلات الحصن",
+      "action": "approve"
+    },
+    {
+      "uid": "research:bulwark-formations-iv",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "IV تشكيلات الحصن",
+      "action": "approve"
+    },
+    {
+      "uid": "research:bulwark-formations-iii",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "III تشكيلات الحصن",
+      "action": "approve"
+    },
+    {
+      "uid": "research:bulwark-formations-ii",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "II تشكيلات الحصن",
+      "action": "approve"
+    },
+    {
+      "uid": "research:bulwark-formations-i",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "I تشكيلات الحصن",
+      "action": "approve"
+    },
+    {
+      "uid": "research:picket-lines-vi",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "VI خطوط الاعتصام",
+      "action": "approve"
+    },
+    {
+      "uid": "research:picket-lines-v",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "V خطوط الاعتصام",
+      "action": "approve"
+    },
+    {
+      "uid": "research:picket-lines-iv",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "IV خطوط الاعتصام",
+      "action": "approve"
+    },
+    {
+      "uid": "research:picket-lines-iii",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "III خطوط الاعتصام",
+      "action": "approve"
+    },
+    {
+      "uid": "research:picket-lines-ii",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "II خطوط الاعتصام",
+      "action": "approve"
+    },
+    {
+      "uid": "research:picket-lines-i",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "I خطوط الاعتصام",
+      "action": "approve"
+    },
+    {
+      "uid": "research:shield-upgrade-vi",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "VI ترقية الدرع",
+      "action": "approve"
+    },
+    {
+      "uid": "research:shield-upgrade-v",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "V ترقية الدرع",
+      "action": "approve"
+    },
+    {
+      "uid": "research:shield-upgrade-iv",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "IV ترقية الدرع",
+      "action": "approve"
+    },
+    {
+      "uid": "research:shield-upgrade-iii",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "III ترقية الدرع",
+      "action": "approve"
+    },
+    {
+      "uid": "research:shield-upgrade-ii",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "II ترقية الدرع",
+      "action": "approve"
+    },
+    {
+      "uid": "research:shield-upgrade-i",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "I ترقية الدرع",
+      "action": "approve"
+    },
+    {
+      "uid": "research:defensive-formation-vi",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "VI تشكيلات دفاعية",
+      "action": "approve"
+    },
+    {
+      "uid": "research:defensive-formation-v",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "V تشكيلات دفاعية",
+      "action": "approve"
+    },
+    {
+      "uid": "research:defensive-formation-iv",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "IV تشكيلات دفاعية",
+      "action": "approve"
+    },
+    {
+      "uid": "research:defensive-formation-iii",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "III تشكيلات دفاعية",
+      "action": "approve"
+    },
+    {
+      "uid": "research:defensive-formation-ii",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "II تشكيلات دفاعية",
+      "action": "approve"
+    },
+    {
+      "uid": "research:defensive-formation-i",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "I تشكيلات دفاعية",
+      "action": "approve"
+    },
+    {
+      "uid": "research:skirmishing-vi",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "VI مناوشات",
+      "action": "approve"
+    },
+    {
+      "uid": "research:skirmishing-v",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "V مناوشات",
+      "action": "approve"
+    },
+    {
+      "uid": "research:skirmishing-iv",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "IV مناوشات",
+      "action": "approve"
+    },
+    {
+      "uid": "research:skirmishing-iii",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "III مناوشات",
+      "action": "approve"
+    },
+    {
+      "uid": "research:skirmishing-ii",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "II مناوشات",
+      "action": "approve"
+    },
+    {
+      "uid": "research:skirmishing-i",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "I مناوشات",
+      "action": "approve"
+    },
+    {
+      "uid": "research:precision-targeting-vi",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "VI استهداف دقيق",
+      "action": "approve"
+    },
+    {
+      "uid": "research:precision-targeting-v",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "V استهداف دقيق",
+      "action": "approve"
+    },
+    {
+      "uid": "research:precision-targeting-iv",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "IV استهداف دقيق",
+      "action": "approve"
+    },
+    {
+      "uid": "research:precision-targeting-iii",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "III استهداف دقيق",
+      "action": "approve"
+    },
+    {
+      "uid": "research:precision-targeting-ii",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "II استهداف دقيق",
+      "action": "approve"
+    },
+    {
+      "uid": "research:precision-targeting-i",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "I استهداف دقيق",
+      "action": "approve"
+    },
+    {
+      "uid": "research:close-combat-vi",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "VI قتال قريب",
+      "action": "approve"
+    },
+    {
+      "uid": "research:close-combat-v",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "V قتال قريب",
+      "action": "approve"
+    },
+    {
+      "uid": "research:close-combat-iv",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "IV قتال قريب",
+      "action": "approve"
+    },
+    {
+      "uid": "research:close-combat-iii",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "III قتال قريب",
+      "action": "approve"
+    },
+    {
+      "uid": "research:close-combat-ii",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "II قتال قريب",
+      "action": "approve"
+    },
+    {
+      "uid": "research:close-combat-i",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "I قتال قريب",
+      "action": "approve"
+    },
+    {
+      "uid": "research:reprisal-tactics-vi",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "VI تكتيكات الانتقام",
+      "action": "approve"
+    },
+    {
+      "uid": "research:reprisal-tactics-v",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "V تكتيكات الانتقام",
+      "action": "approve"
+    },
+    {
+      "uid": "research:reprisal-tactics-iv",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "IV تكتيكات الانتقام",
+      "action": "approve"
+    },
+    {
+      "uid": "research:reprisal-tactics-iii",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "III تكتيكات الانتقام",
+      "action": "approve"
+    },
+    {
+      "uid": "research:reprisal-tactics-ii",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "II تكتيكات الانتقام",
+      "action": "approve"
+    },
+    {
+      "uid": "research:reprisal-tactics-i",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "I تكتيكات الانتقام",
+      "action": "approve"
+    },
+    {
+      "uid": "research:special-defensive-training-vi",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "VI التدريب الدفاعي الخاص",
+      "action": "approve"
+    },
+    {
+      "uid": "research:special-defensive-training-v",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "V التدريب الدفاعي الخاص",
+      "action": "approve"
+    },
+    {
+      "uid": "research:special-defensive-training-iv",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "IV التدريب الدفاعي الخاص",
+      "action": "approve"
+    },
+    {
+      "uid": "research:special-defensive-training-iii",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "III التدريب الدفاعي الخاص",
+      "action": "approve"
+    },
+    {
+      "uid": "research:special-defensive-training-ii",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "II التدريب الدفاعي الخاص",
+      "action": "approve"
+    },
+    {
+      "uid": "research:special-defensive-training-i",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "I التدريب الدفاعي الخاص",
+      "action": "approve"
+    },
+    {
+      "uid": "research:weapons-prep-vi",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "VI إعداد الأسلحة",
+      "action": "approve"
+    },
+    {
+      "uid": "research:weapons-prep-v",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "V إعداد الأسلحة",
+      "action": "approve"
+    },
+    {
+      "uid": "research:weapons-prep-iv",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "IV إعداد الأسلحة",
+      "action": "approve"
+    },
+    {
+      "uid": "research:weapons-prep-iii",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "III إعداد الأسلحة",
+      "action": "approve"
+    },
+    {
+      "uid": "research:weapons-prep-ii",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "II إعداد الأسلحة",
+      "action": "approve"
+    },
+    {
+      "uid": "research:weapons-prep-i",
+      "kind": "name-ar-candidate",
+      "key": "name.ar",
+      "newValue": "I إعداد الأسلحة",
+      "action": "approve"
+    }
+  ]
+}

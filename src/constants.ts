@@ -7,19 +7,19 @@ export const BATTLE_TYPES: Record<string, { label: string; labelAr: string }> = 
   exploration: { label: 'Exploration', labelAr: 'الاستكشاف' },
   arena_attack: { label: 'Arena Attack', labelAr: 'هجوم الساحة' },
   arena_defend: { label: 'Arena Defend', labelAr: 'دفاع الساحة' },
-  bear_leader: { label: 'Bear Leader', labelAr: 'قائد دب熊' },
-  bear_join: { label: 'Bear Joiner', labelAr: 'منضم لدب熊' },
+  bear_leader: { label: 'Bear Leader', labelAr: 'قائد صيد الدببة' },
+  bear_join: { label: 'Bear Joiner', labelAr: 'منضم لصيد الدببة' },
 };
 
 export const TROOP_CLASSES: Record<string, { label: string; labelAr: string }> = {
-  infantry: { label: 'Infantry', labelAr: 'مشاة' },
-  lancer: { label: 'Lancer', labelAr: 'رمح' },
-  marksman: { label: 'Marksman', labelAr: 'رماة' },
+  infantry: { label: 'Infantry', labelAr: 'المشاة' },
+  lancer: { label: 'Lancer', labelAr: 'الرماح' },
+  marksman: { label: 'Marksman', labelAr: 'الرماة' },
 };
 
 export const RARITIES: Record<string, { label: string; labelAr: string; color: string }> = {
-  rare: { label: 'Rare', labelAr: 'نادرة', color: 'text-blue-400' },
-  epic: { label: 'Epic', labelAr: 'أسطورية', color: 'text-purple-400' },
+  rare: { label: 'Rare', labelAr: 'نادر', color: 'text-blue-400' },
+  epic: { label: 'Epic', labelAr: 'ملحمي', color: 'text-purple-400' },
   mythic: { label: 'Mythic', labelAr: 'أسطورية مطلقة', color: 'text-amber-400' },
 };
 

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MOVAX GUIDE — لوحة مراجعة الموسوعة (تطوير فقط)</title>
+    <style>
+      :root {
+        --bg: #080b12; --bg2: #101722; --card: #151f2d;
+        --gold: #d6ae63; --cyan: #55c8d9;
+        --text: #f4f5f7; --muted: #929ead; --line: rgba(255,255,255,.08);
+        --ok: #4ade80; --warn: #fbbf24; --err: #f87171;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Segoe UI', Tahoma, Arial, sans-serif; }
+      header { padding: 20px 28px; border-bottom: 1px solid var(--line); background: var(--bg2); }
+      header h1 { margin: 0 0 6px; font-size: 22px; }
+      header p { margin: 0; color: var(--muted); font-size: 13px; }
+      .badge-dev { display: inline-block; background: rgba(214,174,99,.15); color: var(--gold); border: 1px solid rgba(214,174,99,.4); padding: 2px 10px; border-radius: 999px; font-size: 12px; margin-inline-start: 8px; }
+      main { padding: 24px 28px 60px; display: grid; gap: 28px; max-width: 1200px; margin: 0 auto; }
+      section { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; }
+      section h2 { margin: 0 0 14px; font-size: 17px; color: var(--gold); }
+      section h3 { margin: 18px 0 8px; font-size: 14px; color: var(--cyan); }
+      table { width: 100%; border-collapse: collapse; font-size: 13px; }
+      th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: right; vertical-align: top; }
+      th { color: var(--muted); font-weight: 600; }
+      .muted { color: var(--muted); font-size: 12px; }
+      .ok { color: var(--ok); } .warn { color: var(--warn); } .err { color: var(--err); }
+      .cand { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; background: rgba(255,255,255,.02); }
+      .cand .head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+      .cand .uid { font-family: monospace; direction: ltr; color: var(--cyan); font-size: 13px; }
+      .diff { display: flex; gap: 10px; align-items: center; margin-top: 8px; font-size: 14px; flex-wrap: wrap; }
+      .old { color: var(--err); text-decoration: line-through; }
+      .new { color: var(--ok); font-weight: 700; }
+      .arrow { color: var(--muted); }
+      .acts { display: flex; gap: 14px; margin-top: 10px; font-size: 13px; }
+      .acts label { cursor: pointer; display: flex; gap: 6px; align-items: center; }
+      .src { font-size: 12px; color: var(--muted); margin-top: 6px; }
+      .src a { color: var(--cyan); }
+      button.export { background: var(--gold); color: #1a1405; border: 0; padding: 12px 22px; border-radius: 12px; font-weight: 700; cursor: pointer; font-size: 15px; }
+      button.export:hover { opacity: .9; }
+      .cmd { background: #0a0f18; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; font-family: monospace; direction: ltr; text-align: left; font-size: 13px; overflow-x: auto; }
+      ul.tight { margin: 4px 0; padding-inline-start: 20px; font-size: 13px; }
+      .pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11px; border: 1px solid var(--line); }
+      .pill.official { color: var(--ok); border-color: rgba(74,222,128,.4); }
+      .pill.unverified { color: var(--warn); border-color: rgba(251,191,36,.4); }
+      .pill.review { color: var(--err); border-color: rgba(248,113,113,.4); }
+      .empty { color: var(--muted); font-size: 13px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>لوحة مراجعة موسوعة MOVAX GUIDE <span class="badge-dev">تطوير فقط — لا تظهر في الموقع المنشور</span></h1>
+      <p>طابور المراجعة: لا يُطبَّق أي مرشح إلا بقرارك. بعد التصدير ضع الملف في <span dir="ltr">data/registry/queue/decisions.json</span> ثم شغّل <span dir="ltr">npm run apply:candidates</span></p>
+    </header>
+    <main>
+      <section id="sources"><h2>فحص المصادر</h2><div class="empty">جارٍ التحميل…</div></section>
+      <section id="runbook">
+        <h2>تشغيل الجامعين يدويًا</h2>
+        <div class="cmd">npm run collect:json</div>
+        <div class="cmd" style="margin-top:8px">npm run collect:wiki</div>
+        <div class="cmd" style="margin-top:8px">npm run apply:candidates</div>
+        <div class="cmd" style="margin-top:8px">npm run verify:encyclopedia</div>
+        <p class="muted">سجلّات الفشل تُعرض أدناه ولا تمس البيانات المعتمدة أبدًا.</p>
+        <div id="failures"></div>
+      </section>
+      <section id="names"><h2>مراجعة الأسماء العربية</h2><div class="empty">جارٍ التحميل…</div></section>
+      <section id="candidates">
+        <h2>المعلومات الجديدة (طابور المراجعة)</h2>
+        <div class="empty">جارٍ التحميل…</div>
+        <div style="margin-top:16px">
+          <button class="export" id="exportBtn">تصدير قرارات المراجعة (decisions.json)</button>
+          <span class="muted" id="exportHint"></span>
+        </div>
+      </section>
+      <section id="missing"><h2>المعلومات الناقصة</h2><div class="empty">جارٍ التحميل…</div></section>
+      <section id="changelog"><h2>سجل آخر التحديثات</h2><div class="empty">جارٍ التحميل…</div></section>
+    </main>
+    <script type="module" src="/admin/admin.ts"></script>
+  </body>
+</html>

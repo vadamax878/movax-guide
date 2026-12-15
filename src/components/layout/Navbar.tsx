@@ -27,7 +27,7 @@ export default function Navbar() {
             to="/"
             className="flex items-center gap-2 font-heading font-bold text-2xl md:text-3xl text-white tracking-tight"
           >
-            <span className="text-[#D6AE63]">MOVAX</span> GUIDE
+            <span className="text-[#7FB0BE]">MOVAX</span> GUIDE
           </Link>
 
           <div className="hidden md:flex items-center gap-1 md:gap-6 text-right">
@@ -36,7 +36,7 @@ export default function Navbar() {
                 key={link.to}
                 to={link.to}
                 className={`text-sm md:text-base font-medium transition-colors ${
-                  isActive(link.to) ? 'text-[#D6AE63]' : 'text-[#929EAD] hover:text-white'
+                  isActive(link.to) ? 'text-[#7FB0BE]' : 'text-[#929EAD] hover:text-white'
                 }`}
               >
                 {link.label}
@@ -71,7 +71,7 @@ export default function Navbar() {
               placeholder="ابحث عن بطل، جيل، فعالية..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full px-4 py-3 bg-[#101722] border border-white/10 rounded-xl text-primary focus:outline-none focus:border-[#D6AE63] text-sm font-arabic"
+              className="w-full px-4 py-3 bg-[#101722] border border-white/10 rounded-xl text-primary focus:outline-none focus:border-[#7FB0BE] text-sm font-arabic"
             />
           </div>
         )}
@@ -85,7 +85,7 @@ export default function Navbar() {
                 onClick={() => setOpen(false)}
                 className={`block px-4 py-3 text-base font-medium transition-colors ${
                   isActive(link.to)
-                    ? 'bg-[#151F2D] text-[#D6AE63] border-r-2 border-[#D6AE63]'
+                    ? 'bg-[#151F2D] text-[#7FB0BE] border-r-2 border-[#7FB0BE]'
                     : 'text-[#929EAD] hover:text-white hover:bg-white/5'
                 }`}
               >

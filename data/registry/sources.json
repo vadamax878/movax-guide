@@ -1,0 +1,59 @@
+{
+  "version": "1.0.0",
+  "updatedAt": "2026-12-15T14:16:50.861Z",
+  "sources": [
+    {
+      "id": "wsd",
+      "name": "whiteout-survival-data (GitHub/npm)",
+      "url": "https://github.com/chiefpansancolt/whiteout-survival-data",
+      "kind": "json",
+      "access": "npm package 0.12.0 pinned in devDependencies",
+      "robotsPolicy": "n/a (package)",
+      "license": "MIT for dataset; game artwork reference-only (see ATTRIBUTION.md)",
+      "lastChecked": "2026-12-15T13:52:08.744Z",
+      "status": "ok"
+    },
+    {
+      "id": "official-wiki",
+      "name": "Whiteout Survival Wiki (official, Century Games)",
+      "url": "https://www.whiteoutsurvival.wiki/",
+      "kind": "html",
+      "access": "public HTML; WP REST API returns 401 (not used)",
+      "robotsPolicy": "robots.txt: Allow / (polite crawl, sitemap-driven, rate-limited)",
+      "license": "facts only; all prose rewritten in MOVAX voice",
+      "lastChecked": "2026-12-15T13:55:25.475Z",
+      "status": "ok"
+    },
+    {
+      "id": "wsco",
+      "name": "Whiteout Survival Community (WSCO)",
+      "url": "https://www.whiteoutsurvival-community.com/",
+      "kind": "html",
+      "access": "public static HTML databases and guides",
+      "robotsPolicy": "robots.txt: Allow / for all crawlers",
+      "license": "facts only; all prose rewritten in MOVAX voice",
+      "lastChecked": "2026-12-15T13:50:14.886Z",
+      "status": "ok"
+    },
+    {
+      "id": "wostools",
+      "name": "WoSTools",
+      "url": "https://wostools.net/",
+      "kind": "verification-only",
+      "access": "spot verification + citation links ONLY; no bulk harvest",
+      "robotsPolicy": "robots.txt: Content-Signal ai-train=no; bulk-scrape bots blocked (DMCA-sensitive)",
+      "license": "reference/citation only",
+      "lastChecked": "2026-12-15T13:50:14.886Z",
+      "status": "restricted"
+    },
+    {
+      "id": "movax-existing",
+      "name": "MOVAX GUIDE existing site data (src/data)",
+      "url": "https://github.com/vadamax878/movax-guide",
+      "kind": "internal-seed",
+      "robotsPolicy": "n/a (own repository)",
+      "lastChecked": "2026-12-15T14:16:50.861Z",
+      "status": "ok"
+    }
+  ]
+}
