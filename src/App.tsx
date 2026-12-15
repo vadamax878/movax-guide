@@ -18,6 +18,7 @@ const Pets = lazy(() => import('./pages/Pets'));
 const AboutRatings = lazy(() => import('./pages/AboutRatings'));
 const SectionHub = lazy(() => import('./pages/SectionHub'));
 const State4701 = lazy(() => import('./pages/State4701'));
+const UpgradeCalculator = lazy(() => import('./pages/UpgradeCalculator'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 function PageFallback() {
@@ -47,6 +48,7 @@ const router = createBrowserRouter([
   { path: '/pets', element: <Page><Pets /></Page> },
   { path: '/about-ratings', element: <Page><AboutRatings /></Page> },
   { path: '/state-4701', element: <Page><State4701 /></Page> },
+  { path: '/calculator', element: <Page><UpgradeCalculator /></Page> },
   { path: '/sections/:topic', element: <Page><SectionHub /></Page> },
   { path: '*', element: <Page><NotFound /></Page> },
 ]);

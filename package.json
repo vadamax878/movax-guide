@@ -20,6 +20,7 @@
     "ingest:sections": "node scripts/ingest-sections-batch.mjs",
     "gen:sections": "node scripts/generate-site-sections.mjs",
     "gen:image-map": "node scripts/generate-image-map.mjs",
+    "gen:calculator": "node scripts/generate-calculator-data.mjs",
     "collect:ar-names": "node scripts/collectors/wiki-ar-names-collector.mjs",
     "collect:ar-research": "node scripts/collectors/wiki-ar-research-collector.mjs",
     "sync:names": "node scripts/sync-arabic-names.mjs",

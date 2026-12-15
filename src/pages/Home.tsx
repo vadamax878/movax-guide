@@ -10,6 +10,7 @@ import { useEffect, useState } from 'react';
 import { useLang } from '../i18n';
 
 const SHORTCUTS = [
+  { to: '/calculator', ar: 'حاسبة التطوير', en: 'Upgrade Calculator', icon: '🧮' },
   { to: '/heroes', ar: 'قائمة الأبطال', en: 'Heroes', icon: '🦸' },
   { to: '/generations', ar: 'الأجيال 1–19', en: 'Generations 1–19', icon: '🏰' },
   { to: '/events', ar: 'الفعاليات', en: 'Events', icon: '🎯' },
@@ -33,8 +34,8 @@ export default function Home() {
   }, []);
   const latestHeroes = [...HEROES].sort((a, b) => b.generation - a.generation).slice(0, 6);
   const latestEvents = [...EVENTS].sort((a, b) => Math.max(...b.relatedGenerations, 0) - Math.max(...a.relatedGenerations, 0)).slice(0, 6);
-  // State 4701 gets its own featured card below — exclude it from the generic grid.
-  const mainSections = NAV_GROUPS.filter((g) => g.key !== 'home' && g.key !== 'state4701');
+  // State 4701 and the Calculator get their own featured cards below — exclude them from the generic grid.
+  const mainSections = NAV_GROUPS.filter((g) => g.key !== 'home' && g.key !== 'state4701' && g.key !== 'calculator');
 
   const stats = [
     { value: HEROES.length, label: t('heroesCount') },
@@ -94,6 +95,34 @@ export default function Home() {
           </div>
           <span className="shrink-0 inline-flex items-center gap-2 rounded-full bg-gradient-to-l from-[#B8934A] to-[#D6AE63] text-black font-bold text-sm px-6 py-3 shadow-[0_10px_24px_-8px_rgba(214,174,99,.5)] group-hover:scale-[1.03] transition-transform">
             {ar ? 'دخول المركز' : 'Enter Center'}
+            <span aria-hidden>{ar ? '←' : '→'}</span>
+          </span>
+        </div>
+      </Link>
+
+      {/* Upgrade Calculator featured card */}
+      <Link
+        to="/calculator"
+        className="gold-frame lift-card group block rounded-[24px] p-6 md:p-8 mb-10 md:mb-14"
+        aria-label={ar ? 'حاسبة التطوير — تكاليف المباني والأبحاث والجنود والكريستال' : 'Upgrade Calculator — building, research, troop and crystal costs'}
+      >
+        <div className="flex flex-col md:flex-row items-center gap-5 md:gap-7 text-center md:text-start">
+          <div className="shrink-0 w-16 h-16 md:w-20 md:h-20 rounded-2xl bg-[#D6AE63]/10 border border-[#D6AE63]/35 shadow-[0_0_28px_-6px_rgba(214,174,99,.35)] flex items-center justify-center text-3xl md:text-4xl" aria-hidden>
+            🧮
+          </div>
+          <div className="flex-1 min-w-0">
+            <h2 className="font-heading font-bold text-2xl md:text-3xl text-white group-hover:text-[#EAD9A8] transition-colors">
+              {ar ? 'حاسبة التطوير' : 'Upgrade Calculator'}
+            </h2>
+            <p className="text-sm text-[#929EAD] mt-0.5" dir={ar ? 'ltr' : 'rtl'}>{ar ? 'Upgrade Calculator' : 'حاسبة التطوير'}</p>
+            <p className="mt-3 text-sm md:text-[15px] leading-7 text-[#B9C4D1]">
+              {ar
+                ? 'احسب تكاليف ووقت المباني والأبحاث وتدريب الجنود والكريستال، وخطّط لعدة ترقيات في خطة واحدة مع مخزونك وعجزك.'
+                : 'Calculate building, research, troop-training and crystal costs and times; plan several upgrades in one plan against your stockpile and deficit.'}
+            </p>
+          </div>
+          <span className="shrink-0 inline-flex items-center gap-2 rounded-full bg-gradient-to-l from-[#B8934A] to-[#D6AE63] text-black font-bold text-sm px-6 py-3 shadow-[0_10px_24px_-8px_rgba(214,174,99,.5)] group-hover:scale-[1.03] transition-transform">
+            {ar ? 'فتح الحاسبة' : 'Open Calculator'}
             <span aria-hidden>{ar ? '←' : '→'}</span>
           </span>
         </div>

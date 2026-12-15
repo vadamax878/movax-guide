@@ -125,6 +125,12 @@
         .intro-leaving { animation: none !important; opacity: 0; }
         .animate-float-slow { animation: none; }
       }
+      @media print {
+        aside, header, footer, .intro-logo { display: none !important; }
+        body { background: #ffffff !important; }
+        main * { color: #141414 !important; border-color: #cccccc !important; box-shadow: none !important; text-shadow: none !important; }
+        main .gold-frame, main section, main div { background: #ffffff !important; }
+      }
     </style>
     <script type="importmap">
     {

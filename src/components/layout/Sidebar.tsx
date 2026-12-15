@@ -9,6 +9,15 @@ export const NAV_GROUPS: NavGroup[] = [
   { key: 'home', icon: '🏠', labelKey: 'home', to: '/', subs: [] },
   { key: 'state4701', icon: '🏰', labelKey: 'state4701', to: '/state-4701', subs: [] },
   {
+    key: 'calculator', icon: '🧮', labelKey: 'calculator', to: '/calculator',
+    subs: [
+      { label: 'حاسبة المباني', labelEn: 'Building Calculator', to: '/calculator' },
+      { label: 'حاسبة الأبحاث', labelEn: 'Research Calculator', to: '/calculator' },
+      { label: 'حاسبة تدريب الجنود', labelEn: 'Troop Calculator', to: '/calculator' },
+      { label: 'حاسبة الكريستال', labelEn: 'Crystal Calculator', to: '/calculator' },
+    ],
+  },
+  {
     key: 'heroes', icon: '🦸', labelKey: 'heroes', to: '/heroes',
     subs: [
       { label: 'جميع الأبطال', labelEn: 'All Heroes', to: '/heroes' },

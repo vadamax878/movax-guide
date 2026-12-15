@@ -35,6 +35,8 @@ const SECTION_TOPICS: Array<{ to: string; ar: string; en: string }> = [
   { to: '/sections/svs', ar: 'حرب الولايات SVS', en: 'SVS — State vs State' },
   { to: '/sections/guides', ar: 'الأدلة والنصائح الشائعة', en: 'Guides & Common Tips' },
   { to: '/state-4701', ar: 'مركز المقاطعة 4701', en: 'State 4701 Center' },
+  { to: '/calculator', ar: 'حاسبة التطوير', en: 'Upgrade Calculator' },
+  { to: '/calculator', ar: 'حاسبة المباني والأبحاث والكريستال', en: 'Building, Research & Crystal Calculator' },
 ];
 
 interface TopbarProps {
