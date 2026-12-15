@@ -135,7 +135,7 @@ export default function Sidebar({ collapsed, mobileOpen, onCloseMobile }: Sideba
               onClick={onCloseMobile}
               title={t(g.labelKey)}
               className={({ isActive }) =>
-                `flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors ${isActive || headerActive ? 'bg-white/10 text-[#9CC7D2]' : 'text-[#B9C4D1] hover:bg-white/5 hover:text-white'}`
+                `flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors ${isActive || headerActive ? 'bg-[#D6AE63]/10 text-white border-s-2 border-[#D6AE63]' : 'text-[#B9C4D1] hover:bg-white/5 hover:text-white'}`
               }
             >
               <span className="text-lg leading-none shrink-0" aria-hidden>{g.icon}</span>
@@ -174,7 +174,7 @@ export default function Sidebar({ collapsed, mobileOpen, onCloseMobile }: Sideba
                     <NavLink
                       to={s.to}
                       onClick={onCloseMobile}
-                      className={`block px-3 py-1.5 rounded-lg text-[13px] transition-colors ${isSubActive(s.to) ? 'bg-white/10 text-[#9CC7D2] font-semibold' : 'text-[#929EAD] hover:text-white hover:bg-white/5'}`}
+                        className={`block px-3 py-1.5 rounded-lg text-[13px] transition-colors ${isSubActive(s.to) ? 'bg-[#D6AE63]/10 text-[#EAD9A8] font-semibold' : 'text-[#929EAD] hover:text-white hover:bg-white/5'}`}
                     >
                       {label(s)}
                     </NavLink>
@@ -191,7 +191,7 @@ export default function Sidebar({ collapsed, mobileOpen, onCloseMobile }: Sideba
   const brand = (forMobile: boolean) => (
     <div className="flex items-center gap-2 px-4 h-16 border-b border-white/5 shrink-0">
       <Link to="/" onClick={onCloseMobile} className="flex items-center gap-2 font-heading font-bold text-xl text-white tracking-tight">
-        <span className="text-[#7FB0BE]">MOVAX</span>
+        <span className="text-[#D6AE63]">MOVAX</span>
         {(forMobile || !collapsed) && <span>GUIDE</span>}
       </Link>
     </div>

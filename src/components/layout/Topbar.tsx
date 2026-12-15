@@ -127,7 +127,7 @@ export default function Topbar({ collapsed, onToggleSidebar, onOpenMobile }: Top
             }}
             placeholder={t('searchPlaceholder')}
             aria-label={t('searchPlaceholder')}
-            className="w-full ps-9 pe-3 py-2 bg-[#101722] border border-white/10 rounded-xl text-sm text-white placeholder:text-[#68788c] focus:outline-none focus:border-[#7FB0BE]"
+            className="w-full ps-9 pe-3 py-2 bg-[#101722] border border-white/10 rounded-xl text-sm text-white placeholder:text-[#68788c] focus:outline-none focus:border-[#D6AE63]/70"
           />
           {searchFocus && query.trim() && (
             <div className="absolute top-full mt-2 inset-x-0 bg-[#101722] border border-white/10 rounded-xl shadow-2xl overflow-hidden max-h-80 overflow-y-auto z-50">
@@ -149,7 +149,7 @@ export default function Topbar({ collapsed, onToggleSidebar, onOpenMobile }: Top
           <button
             type="button"
             onClick={() => setLang(lang === 'ar' ? 'en' : 'ar')}
-            className="px-3 py-1.5 rounded-lg border border-white/10 text-sm text-[#B9C4D1] hover:text-white hover:border-[#7FB0BE]"
+            className="px-3 py-1.5 rounded-lg border border-white/10 text-sm text-[#B9C4D1] hover:text-white hover:border-[#D6AE63]/60"
             aria-label={t('language')}
           >
             {lang === 'ar' ? 'EN' : 'العربية'}

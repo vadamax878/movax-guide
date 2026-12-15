@@ -1,6 +1,7 @@
 import { Suspense, lazy, type ReactNode } from 'react';
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import Home from './pages/Home';
+import IntroSplash from './components/ui/IntroSplash';
 import { LangProvider, useLang } from './i18n';
 
 // Route-level code splitting: only Home ships in the initial bundle;
@@ -53,6 +54,7 @@ const router = createBrowserRouter([
 export default function App() {
   return (
     <LangProvider>
+      <IntroSplash />
       <RouterProvider router={router} />
     </LangProvider>
   );

@@ -86,6 +86,45 @@
         border: 2px solid #080B12;
       }
       ::-webkit-scrollbar-thumb:hover { background: #7FB0BE; }
+      /* === Premium layer: muted real-gold (#D6AE63) edges/details for dashboard + intro === */
+      :root { --gold-real: #D6AE63; }
+      .gold-frame {
+        border: 1px solid transparent;
+        background:
+          linear-gradient(155deg, #16202F 0%, #0D1420 55%, #111A29 100%) padding-box,
+          linear-gradient(135deg, rgba(214,174,99,.55) 0%, rgba(214,174,99,.12) 38%, rgba(85,200,217,.22) 72%, rgba(214,174,99,.45) 100%) border-box;
+        box-shadow: 0 25px 50px -20px rgba(0,0,0,.6), inset 0 1px 1px rgba(255,255,255,.04);
+      }
+      .gold-premium-text {
+        background: linear-gradient(135deg, #EAD9A8 0%, #D6AE63 45%, #B8934A 100%);
+        -webkit-background-clip: text; background-clip: text;
+        -webkit-text-fill-color: transparent; color: transparent;
+      }
+      .lift-card { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+      .lift-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 24px 48px -18px rgba(0,0,0,.7), 0 0 26px -8px rgba(214,174,99,.22), inset 0 1px 1px rgba(255,255,255,.06);
+      }
+      .lift-card:active { transform: translateY(-1px) scale(.985); }
+      a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-visible {
+        outline: 2px solid rgba(214,174,99,.85); outline-offset: 2px;
+      }
+      @keyframes introIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+      @keyframes introOut { from { opacity: 1; } to { opacity: 0; visibility: hidden; } }
+      @keyframes introGlowPulse { 0%,100% { opacity: .5; } 50% { opacity: .95; } }
+      @keyframes introRuleGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+      .intro-logo { animation: introIn .85s cubic-bezier(.22,.8,.35,1) both; }
+      .intro-tag { animation: introIn .85s .3s cubic-bezier(.22,.8,.35,1) both; }
+      .intro-rule { animation: introRuleGrow 1.3s .35s cubic-bezier(.22,.8,.35,1) both; transform-origin: center; }
+      .intro-glow { animation: introGlowPulse 2.4s ease-in-out infinite; }
+      .intro-leaving { animation: introOut .45s ease forwards; pointer-events: none; }
+      @media (prefers-reduced-motion: reduce) {
+        .lift-card, .glass-3d { transition: none; }
+        .lift-card:hover, .lift-card:active, .glass-3d:hover { transform: none; }
+        .intro-logo, .intro-tag, .intro-rule, .intro-glow { animation: none !important; }
+        .intro-leaving { animation: none !important; opacity: 0; }
+        .animate-float-slow { animation: none; }
+      }
     </style>
     <script type="importmap">
     {
