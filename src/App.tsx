@@ -1,33 +1,53 @@
+import { Suspense, lazy, type ReactNode } from 'react';
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import Home from './pages/Home';
-import HeroesIndex from './pages/HeroesIndex';
-import HeroPage from './pages/HeroPage';
-import GenerationsIndex from './pages/GenerationsIndex';
-import GenerationPage from './pages/GenerationPage';
-import EventsIndex from './pages/EventsIndex';
-import EventPage from './pages/EventPage';
-import Development from './pages/Development';
-import Economy from './pages/Economy';
-import Pets from './pages/Pets';
-import AboutRatings from './pages/AboutRatings';
-import SectionHub from './pages/SectionHub';
-import NotFound from './pages/NotFound';
-import { LangProvider } from './i18n';
+import { LangProvider, useLang } from './i18n';
+
+// Route-level code splitting: only Home ships in the initial bundle;
+// every other page (and its data) loads on demand.
+const HeroesIndex = lazy(() => import('./pages/HeroesIndex'));
+const HeroPage = lazy(() => import('./pages/HeroPage'));
+const GenerationsIndex = lazy(() => import('./pages/GenerationsIndex'));
+const GenerationPage = lazy(() => import('./pages/GenerationPage'));
+const EventsIndex = lazy(() => import('./pages/EventsIndex'));
+const EventPage = lazy(() => import('./pages/EventPage'));
+const Development = lazy(() => import('./pages/Development'));
+const Economy = lazy(() => import('./pages/Economy'));
+const Pets = lazy(() => import('./pages/Pets'));
+const AboutRatings = lazy(() => import('./pages/AboutRatings'));
+const SectionHub = lazy(() => import('./pages/SectionHub'));
+const State4701 = lazy(() => import('./pages/State4701'));
+const NotFound = lazy(() => import('./pages/NotFound'));
+
+function PageFallback() {
+  const { lang } = useLang();
+  return (
+    <div className="min-h-screen flex flex-col items-center justify-center gap-4 bg-[#080B12]">
+      <div className="w-10 h-10 rounded-full border-2 border-white/10 border-t-[#55C8D9] animate-spin" aria-hidden />
+      <p className="text-sm text-white/50">{lang === 'ar' ? 'جارٍ التحميل…' : 'Loading…'}</p>
+    </div>
+  );
+}
+
+function Page({ children }: { children: ReactNode }) {
+  return <Suspense fallback={<PageFallback />}>{children}</Suspense>;
+}
 
 const router = createBrowserRouter([
   { path: '/', element: <Home /> },
-  { path: '/heroes', element: <HeroesIndex /> },
-  { path: '/heroes/:slug', element: <HeroPage /> },
-  { path: '/generations', element: <GenerationsIndex /> },
-  { path: '/generations/:gen', element: <GenerationPage /> },
-  { path: '/events', element: <EventsIndex /> },
-  { path: '/events/:slug', element: <EventPage /> },
-  { path: '/development', element: <Development /> },
-  { path: '/economy', element: <Economy /> },
-  { path: '/pets', element: <Pets /> },
-  { path: '/about-ratings', element: <AboutRatings /> },
-  { path: '/sections/:topic', element: <SectionHub /> },
-  { path: '*', element: <NotFound /> },
+  { path: '/heroes', element: <Page><HeroesIndex /></Page> },
+  { path: '/heroes/:slug', element: <Page><HeroPage /></Page> },
+  { path: '/generations', element: <Page><GenerationsIndex /></Page> },
+  { path: '/generations/:gen', element: <Page><GenerationPage /></Page> },
+  { path: '/events', element: <Page><EventsIndex /></Page> },
+  { path: '/events/:slug', element: <Page><EventPage /></Page> },
+  { path: '/development', element: <Page><Development /></Page> },
+  { path: '/economy', element: <Page><Economy /></Page> },
+  { path: '/pets', element: <Page><Pets /></Page> },
+  { path: '/about-ratings', element: <Page><AboutRatings /></Page> },
+  { path: '/state-4701', element: <Page><State4701 /></Page> },
+  { path: '/sections/:topic', element: <Page><SectionHub /></Page> },
+  { path: '*', element: <Page><NotFound /></Page> },
 ]);
 
 export default function App() {

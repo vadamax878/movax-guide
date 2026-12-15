@@ -1,6 +1,8 @@
 import { Link, useParams } from 'react-router-dom';
 import { EVENT_BY_ID } from '../data/events';
 import Layout from '../components/layout/Layout';
+import GameImage from '../components/ui/GameImage';
+import { EVENT_IMAGES } from '../data/imageMap';
 import { useLang } from '../i18n';
 
 export default function EventPage() {
@@ -61,6 +63,7 @@ export default function EventPage() {
                 </span>
               ))}
             </div>
+            <GameImage src={EVENT_IMAGES[event.slug]} alt={event.name} eager className="w-full h-44 md:h-64 object-cover rounded-2xl" />
           </div>
         </section>
 

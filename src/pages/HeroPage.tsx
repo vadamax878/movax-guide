@@ -4,6 +4,8 @@ import { RARITIES, TROOP_CLASSES, BATTLE_TYPES } from '../constants';
 import { RatingEntry } from '../types';
 import Layout from '../components/layout/Layout';
 import HeroBadge from '../components/heroes/HeroBadge';
+import GameImage from '../components/ui/GameImage';
+import { HERO_PORTRAITS } from '../data/imageMap';
 import { useLang } from '../i18n';
 
 const CLASS_ROLE: Record<string, { ar: string; en: string }> = {
@@ -61,8 +63,9 @@ export default function HeroPage() {
           <div className="absolute -top-10 -right-10 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
           <div className="relative z-10 grid md:grid-cols-3 gap-8 items-start">
             <div className="col-span-1 md:col-span-1">
-              <div className="aspect-square w-full rounded-2xl overflow-hidden mb-6 border border-white/10 shadow-2xl">
+              <div className="aspect-square w-full rounded-2xl overflow-hidden mb-6 border border-white/10 shadow-2xl relative">
                 <HeroBadge hero={hero} />
+                <GameImage src={HERO_PORTRAITS[hero.slug]} alt={hero.name} eager className="absolute inset-0 w-full h-full object-cover object-top" />
               </div>
               <div className="flex justify-center gap-3">
                 <span className={`px-3 py-1.5 rounded-full text-xs font-bold ${rarity.color}`}>

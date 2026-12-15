@@ -4,7 +4,9 @@ import { NAV_GROUPS } from '../components/layout/Sidebar';
 import { HEROES } from '../data/heroes';
 import { EVENTS } from '../data/events';
 import { GENERATIONS } from '../data/generations';
-import { PETS_LIB } from '../data/sections';
+import GameImage from '../components/ui/GameImage';
+import { EVENT_IMAGES } from '../data/imageMap';
+import { useEffect, useState } from 'react';
 import { useLang } from '../i18n';
 
 const SHORTCUTS = [
@@ -19,6 +21,13 @@ const SHORTCUTS = [
 export default function Home() {
   const { lang, t } = useLang();
   const ar = lang === 'ar';
+  // Pet count only — load the big sections dataset lazily, off the initial bundle.
+  const [petCount, setPetCount] = useState<number | null>(null);
+  useEffect(() => {
+    let alive = true;
+    void import('../data/sections').then((m) => { if (alive) setPetCount(m.PETS_LIB.length); }).catch(() => undefined);
+    return () => { alive = false; };
+  }, []);
   const latestHeroes = [...HEROES].sort((a, b) => b.generation - a.generation).slice(0, 6);
   const latestEvents = [...EVENTS].sort((a, b) => Math.max(...b.relatedGenerations, 0) - Math.max(...a.relatedGenerations, 0)).slice(0, 6);
   const mainSections = NAV_GROUPS.filter((g) => g.key !== 'home');
@@ -37,7 +46,7 @@ export default function Home() {
           <span className="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[#B9C4D1]">{HEROES.length} {t('heroesCount')}</span>
           <span className="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[#B9C4D1]">{EVENTS.length} {t('eventsCount')}</span>
           <span className="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[#B9C4D1]">{GENERATIONS.length} {t('gensCount')}</span>
-          <span className="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[#B9C4D1]">{PETS_LIB.length} {ar ? 'حيوانًا' : 'pets'}</span>
+          {petCount != null && <span className="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[#B9C4D1]">{petCount} {ar ? 'حيوانًا' : 'pets'}</span>}
         </div>
       </section>
 
@@ -91,7 +100,7 @@ export default function Home() {
           <div className="space-y-2">
             {latestEvents.map((e) => (
               <Link key={e.slug} to={`/events/${e.slug}`} className="flex items-center justify-between gap-3 bg-[#101722] border border-white/5 rounded-xl px-4 py-2.5 hover:border-[#7FB0BE]/40">
-                <span className="text-sm text-white">{ar ? e.nameAr : e.name}</span>
+                <span className="flex items-center gap-2.5 min-w-0"><GameImage src={EVENT_IMAGES[e.slug]} alt="" className="w-16 h-10 shrink-0 rounded-md object-cover" /><span className="text-sm text-white truncate">{ar ? e.nameAr : e.name}</span></span>
                 <span className="text-[11px] text-[#929EAD]" dir="ltr">{e.name}</span>
               </Link>
             ))}

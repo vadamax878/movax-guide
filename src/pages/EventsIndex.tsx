@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { EVENTS } from '../data/events';
-import { EVENT_LIB } from '../data/sections';
 import Layout from '../components/layout/Layout';
+import GameImage from '../components/ui/GameImage';
+import { EVENT_IMAGES, EVENT_CATEGORIES } from '../data/imageMap';
 import { useLang } from '../i18n';
 
 const CATS = [
@@ -23,7 +24,7 @@ export default function EventsIndex() {
     const q = search.trim().toLocaleLowerCase('ar');
     return EVENTS.filter((e) => {
       if (cat !== 'all') {
-        const libCat = EVENT_LIB[e.slug]?.category;
+        const libCat = EVENT_CATEGORIES[e.slug];
         if (libCat !== cat) return false;
       }
       if (!q) return true;
@@ -88,7 +89,7 @@ export default function EventsIndex() {
         ) : (
         <div className="space-y-5 md:space-y-8">
           {filtered.map((event) => {
-            const libCat = EVENT_LIB[event.slug]?.category;
+            const libCat = EVENT_CATEGORIES[event.slug];
             const catLabel = libCat ? (CATS.find((c) => c.key === libCat) ? (ar ? CATS.find((c) => c.key === libCat)!.ar : CATS.find((c) => c.key === libCat)!.en) : libCat) : null;
             return (
             <Link
@@ -96,6 +97,7 @@ export default function EventsIndex() {
               to={`/events/${event.slug}`}
               className="glass-3d p-6 md:p-10 rounded-[24px] border border-white/5 group hover:border-amber-500/30 transition-all block"
             >
+              <GameImage src={EVENT_IMAGES[event.slug]} alt={event.name} className="w-full h-40 md:h-52 object-cover rounded-2xl mb-4" />
               <div className="flex items-start justify-between mb-3 gap-3">
                 <h2 className="font-heading font-bold text-xl md:text-2xl text-white group-hover:text-amber-400 transition-colors">
                   {ar ? event.nameAr : event.name}

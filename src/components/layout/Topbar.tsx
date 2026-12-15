@@ -3,8 +3,11 @@ import { useMemo, useRef, useState, useEffect } from 'react';
 import { HEROES } from '../../data/heroes';
 import { EVENTS } from '../../data/events';
 import { GENERATIONS } from '../../data/generations';
-import { PETS_LIB, BUILDINGS_LIB, EXPERTS_LIB, ITEMS_LIB, RESEARCH_LIB, TROOPS_LIB, CHIEF_GEAR_SLOTS, CHARM_SLOTS, HERO_GEAR_SLOTS } from '../../data/sections';
 import { useLang } from '../../i18n';
+
+// sections.ts (422 items, 290 research, …) is loaded lazily on first search
+// focus so it stays out of the initial bundle. Type-only import = no runtime cost.
+type SectionsModule = typeof import('../../data/sections');
 
 const COMMUNITY_SLOT_AR: Record<string, string> = {
   Cap: 'قبعة', Watch: 'ساعة يد', Coat: 'معطف', Pants: 'سروال', Ring: 'خاتم', Weapon: 'سلاح',
@@ -31,6 +34,7 @@ const SECTION_TOPICS: Array<{ to: string; ar: string; en: string }> = [
   { to: '/sections/resources', ar: 'الموارد والعملات والعناصر', en: 'Resources, Currencies & Items' },
   { to: '/sections/svs', ar: 'حرب الولايات SVS', en: 'SVS — State vs State' },
   { to: '/sections/guides', ar: 'الأدلة والنصائح الشائعة', en: 'Guides & Common Tips' },
+  { to: '/state-4701', ar: 'مركز المقاطعة 4701', en: 'State 4701 Center' },
 ];
 
 interface TopbarProps {
@@ -44,6 +48,7 @@ export default function Topbar({ collapsed, onToggleSidebar, onOpenMobile }: Top
   const [query, setQuery] = useState('');
   const [searchFocus, setSearchFocus] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [libData, setLibData] = useState<SectionsModule | null>(null);
   const searchRef = useRef<HTMLDivElement>(null);
   const settingsRef = useRef<HTMLDivElement>(null);
 
@@ -71,25 +76,25 @@ export default function Topbar({ collapsed, onToggleSidebar, onOpenMobile }: Top
     const sec = (items: ReadonlyArray<{ name: string; arName?: string | null }>, to: string, section: string, limit = 2) =>
       items.filter((i) => matchLib(i.name, i.arName)).slice(0, limit)
         .map((i): R => ({ to, title: lang === 'ar' ? (i.arName ?? i.name) : i.name, sub: i.name, section }));
-    const slots = [...CHIEF_GEAR_SLOTS, ...CHARM_SLOTS, ...HERO_GEAR_SLOTS]
+    const slots = libData ? [...libData.CHIEF_GEAR_SLOTS, ...libData.CHARM_SLOTS, ...libData.HERO_GEAR_SLOTS]
       .filter((s) => matchLib(s.name, COMMUNITY_SLOT_AR[s.name]))
       .slice(0, 3)
-      .map((s): R => ({ to: '/sections/chief', title: lang === 'ar' ? (COMMUNITY_SLOT_AR[s.name] ?? s.name) : s.name, sub: s.name, section: t('chief') }));
+      .map((s): R => ({ to: '/sections/chief', title: lang === 'ar' ? (COMMUNITY_SLOT_AR[s.name] ?? s.name) : s.name, sub: s.name, section: t('chief') })) : [];
     const topics: R[] = SECTION_TOPICS
       .filter((s) => matchLib(s.en, s.ar))
       .slice(0, 3)
       .map((s) => ({ to: s.to, title: lang === 'ar' ? s.ar : s.en, sub: s.en !== s.ar ? s.en : '', section: lang === 'ar' ? 'أقسام الموسوعة' : 'Encyclopedia sections' }));
-    const sections: R[] = [
-      ...sec(PETS_LIB, '/sections/pets', t('pets')),
-      ...sec(BUILDINGS_LIB, '/sections/buildings', lang === 'ar' ? 'المباني' : 'Buildings'),
-      ...sec(EXPERTS_LIB, '/sections/experts', lang === 'ar' ? 'الخبراء' : 'Experts'),
-      ...sec(ITEMS_LIB, '/sections/resources', t('resources')),
-      ...sec(RESEARCH_LIB, '/sections/research', lang === 'ar' ? 'الأبحاث' : 'Research'),
-      ...sec(TROOPS_LIB, '/sections/troops', t('army')),
+    const sections: R[] = libData ? [
+      ...sec(libData.PETS_LIB, '/sections/pets', t('pets')),
+      ...sec(libData.BUILDINGS_LIB, '/sections/buildings', lang === 'ar' ? 'المباني' : 'Buildings'),
+      ...sec(libData.EXPERTS_LIB, '/sections/experts', lang === 'ar' ? 'الخبراء' : 'Experts'),
+      ...sec(libData.ITEMS_LIB, '/sections/resources', t('resources')),
+      ...sec(libData.RESEARCH_LIB, '/sections/research', lang === 'ar' ? 'الأبحاث' : 'Research'),
+      ...sec(libData.TROOPS_LIB, '/sections/troops', t('army')),
       ...slots,
-    ];
+    ] : [];
     return [...heroes, ...events, ...gens, ...topics, ...sections];
-  }, [query, lang, t]);
+  }, [query, lang, t, libData]);
 
   return (
     <header className="sticky top-0 z-40 h-16 bg-[#080B12]/90 backdrop-blur-md border-b border-white/5">
@@ -116,7 +121,10 @@ export default function Topbar({ collapsed, onToggleSidebar, onOpenMobile }: Top
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            onFocus={() => setSearchFocus(true)}
+            onFocus={() => {
+              setSearchFocus(true);
+              if (!libData) void import('../../data/sections').then(setLibData).catch(() => undefined);
+            }}
             placeholder={t('searchPlaceholder')}
             aria-label={t('searchPlaceholder')}
             className="w-full ps-9 pe-3 py-2 bg-[#101722] border border-white/10 rounded-xl text-sm text-white placeholder:text-[#68788c] focus:outline-none focus:border-[#7FB0BE]"

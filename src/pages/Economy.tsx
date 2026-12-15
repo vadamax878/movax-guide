@@ -1,4 +1,6 @@
 import Layout from '../components/layout/Layout';
+import GameImage from '../components/ui/GameImage';
+import { HERO_PORTRAITS } from '../data/imageMap';
 import { HEROES } from '../data/heroes';
 import { useLang } from '../i18n';
 
@@ -75,8 +77,9 @@ export default function Economy() {
               className="glass-3d p-6 md:p-8 rounded-[24px] border border-white/5 hover:border-amber-500/30 transition-all group"
             >
               <div className="flex items-center justify-between mb-4">
-                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500/20 to-amber-900/20 flex items-center justify-center border border-amber-500/20 group-hover:border-amber-400/50 transition-colors">
+                <div className="relative overflow-hidden w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500/20 to-amber-900/20 flex items-center justify-center border border-amber-500/20 group-hover:border-amber-400/50 transition-colors">
                   <span className="text-amber-400 font-bold text-lg">{ar ? hero.nameAr : hero.name}</span>
+                  <GameImage src={HERO_PORTRAITS[hero.slug]} alt={hero.name} className="absolute inset-0 w-full h-full object-cover object-top" />
                 </div>
                 <span className="px-2 py-1 rounded bg-amber-500/10 text-amber-400 text-[10px] font-bold uppercase tracking-wider">
                   {c.gen(hero.generation)}

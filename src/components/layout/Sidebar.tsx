@@ -7,6 +7,7 @@ export interface NavGroup { key: string; icon: string; labelKey: StringKey; to: 
 
 export const NAV_GROUPS: NavGroup[] = [
   { key: 'home', icon: '🏠', labelKey: 'home', to: '/', subs: [] },
+  { key: 'state4701', icon: '🏰', labelKey: 'state4701', to: '/state-4701', subs: [] },
   {
     key: 'heroes', icon: '🦸', labelKey: 'heroes', to: '/heroes',
     subs: [

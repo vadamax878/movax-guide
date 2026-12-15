@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
 import { Generation } from '../../types';
-import { HERO_BY_SLUG } from '../../data/heroes';
+import { HERO_BY_SLUG, HEROES } from '../../data/heroes';
+import { HERO_PORTRAITS } from '../../data/imageMap';
+import GameImage from '../ui/GameImage';
 import { BATTLE_TYPES } from '../../constants';
 import { useLang } from '../../i18n';
 
@@ -11,6 +13,7 @@ interface GenerationCardProps {
 export default function GenerationCard({ gen }: GenerationCardProps) {
   const { lang } = useLang();
   const ar = lang === 'ar';
+  const topHero = HEROES.find((h) => h.name === gen.topHeroName) ?? HERO_BY_SLUG.get(gen.strongestFirst[0] ?? '');
   return (
     <Link
       to={`/generations/gen-${gen.number}`}
@@ -33,7 +36,9 @@ export default function GenerationCard({ gen }: GenerationCardProps) {
         </p>
         <div className="mb-3">
           <p className="text-[10px] font-bold text-white/40 uppercase tracking-wider mb-1.5">
-            {ar ? 'أقوى بطل' : 'Top hero'}: <span className="text-amber-400 normal-case">{ar ? gen.topHeroNameAr : gen.topHeroName}</span>
+            {ar ? 'أقوى بطل' : 'Top hero'}:{' '}
+            {topHero && <GameImage src={HERO_PORTRAITS[topHero.slug]} alt={topHero.name} className="inline-block w-8 h-8 rounded-md object-cover object-top align-middle me-2 bg-white/5" />}
+            <span className="text-amber-400 normal-case">{ar ? gen.topHeroNameAr : gen.topHeroName}</span>
           </p>
           <div className="flex flex-wrap gap-1.5 text-[10px] md:text-xs">
             {gen.topHeroBattleTypes.slice(0, 4).map((bt) => (

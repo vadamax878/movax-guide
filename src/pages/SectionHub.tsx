@@ -2,6 +2,8 @@ import { Link, useParams } from 'react-router-dom';
 import { useState } from 'react';
 import Layout from '../components/layout/Layout';
 import HeroCard from '../components/heroes/HeroCard';
+import GameImage from '../components/ui/GameImage';
+import { HERO_PORTRAITS, EVENT_IMAGES, PET_IMAGES, BUILDING_IMAGES, ITEM_IMAGES, CHIEF_GEAR_BY_SLOT_RARITY, HERO_GEAR_IMAGES } from '../data/imageMap';
 import { HEROES } from '../data/heroes';
 import { EVENTS } from '../data/events';
 import { COMBAT_PLANS } from '../data/combatPlans';
@@ -252,6 +254,7 @@ function EventList({ slugs }: { slugs: string[] }) {
     <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
       {evs.map((e) => (
         <Link key={e.slug} to={`/events/${e.slug}`} className={cardCls}>
+          <GameImage src={EVENT_IMAGES[e.slug]} alt={e.name} className="w-full h-28 object-cover rounded-xl mb-3" />
           <h3 className="font-bold text-white">{e.nameAr}</h3>
           <p className="text-xs text-[#929EAD] mt-0.5" dir="ltr">{e.name}</p>
           <div className="mt-3 flex flex-wrap gap-1.5">
@@ -299,8 +302,13 @@ export default function SectionHub() {
         <div className="grid md:grid-cols-2 gap-4">
           {HEROES.map((h) => (
             <div key={h.slug} className={cardCls}>
-              <Link to={`/heroes/${h.slug}`} className="font-bold text-white hover:text-[#9CC7D2]">{ar ? h.nameAr : h.name}</Link>
-              <span className="text-xs text-[#929EAD] ms-2" dir="ltr">{h.name} · Gen {h.generation}</span>
+              <div className="flex items-center gap-3">
+                <GameImage src={HERO_PORTRAITS[h.slug]} alt={h.name} className="w-12 h-12 shrink-0 rounded-lg object-cover object-top bg-white/5" />
+                <div>
+                  <Link to={`/heroes/${h.slug}`} className="font-bold text-white hover:text-[#9CC7D2]">{ar ? h.nameAr : h.name}</Link>
+                  <span className="block text-xs text-[#929EAD]" dir="ltr">{h.name} · Gen {h.generation}</span>
+                </div>
+              </div>
               <ul className="mt-3 space-y-2">
                 {h.skills.map((s) => (
                   <li key={s.name} className="text-[13px] text-[#B9C4D1]">
@@ -331,7 +339,7 @@ export default function SectionHub() {
             <tbody>
               {HEROES.map((h) => (
                 <tr key={h.slug} className="border-b border-white/5 hover:bg-white/[0.02]">
-                  <td className="p-3"><Link to={`/heroes/${h.slug}`} className="text-white hover:text-[#9CC7D2] font-medium">{ar ? h.nameAr : h.name}</Link> <span className="text-[#68788c] text-xs" dir="ltr">{h.name}</span></td>
+                  <td className="p-3"><GameImage src={HERO_PORTRAITS[h.slug]} alt="" className="inline-block w-8 h-8 rounded-md object-cover object-top align-middle me-2 bg-white/5" /><Link to={`/heroes/${h.slug}`} className="text-white hover:text-[#9CC7D2] font-medium">{ar ? h.nameAr : h.name}</Link> <span className="text-[#68788c] text-xs" dir="ltr">{h.name}</span></td>
                   <td className="p-3 text-center text-[#B9C4D1]">{h.generation}</td>
                   <td className="p-3 text-center"><span className={RARITIES[h.rarity]?.color}>{ar ? RARITIES[h.rarity]?.labelAr : RARITIES[h.rarity]?.label}</span></td>
                   <td className="p-3 text-center text-[#B9C4D1]">{ar ? TROOP_CLASSES[h.troopClass]?.labelAr : TROOP_CLASSES[h.troopClass]?.label}</td>
@@ -417,6 +425,7 @@ export default function SectionHub() {
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
           {PETS_LIB.map((p) => (
             <div key={p.id} className={cardCls}>
+              <GameImage src={PET_IMAGES[p.id]} alt={p.name} className="h-32 w-full object-contain mb-3" />
               <h3 className="font-bold text-white">{ar ? pickName(p.arName, p.name) : p.name}</h3>
               {ar && p.arName && <p className="text-[11px] text-[#68788c]" dir="ltr">{p.name}</p>}
               <div className="mt-2 flex flex-wrap gap-1.5">
@@ -445,7 +454,7 @@ export default function SectionHub() {
             <tbody>
               {BUILDINGS_LIB.filter((b) => matchesFilter(filter, b.name, b.arName)).map((b) => (
                 <tr key={b.id} className="border-b border-white/5 hover:bg-white/[0.02]">
-                  <td className="p-3 text-white font-medium">{ar ? (b.arName ?? b.name) : b.name}{ar && b.arName ? <span className="block text-[11px] text-[#68788c]" dir="ltr">{b.name}</span> : null}</td>
+                  <td className="p-3 text-white font-medium"><GameImage src={BUILDING_IMAGES[b.id]} alt="" className="inline-block w-10 h-10 object-contain align-middle me-2" />{ar ? (b.arName ?? b.name) : b.name}{ar && b.arName ? <span className="block text-[11px] text-[#68788c]" dir="ltr">{b.name}</span> : null}</td>
                   <td className="p-3 text-center text-[#B9C4D1]">{categoryLabel(b.category, ar)}</td>
                   <td className="p-3 text-center text-[#B9C4D1]">{b.maxLevelLabel ?? '—'}</td>
                   <td className="p-3 text-center text-[#B9C4D1]">{b.levelsCount ?? '—'}</td>
@@ -528,13 +537,17 @@ export default function SectionHub() {
           <div className={cardCls}>
             <h3 className="font-bold text-white mb-3">{ar ? 'عتاد الحاكم' : 'Chief Gear'} ({CHIEF_GEAR_SLOTS.length})</h3>
             <ul className="space-y-1.5 text-[13px] text-[#B9C4D1]">
-              {CHIEF_GEAR_SLOTS.map((g) => (
+              {CHIEF_GEAR_SLOTS.map((g) => {
+                const bestRarity = (['Mythic', 'Legendary', 'Epic', 'Rare', 'Common'] as const).find((r) => g.rarities.includes(r));
+                return (
                 <li key={g.id}>
+                  <GameImage src={bestRarity ? CHIEF_GEAR_BY_SLOT_RARITY[`${g.name}-${bestRarity}`] : undefined} alt={g.name} className="inline-block w-9 h-9 object-contain align-middle me-2" />
                   <span className="text-white/90">{ar ? (COMMUNITY_SLOT_AR[g.name] ?? g.name) : g.name}</span>{' '}
                   <span className="text-[#68788c]" dir="ltr">({g.name})</span>{' '}
                   <span className="text-[#68788c]">· {ar ? (TROOP_CLASSES[g.troopType.toLowerCase()]?.labelAr ?? g.troopType) : g.troopType} · {g.rarities.join('/')}</span>
                 </li>
-              ))}
+                );
+              })}
             </ul>
           </div>
           <div className={cardCls}>
@@ -552,13 +565,17 @@ export default function SectionHub() {
           <div className={cardCls}>
             <h3 className="font-bold text-white mb-3">{ar ? 'عتاد الأبطال' : 'Hero Gear'} ({HERO_GEAR_SLOTS.length})</h3>
             <ul className="space-y-1.5 text-[13px] text-[#B9C4D1]">
-              {HERO_GEAR_SLOTS.map((g) => (
+              {HERO_GEAR_SLOTS.map((g) => {
+                const firstVariant = g.variants[0];
+                return (
                 <li key={g.id}>
+                  <GameImage src={firstVariant ? HERO_GEAR_IMAGES[`${g.name.toLowerCase()}-${firstVariant}`] : undefined} alt={g.name} className="inline-block w-9 h-9 object-contain align-middle me-2" />
                   <span className="text-white/90">{ar ? (COMMUNITY_SLOT_AR[g.name] ?? g.name) : g.name}</span>{' '}
                   <span className="text-[#68788c]" dir="ltr">({g.name})</span>{' '}
                   <span className="text-[#68788c]">· {g.variants.map((v) => (ar ? (TROOP_CLASSES[v]?.labelAr ?? v) : v)).join('/')}</span>
                 </li>
-              ))}
+                );
+              })}
             </ul>
           </div>
         </div>
@@ -601,6 +618,7 @@ export default function SectionHub() {
               <ul className="mt-3 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-1.5 text-[13px] text-[#B9C4D1]">
                 {items.slice(0, 60).map((it) => (
                   <li key={it.id} className="text-start">
+                    <GameImage src={ITEM_IMAGES[it.id]} alt="" className="inline-block w-6 h-6 object-contain align-middle me-1.5" />
                     {ar ? (it.arName ?? it.name) : it.name}
                     {ar && it.arName && <span className="block text-[11px] text-[#68788c]" dir="ltr">{it.name}</span>}
                   </li>
@@ -621,6 +639,7 @@ export default function SectionHub() {
         <Shell topic={topic} note={libNote}>
           {ev && (
             <div className={`${cardCls} mb-6`}>
+              <GameImage src={EVENT_IMAGES[ev.slug]} alt={ev.name} className="w-full h-40 object-cover rounded-xl mb-4" />
               <Link to={`/events/${ev.slug}`} className="font-heading font-bold text-xl text-white hover:text-[#9CC7D2]">{ev.nameAr}</Link>
               <p className="text-xs text-[#929EAD]" dir="ltr">{ev.name}</p>
               <p className="mt-3 text-sm leading-7 text-[#B9C4D1]">{ev.descriptionAr}</p>
