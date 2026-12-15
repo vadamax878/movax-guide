@@ -1,0 +1,759 @@
+{
+  "generatedFrom": "scripts/build-manifest.mjs",
+  "note": "Images NOT available in whiteout-survival-data@0.12.0. No random or placeholder substitutes are used for these; the site keeps its current fallbacks (SVG hero badges / no image).",
+  "sections": {
+    "heroesMissingInLibrary": [
+      {
+        "slug": "jordan",
+        "name": "Jordan",
+        "generation": 18,
+        "currentFallback": "/images/heroes/jordan.svg"
+      },
+      {
+        "slug": "nikola",
+        "name": "Nikola",
+        "generation": 18,
+        "currentFallback": "/images/heroes/nikola.svg"
+      },
+      {
+        "slug": "aisha",
+        "name": "Aisha",
+        "generation": 18,
+        "currentFallback": "/images/heroes/aisha.svg"
+      },
+      {
+        "slug": "balor",
+        "name": "Balor",
+        "generation": 19,
+        "currentFallback": "/images/heroes/balor.svg"
+      },
+      {
+        "slug": "luca",
+        "name": "Luca",
+        "generation": 19,
+        "currentFallback": "/images/heroes/luca.svg"
+      },
+      {
+        "slug": "aurora",
+        "name": "Aurora",
+        "generation": 19,
+        "currentFallback": "/images/heroes/aurora.svg"
+      }
+    ],
+    "heroIndividualShardsMissing_genericFallbackUsed": [
+      {
+        "slug": "jeronimo",
+        "name": "Jeronimo",
+        "rarity": "mythic",
+        "genericShard": "/images/items/mythic-general-hero-shard.png"
+      },
+      {
+        "slug": "ahmose",
+        "name": "Ahmose",
+        "rarity": "mythic",
+        "genericShard": "/images/items/mythic-general-hero-shard.png"
+      },
+      {
+        "slug": "hector",
+        "name": "Hector",
+        "rarity": "mythic",
+        "genericShard": "/images/items/mythic-general-hero-shard.png"
+      },
+      {
+        "slug": "renee",
+        "name": "Renee",
+        "rarity": "mythic",
+        "genericShard": "/images/items/mythic-general-hero-shard.png"
+      },
+      {
+        "slug": "wayne",
+        "name": "Wayne",
+        "rarity": "mythic",
+        "genericShard": "/images/items/mythic-general-hero-shard.png"
+      },
+      {
+        "slug": "edith",
+        "name": "Edith",
+        "rarity": "mythic",
+        "genericShard": "/images/items/mythic-general-hero-shard.png"
+      },
+      {
+        "slug": "bradley",
+        "name": "Bradley",
+        "rarity": "mythic",
+        "genericShard": "/images/items/mythic-general-hero-shard.png"
+      },
+      {
+        "slug": "gatot",
+        "name": "Gatot",
+        "rarity": "mythic",
+        "genericShard": "/images/items/mythic-general-hero-shard.png"
+      },
+      {
+        "slug": "sonya",
+        "name": "Sonya",
+        "rarity": "mythic",
+        "genericShard": "/images/items/mythic-general-hero-shard.png"
+      },
+      {
+        "slug": "fred",
+        "name": "Fred",
+        "rarity": "mythic",
+        "genericShard": "/images/items/mythic-general-hero-shard.png"
+      },
+      {
+        "slug": "xura",
+        "name": "Xura",
+        "rarity": "mythic",
+        "genericShard": "/images/items/mythic-general-hero-shard.png"
+      },
+      {
+        "slug": "gregory",
+        "name": "Gregory",
+        "rarity": "mythic",
+        "genericShard": "/images/items/mythic-general-hero-shard.png"
+      },
+      {
+        "slug": "freya",
+        "name": "Freya",
+        "rarity": "mythic",
+        "genericShard": "/images/items/mythic-general-hero-shard.png"
+      },
+      {
+        "slug": "blanchette",
+        "name": "Blanchette",
+        "rarity": "mythic",
+        "genericShard": "/images/items/mythic-general-hero-shard.png"
+      },
+      {
+        "slug": "eleonora",
+        "name": "Eleonora",
+        "rarity": "mythic",
+        "genericShard": "/images/items/mythic-general-hero-shard.png"
+      },
+      {
+        "slug": "lloyd",
+        "name": "Lloyd",
+        "rarity": "mythic",
+        "genericShard": "/images/items/mythic-general-hero-shard.png"
+      },
+      {
+        "slug": "rufus",
+        "name": "Rufus",
+        "rarity": "mythic",
+        "genericShard": "/images/items/mythic-general-hero-shard.png"
+      },
+      {
+        "slug": "hervor",
+        "name": "Hervor",
+        "rarity": "mythic",
+        "genericShard": "/images/items/mythic-general-hero-shard.png"
+      },
+      {
+        "slug": "karol",
+        "name": "Karol",
+        "rarity": "mythic",
+        "genericShard": "/images/items/mythic-general-hero-shard.png"
+      },
+      {
+        "slug": "ligeia",
+        "name": "Ligeia",
+        "rarity": "mythic",
+        "genericShard": "/images/items/mythic-general-hero-shard.png"
+      },
+      {
+        "slug": "gisela",
+        "name": "Gisela",
+        "rarity": "mythic",
+        "genericShard": "/images/items/mythic-general-hero-shard.png"
+      },
+      {
+        "slug": "flora",
+        "name": "Flora",
+        "rarity": "mythic",
+        "genericShard": "/images/items/mythic-general-hero-shard.png"
+      },
+      {
+        "slug": "vulcanus",
+        "name": "Vulcanus",
+        "rarity": "mythic",
+        "genericShard": "/images/items/mythic-general-hero-shard.png"
+      },
+      {
+        "slug": "elif",
+        "name": "Elif",
+        "rarity": "mythic",
+        "genericShard": "/images/items/mythic-general-hero-shard.png"
+      },
+      {
+        "slug": "dominic",
+        "name": "Dominic",
+        "rarity": "mythic",
+        "genericShard": "/images/items/mythic-general-hero-shard.png"
+      },
+      {
+        "slug": "cara",
+        "name": "Cara",
+        "rarity": "mythic",
+        "genericShard": "/images/items/mythic-general-hero-shard.png"
+      },
+      {
+        "slug": "hank",
+        "name": "Hank",
+        "rarity": "mythic",
+        "genericShard": "/images/items/mythic-general-hero-shard.png"
+      },
+      {
+        "slug": "estrella",
+        "name": "Estrella",
+        "rarity": "mythic",
+        "genericShard": "/images/items/mythic-general-hero-shard.png"
+      },
+      {
+        "slug": "viveca",
+        "name": "Viveca",
+        "rarity": "mythic",
+        "genericShard": "/images/items/mythic-general-hero-shard.png"
+      },
+      {
+        "slug": "seigel",
+        "name": "Seigel",
+        "rarity": "mythic",
+        "genericShard": "/images/items/mythic-general-hero-shard.png"
+      },
+      {
+        "slug": "ursar",
+        "name": "Ursar",
+        "rarity": "mythic",
+        "genericShard": "/images/items/mythic-general-hero-shard.png"
+      },
+      {
+        "slug": "aisling",
+        "name": "Aisling",
+        "rarity": "mythic",
+        "genericShard": "/images/items/mythic-general-hero-shard.png"
+      },
+      {
+        "slug": "aiden",
+        "name": "Aiden",
+        "rarity": "mythic",
+        "genericShard": "/images/items/mythic-general-hero-shard.png"
+      },
+      {
+        "slug": "bertha",
+        "name": "Bertha",
+        "rarity": "mythic",
+        "genericShard": "/images/items/mythic-general-hero-shard.png"
+      },
+      {
+        "slug": "eleanor",
+        "name": "Eleanor",
+        "rarity": "mythic",
+        "genericShard": "/images/items/mythic-general-hero-shard.png"
+      }
+    ],
+    "events": [
+      {
+        "slug": "mollys-blessing",
+        "reason": "no image in whiteout-survival-data",
+        "libraryIdTried": "mollys-blessing"
+      },
+      {
+        "slug": "seven-day-sign-in",
+        "reason": "no image in whiteout-survival-data",
+        "libraryIdTried": "seven-day-sign-in"
+      },
+      {
+        "slug": "first-purchase",
+        "reason": "no image in whiteout-survival-data",
+        "libraryIdTried": "first-purchase"
+      },
+      {
+        "slug": "vip-packs",
+        "reason": "no image in whiteout-survival-data",
+        "libraryIdTried": "vip-packs"
+      },
+      {
+        "slug": "daily-deals",
+        "reason": "no image in whiteout-survival-data",
+        "libraryIdTried": "daily-deals"
+      },
+      {
+        "slug": "mythic-general-hero-shards",
+        "reason": "no image in whiteout-survival-data",
+        "libraryIdTried": "mythic-general-hero-shards"
+      },
+      {
+        "slug": "foundry-shop",
+        "reason": "no image in whiteout-survival-data",
+        "libraryIdTried": "foundry-shop"
+      },
+      {
+        "slug": "alliance-championship-shop",
+        "reason": "no image in whiteout-survival-data",
+        "libraryIdTried": "alliance-championship-shop"
+      },
+      {
+        "slug": "advanced-recruitment",
+        "reason": "no image in whiteout-survival-data",
+        "libraryIdTried": "advanced-recruitment"
+      },
+      {
+        "slug": "heros-mission-gen-17",
+        "reason": "no image in whiteout-survival-data",
+        "libraryIdTried": "heros-mission-gen-17"
+      },
+      {
+        "slug": "harvest-festival",
+        "reason": "no image in whiteout-survival-data",
+        "libraryIdTried": "harvest-festival"
+      },
+      {
+        "slug": "pets-guide",
+        "reason": "no image in whiteout-survival-data",
+        "libraryIdTried": "pets-guide"
+      },
+      {
+        "slug": "alliance-notes",
+        "reason": "no image in whiteout-survival-data",
+        "libraryIdTried": "alliance-notes"
+      },
+      {
+        "slug": "fortress-battle",
+        "reason": "no image in whiteout-survival-data",
+        "libraryIdTried": "fortress-battle"
+      },
+      {
+        "slug": "ruler-development",
+        "reason": "no image in whiteout-survival-data",
+        "libraryIdTried": "ruler-development"
+      },
+      {
+        "slug": "rally-secrets",
+        "reason": "no image in whiteout-survival-data",
+        "libraryIdTried": "rally-secrets"
+      },
+      {
+        "slug": "rage-event",
+        "reason": "no image in whiteout-survival-data",
+        "libraryIdTried": "rage-event"
+      },
+      {
+        "slug": "formation-battle",
+        "reason": "no image in whiteout-survival-data",
+        "libraryIdTried": "formation-battle"
+      },
+      {
+        "slug": "ice-mine",
+        "reason": "no image in whiteout-survival-data",
+        "libraryIdTried": "ice-mine"
+      },
+      {
+        "slug": "maze",
+        "reason": "no image in whiteout-survival-data",
+        "libraryIdTried": "maze"
+      },
+      {
+        "slug": "equipment-guide",
+        "reason": "no image in whiteout-survival-data",
+        "libraryIdTried": "equipment-guide"
+      },
+      {
+        "slug": "general-tips",
+        "reason": "no image in whiteout-survival-data",
+        "libraryIdTried": "general-tips"
+      },
+      {
+        "slug": "winter-siege",
+        "reason": "no image in whiteout-survival-data",
+        "libraryIdTried": "winter-siege"
+      },
+      {
+        "slug": "polar-terrors",
+        "reason": "no image in whiteout-survival-data",
+        "libraryIdTried": "polar-terrors"
+      },
+      {
+        "slug": "endless-trial",
+        "reason": "no image in whiteout-survival-data",
+        "libraryIdTried": "endless-trial"
+      }
+    ],
+    "buildings": [
+      {
+        "id": "the-bakery",
+        "name": "The Bakery",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "the-vinyl-shop",
+        "name": "The Vinyl Shop",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "tea-milk-shop",
+        "name": "Tea Milk Shop",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "cinema",
+        "name": "Cinema",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "cafe",
+        "name": "Cafe",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "gym",
+        "name": "Gym",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "farm",
+        "name": "Farm",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "yoga-studio",
+        "name": "Yoga Studio",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "climbing-gym",
+        "name": "Climbing Gym",
+        "reason": "no img in whiteout-survival-data"
+      }
+    ],
+    "facilities": [
+      {
+        "id": "monument",
+        "name": "Monument",
+        "reason": "no img in whiteout-survival-data"
+      }
+    ],
+    "items": [
+      {
+        "id": "gift-strength-in-unity",
+        "name": "Gift Strength in Unity",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "furniture-blueprint",
+        "name": "Blueprint",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "counter",
+        "name": "Counter",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "oven",
+        "name": "Oven",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "dough-maker",
+        "name": "Dough Maker",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "proofing-cabinet",
+        "name": "Proofing Cabinet",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "table-and-chair-set",
+        "name": "Table & Chair Set",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "vinyl-record-player",
+        "name": "Vinyl Record Player",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "speaker",
+        "name": "Speaker",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "vinyl-shelf",
+        "name": "Vinyl Shelf",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "piano",
+        "name": "Piano",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "shop-chair",
+        "name": "Shop Chair",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "beverage-tank",
+        "name": "Beverage Tank",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "ice-maker",
+        "name": "Ice Maker",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "teapot",
+        "name": "Teapot",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "table-and-chairs",
+        "name": "Table & Chairs",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "screen",
+        "name": "Screen",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "projector",
+        "name": "Projector",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "amplifier",
+        "name": "Amplifier",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "sound-system",
+        "name": "Sound System",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "reclining-chairs",
+        "name": "Reclining Chairs",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "coffee-machine",
+        "name": "Coffee Machine",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "coffee-grinder",
+        "name": "Coffee Grinder",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "cup-cabinet",
+        "name": "Cup Cabinet",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "bench-press-rack",
+        "name": "Bench Press Rack",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "treadmill",
+        "name": "Treadmill",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "lat-pull-machine",
+        "name": "Lat Pull Machine",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "pull-up-trainer",
+        "name": "Pull-Up Trainer",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "dumbbell-set",
+        "name": "Dumbbell Set",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "jeronimo-shard",
+        "name": "Jeronimo Shard",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "ahmose-shard",
+        "name": "Ahmose Shard",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "hector-shard",
+        "name": "Hector Shard",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "renee-shard",
+        "name": "Renee Shard",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "wayne-shard",
+        "name": "Wayne Shard",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "edith-shard",
+        "name": "Edith Shard",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "bradley-shard",
+        "name": "Bradley Shard",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "gatot-shard",
+        "name": "Gatot Shard",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "sonya-shard",
+        "name": "Sonya Shard",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "fred-shard",
+        "name": "Fred Shard",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "xura-shard",
+        "name": "Xura Shard",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "gregory-shard",
+        "name": "Gregory Shard",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "freya-shard",
+        "name": "Freya Shard",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "blanchette-shard",
+        "name": "Blanchette Shard",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "eleonora-shard",
+        "name": "Eleonora Shard",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "lloyd-shard",
+        "name": "Lloyd Shard",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "rufus-shard",
+        "name": "Rufus Shard",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "hervor-shard",
+        "name": "Hervor Shard",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "karol-shard",
+        "name": "Karol Shard",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "ligeia-shard",
+        "name": "Ligeia Shard",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "gisela-shard",
+        "name": "Gisela Shard",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "flora-shard",
+        "name": "Flora Shard",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "vulcanus-shard",
+        "name": "Vulcanus Shard",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "elif-shard",
+        "name": "Elif Shard",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "dominic-shard",
+        "name": "Dominic Shard",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "cara-shard",
+        "name": "Cara Shard",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "hank-shard",
+        "name": "Hank Shard",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "estrella-shard",
+        "name": "Estrella Shard",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "viveca-shard",
+        "name": "Viveca Shard",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "seigel-shard",
+        "name": "Seigel Shard",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "ursar-shard",
+        "name": "Ursar Shard",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "aisling-shard",
+        "name": "Aisling Shard",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "aiden-shard",
+        "name": "Aiden Shard",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "bertha-shard",
+        "name": "Bertha Shard",
+        "reason": "no img in whiteout-survival-data"
+      },
+      {
+        "id": "eleanor-shard",
+        "name": "Eleanor Shard",
+        "reason": "no img in whiteout-survival-data"
+      }
+    ]
+  }
+}
