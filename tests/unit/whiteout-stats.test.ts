@@ -5,6 +5,7 @@ import {
   fetchPlayer,
   fetchPlayerStats,
   fetchStateEvents,
+  fetchStateRanks,
   fetchStateSvS,
   fetchStateSvSScores,
   fetchStateSvSHistory,
@@ -107,6 +108,20 @@ describe('Whiteout Stats service layer', () => {
         expect.anything()
       );
     });
+
+    it('returns not ok when player details API rate limits (429)', async () => {
+      mockFetch.mockResolvedValue(mockError(429, JSON.stringify({ code: 'rate_limited_day', message: 'Daily limit exceeded' })));
+      const result = await fetchPlayer('100');
+      expect(result.ok).toBe(false);
+      expect(result.error?.code).toBe('http_429');
+    });
+
+    it('returns not ok when player not found (404)', async () => {
+      mockFetch.mockResolvedValue(mockError(404, JSON.stringify({ code: 'not_found', message: 'Player not found' })));
+      const result = await fetchPlayer('99999');
+      expect(result.ok).toBe(false);
+      expect(result.error?.code).toBe('http_404');
+    });
   });
 
   describe('fetchPlayerStats', () => {
@@ -130,6 +145,22 @@ describe('Whiteout Stats service layer', () => {
       const result = await fetchStateEvents(4701);
       expect(result.ok).toBe(true);
       expect(result.data).toEqual(events);
+    });
+  });
+
+  describe('fetchStateRanks', () => {
+    it('returns state rankings for name-based player search', async () => {
+      const rankings = [
+        { nick_name: 'Alice', uid: 1, chief_id: 100, power: 1000000, furnace_level: 25 },
+        { nick_name: 'Bob', uid: 2, chief_id: 200, power: 2000000, furnace_level: 28 },
+      ];
+      mockFetch.mockResolvedValue(mockOk({ ok: true, rankings }));
+      const result = await fetchStateRanks(4701, { limit: 100 });
+      expect(result.ok).toBe(true);
+      expect(mockFetch).toHaveBeenCalledWith(
+        expect.stringContaining('/api/stats?resource=state&kid=4701&subpath='),
+        expect.objectContaining({ headers: expect.objectContaining({ Accept: 'application/json' }) })
+      );
     });
   });
 

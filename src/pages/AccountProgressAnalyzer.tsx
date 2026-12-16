@@ -293,7 +293,6 @@ export default function AccountProgressAnalyzer() {
 
   const handleSelectPlayer = (result: PlayerSearchResult) => {
     setSearchResults([]);
-    setQuery(result.nick_name);
     setSelectedPlayer({
       uid: result.uid, chief_id: result.chief_id, fid: result.uid, nick_name: result.nick_name,
       kid: result.kid, power: result.power, furnace_level: result.furnace_level,
