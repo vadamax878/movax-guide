@@ -5,27 +5,24 @@ import { BUILDING_IMAGES, ITEM_IMAGES } from '../data/imageMap';
 import { CALC_BUILDINGS, CALC_RESEARCH, CALC_TROOPS, CALC_ITEM_NAMES, CALC_SOURCE_META, type CalcBuilding, type CalcResearch, type CalcTroop } from '../data/calculatorData';
 import {
   BUILDING_BY_ID, RESEARCH_BY_ID, TROOP_BY_ID, CORE_RESOURCES,
+  PET_BY_ID, EXPERT_BY_ID, P2_HERO_BY_ID, HERO_GEAR_PIECE_BY_KEY,
   calculatePlan, buildingLevelIndex,
-  type PlanItem, type PlanSettings, type PlanResult, type ResourceMap, type SpeedCategory, type SpeedSettings,
+  type PlanItem, type P2Item, type PlanSettings, type PlanResult, type ResourceMap, type SpeedCategory, type SpeedSettings, type HeroGearTrack,
 } from '../calc/engine';
+import {
+  P2_CHIEF_GEAR_SLOTS, P2_CHIEF_GEAR_STEPS, P2_CHARM_SLOTS, P2_CHARM_STEPS,
+  P2_HERO_GEAR_SLOTS, P2_HG_MASTERY, P2_PETS, P2_EXPERTS, P2_HEROES,
+  P2_ITEM_NAMES,
+} from '../data/calculatorData2';
+import { HEROES } from '../data/heroes';
+import { PETS_LIB, EXPERTS_LIB } from '../data/sections';
+import { encodePayload, decodePayload, migratePayload, PAYLOAD_VERSION, type CalcPayload, type SavedPlan, type BonusEntry, type SpeedupDHM } from '../calc/payload';
 import { formatCalcNumber, formatDuration, parseNonNegativeInt, parsePercent } from '../calc/format';
 import { useLang } from '../i18n';
 
 type Lang = 'ar' | 'en';
-type Tab = 'buildings' | 'research' | 'troops' | 'crystal';
+type Tab = 'buildings' | 'research' | 'troops' | 'crystal' | 'chiefGear' | 'charms' | 'heroGear' | 'pets' | 'experts' | 'heroes';
 type TreeFilter = 'all' | 'Growth' | 'Economy' | 'Battle' | 'warAcademy';
-interface BonusEntry { id: number; name: string; pct: string }
-interface SpeedupDHM { d: string; h: string; m: string }
-interface CalcPayload {
-  plan: PlanItem[];
-  settings: PlanSettings;
-  inventory: Record<string, string>;
-  speedMode: 'simple' | 'detailed';
-  simplePercents: Record<SpeedCategory, string>;
-  detailed: Record<SpeedCategory, BonusEntry[]>;
-  speedups: Record<SpeedCategory, SpeedupDHM>;
-}
-interface SavedPlan { name: string; savedAt: string; payload: CalcPayload }
 
 const CATS: SpeedCategory[] = ['building', 'research', 'training'];
 const CURRENT_KEY = 'movax-calc-current-v1';
@@ -36,7 +33,7 @@ const COPY = {
     kicker: 'أداة تفاعلية', title: 'حاسبة التطوير', titleEn: 'Upgrade Calculator',
     intro: 'احسب تكاليف ووقت تطوير المباني والأبحاث وتدريب الجنود والكريستال بدقة من بيانات اللعبة الموثقة بالمصدر، واجمع عدة ترقيات في خطة واحدة مع مقارنة مخزونك وعجزك.',
     stepsGuide: 'اختيار القسم ← اختيار العنصر ← تحديد المستوى الحالي والمستهدف ← إدخال المخزون والسرعة ← عرض النتائج',
-    tabs: { buildings: 'المباني', research: 'الأبحاث', troops: 'تدريب الجنود', crystal: 'الكريستال' },
+    tabs: { buildings: 'المباني', research: 'الأبحاث', troops: 'تدريب الجنود', crystal: 'الكريستال', chiefGear: 'عتاد الحاكم', charms: 'التمائم', heroGear: 'عتاد الأبطال', pets: 'الحيوانات', experts: 'الخبراء', heroes: 'تطوير الأبطال' },
     addBuilding: 'إضافة مبنى إلى الخطة', current: 'الحالي', target: 'المستهدف', notBuilt: 'قبل المستوى الأول (غير مبني)',
     add: 'إضافة إلى الخطة', loadExample: 'تحميل مثال الخطة', clearPlan: 'تفريغ الخطة',
     exampleNote: 'مثال: المحرقة 29←30، السفارة 28←30، مركز الأبحاث 29←30، معسكر المشاة 27←30',
@@ -54,7 +51,7 @@ const COPY = {
     assumed: 'المستوى الافتراضي للمباني المضافة تلقائيًا',
     assumedFurnace: 'من مستوى المحرقة الحالي في خطتك (وإلا من الأول)', assumedFirst: 'من المستوى الأول',
     assumedNote: 'عند إيقاف الإضافة التلقائية تُعرض المتطلبات الخارجية كقائمة معلومات دون احتساب تكلفتها.',
-    inventory: 'مخزونك الحالي', inventoryNote: 'أدخل مواردك المتوفرة لحساب العجز تلقائيًا. عناصر الأثاث الخاصة بمباني الترفيه تظهر في الاحتياج دون تتبع مخزون.',
+    inventory: 'مخزونك الحالي',     inventoryNote: 'أدخل مواردك المتوفرة لحساب العجز تلقائيًا. تُعرض أيضًا أي مادة خاصة تحتاجها خطتك الحالية (مواد المرحلة الثانية والأثاث) لتتبعها في المخزون نفسه.',
     speeds: 'السرعات والمكافآت', simple: 'مبسّط', detailed: 'تفصيلي', totalPercent: 'إجمالي النسبة',
     bonusName: 'اسم المكافأة (مثال: VIP، تقنية التحالف…)', bonusPct: 'النسبة %', addBonus: 'إضافة مكافأة',
     speedupTitle: 'تسريعات متوفرة', days: 'يوم', hours: 'ساعة', minutes: 'دقيقة', totalMinutes: 'المجموع',
@@ -63,12 +60,25 @@ const COPY = {
     results: 'النتائج', powerGain: 'القوة المكتسبة', baseTime: 'الوقت الأساسي', boostedTime: 'بعد السرعة', finalTime: 'بعد التسريعات',
     speedupUsed: 'تسريعات مستخدمة', speedupExcess: 'تسريعات فائضة', steps: 'تفاصيل الخطوات', showSteps: 'عرض الخطوات', hideSteps: 'إخفاء الخطوات',
     need: 'المطلوب', have: 'المتوفر', missing: 'الناقص', enough: 'يكفي', notEnough: 'لا يكفي',
-    statGains: 'تأثير الأبحاث على الإحصائيات', externalReqs: 'متطلبات سابقة خارج الخطة (معلومات فقط)',
+    statGains: 'مكاسب الإحصائيات', externalReqs: 'متطلبات سابقة خارج الخطة (معلومات فقط)',
     warnings: 'تنبيهات', noSteps: 'لا توجد خطوات بعد — أكمل الخطة أعلاه.',
     savePlan: 'حفظ الخطة', planNamePh: 'اسم الخطة…', load: 'تحميل', del: 'حذف', savedPlans: 'خطط محفوظة', noSaved: 'لا توجد خطط محفوظة بعد.',
     share: 'مشاركة برابط', copied: 'تم نسخ الرابط', exportCsv: 'تصدير CSV', print: 'طباعة',
-    phase2: 'قريبًا في المرحلة الثانية', phase2Items: 'عتاد الحاكم والتمائم، عتاد الأبطال، الحيوانات الأليفة، الخبراء، تطوير الأبطال',
-    phase2Note: 'هذه الأقسام مهيأة بنيويًا لكنها غير مفعّلة حتى تكتمل بياناتها واختباراتها.',
+    phase2: 'مرحلة ثانية مفعّلة', phase2Items: 'عتاد الحاكم والتمائم، عتاد الأبطال، الحيوانات الأليفة، الخبراء، تطوير الأبطال — أسلحة حصرية للعرض فقط (لا بيانات تكلفة)',
+    phase2Note: 'أنظمة المرحلة الثانية لا تحتوي بيانات زمنية في المصدر، لذلك لا تدخل في مجاميع أوقات البناء أو البحث أو التدريب، وتُعرض تكلفتها وقوتها فقط.',
+    slot: 'الخانة', track: 'مسار التطوير', hero: 'البطل', pet: 'الحيوان', expert: 'الخبير',
+    tracks: { enhancement: 'تحسين (XP)', empowerment: 'تمكين (عتاد أسطوري)', mastery: 'صياغة إتقان' },
+    chiefGearNote: 'سُلّم واحد من Common إلى Legendary T6 (150 خطوة) لكل قطعة. توجد في البيانات تحويلات اختيارية بين المواد (مثلًا 10 مخططات تصميم ← 1 كهرمان قمري) لكنها لا تُطبَّق تلقائيًا؛ تكلفة كل خطوة تُعرض بموادها الأصلية دون خلط مواد التصنيع بمواد الترقية.',
+    charmNote: 'ثلاث تمائم (مشاة/رماح/رماة) على سلم واحد من 75 خطوة (مستويات ومراحل).',
+    hgNote: 'عتاد الأبطال نظام مستقل تمامًا عن عتاد الحاكم: التحسين بـ Enhancement XP، والتمكين بصناديق العتاد الأسطوري والميثريل وأحجار الجوهر في صياغة الإتقان. التكلفة واحدة لكل القطع حسب المسار، أما الإحصائيات فتختلف حسب الخانة ونوع القوات. اختيار البطل للتنظيم والتخطيط فقط.',
+    hgStatsAtTarget: 'إحصائيات القطعة عند مستوى التحسين المستهدف:',
+    petNote: 'تكلفة كل مستوى = طعام الحيوانات، إضافة إلى مواد التقدم عند مستويات التقدم. قيم القوة والهجوم والدفاع المعروضة بلا تحسين (refinement) غير المشمول في الحساب.',
+    petSkillCost: 'تكلفة تطوير مهارة الحيوان غير متوفرة في مجموعة البيانات، لذلك لا تُحتسب أي تكلفة للمهارة.',
+    expertNote: 'التقدم بنقاط الألفة لكل مستوى، مع مواد تقدم عند كل 10 مستويات. اسم مادة التقدم غير مسمّى في البيانات، فتُحتسب منفصلة ولا تُدمج مع أي مادة مسماة.',
+    heroShardNote: 'الشظايا المحسوبة هي شظايا البطل الخاصة. البيانات لا تفصل بين الشظايا الخاصة والشظايا العامة التي يمكن أن تحل محلها داخل اللعبة، فيُعرض الإجمالي كاملًا بوصفه شظايا خاصة.',
+    weaponNoCost: 'السلاح الحصري: لا توجد بيانات تكلفة في مجموعة البيانات (القوة حسب المستوى فقط). لن تُخترع أي تكلفة — تُعرض القوة للمعلومة فقط.',
+    weaponNone: 'لا يوجد سلاح حصري لهذا البطل في البيانات.',
+    weaponPower: 'قوة السلاح حسب المستوى',
     sourceNote: 'البيانات من مجموعة whiteout-survival-data (رخصة MIT) — مصدر مجتمعي واحد بحالة «تحتاج مراجعة»، أُعيد بناؤها آليًا في ملف بيانات مستقل عن الواجهة. قد تختلف القيم بعد تحديثات اللعبة.',
     warn: {
       'empty-range': 'عنصر بهدف لا يتجاوز الحالي — لن يُحتسب.',
@@ -82,7 +92,7 @@ const COPY = {
     kicker: 'Interactive tool', title: 'Upgrade Calculator', titleEn: 'حاسبة التطوير',
     intro: 'Calculate exact costs and times for buildings, research, troop training and Fire Crystal upgrades from source-documented game data, combine several upgrades into one plan, and compare against your stockpile and deficit.',
     stepsGuide: 'Pick a section ← pick an item ← set current/target levels ← enter stockpile & speeds ← view results',
-    tabs: { buildings: 'Buildings', research: 'Research', troops: 'Troops', crystal: 'Crystal' },
+    tabs: { buildings: 'Buildings', research: 'Research', troops: 'Troops', crystal: 'Crystal', chiefGear: 'Chief Gear', charms: 'Charms', heroGear: 'Hero Gear', pets: 'Pets', experts: 'Experts', heroes: 'Hero Upgrades' },
     addBuilding: 'Add building to plan', current: 'Current', target: 'Target', notBuilt: 'Before level 1 (not built)',
     add: 'Add to plan', loadExample: 'Load example plan', clearPlan: 'Clear plan',
     exampleNote: 'Example: Furnace 29→30, Embassy 28→30, Research Center 29→30, Infantry Camp 27→30',
@@ -100,7 +110,7 @@ const COPY = {
     assumed: 'Assumed current level for auto-added buildings',
     assumedFurnace: 'From your Furnace level in the plan (else level 1)', assumedFirst: 'From level 1',
     assumedNote: 'With auto-add off, external prerequisites are listed as information only and are not costed.',
-    inventory: 'Your stockpile', inventoryNote: 'Enter your available resources to compute deficits automatically. Furniture items for entertainment buildings appear in needs without inventory tracking.',
+    inventory: 'Your stockpile',     inventoryNote: 'Enter your available resources to compute deficits automatically. Any special material needed by your current plan (phase-2 materials and furniture) is also shown here for tracking in the same stockpile.',
     speeds: 'Speeds & bonuses', simple: 'Simple', detailed: 'Detailed', totalPercent: 'Total percent',
     bonusName: 'Bonus name (e.g. VIP, alliance tech…)', bonusPct: 'Percent %', addBonus: 'Add bonus',
     speedupTitle: 'Available speedups', days: 'days', hours: 'hours', minutes: 'minutes', totalMinutes: 'Total',
@@ -109,12 +119,25 @@ const COPY = {
     results: 'Results', powerGain: 'Power gained', baseTime: 'Base time', boostedTime: 'After speed', finalTime: 'After speedups',
     speedupUsed: 'Speedups used', speedupExcess: 'Speedups left over', steps: 'Step details', showSteps: 'Show steps', hideSteps: 'Hide steps',
     need: 'Needed', have: 'Available', missing: 'Missing', enough: 'Enough', notEnough: 'Not enough',
-    statGains: 'Research stat effects', externalReqs: 'Prerequisites outside the plan (info only)',
+    statGains: 'Stat gains', externalReqs: 'Prerequisites outside the plan (info only)',
     warnings: 'Warnings', noSteps: 'No steps yet — complete the plan above.',
     savePlan: 'Save plan', planNamePh: 'Plan name…', load: 'Load', del: 'Delete', savedPlans: 'Saved plans', noSaved: 'No saved plans yet.',
     share: 'Share link', copied: 'Link copied', exportCsv: 'Export CSV', print: 'Print',
-    phase2: 'Coming in phase 2', phase2Items: 'Chief gear & charms, hero gear, pets, experts, hero upgrades',
-    phase2Note: 'These sections are structurally prepared but stay disabled until their data and tests are complete.',
+    phase2: 'Phase 2 active', phase2Items: 'Chief gear & charms, hero gear, pets, experts, hero upgrades — exclusive weapons info-only (no cost data)',
+    phase2Note: 'Phase-2 systems carry no time data in the dataset, so they never enter building/research/training time totals; only their costs and power are counted.',
+    slot: 'Slot', track: 'Upgrade track', hero: 'Hero', pet: 'Pet', expert: 'Expert',
+    tracks: { enhancement: 'Enhancement (XP)', empowerment: 'Empowerment (Mythic gear)', mastery: 'Mastery forging' },
+    chiefGearNote: 'One ladder from Common to Legendary T6 (150 steps) per piece. The dataset also lists optional material converters (e.g. 10 Design Plans → 1 Lunar Amber); they are never applied automatically — each step is costed in its original materials, crafting and upgrade materials stay separate.',
+    charmNote: 'Three charms (Infantry / Lancer / Marksman) on one 75-step ladder of levels and stages.',
+    hgNote: 'Hero gear is fully independent from chief gear: Enhancement uses Enhancement XP, Empowerment uses Custom Mythic Hero Gear Chests and Mithril, Mastery forging uses Essence Stones. Costs depend only on the track; stats differ by slot and troop type. The hero choice is for planning/labels only.',
+    hgStatsAtTarget: 'Piece stats at the target enhancement level:',
+    petNote: 'Each level costs Pet Food, plus advancement materials at advancement levels. Power/attack/defense figures exclude refinement, which is not costed.',
+    petSkillCost: 'Pet skill upgrade costs are not available in the dataset, so no skill cost is counted.',
+    expertNote: 'Progression uses Affinity Points per level, plus advancement material every 10 levels. The advancement consumable is unnamed in the dataset, so it is counted separately and never merged into a named material.',
+    heroShardNote: 'Shards counted are the hero-specific shards. The dataset does not split specific vs universal shards (which can substitute in-game), so the total is shown as specific shards.',
+    weaponNoCost: 'Exclusive weapon: no cost data exists in the dataset (per-level power only). No cost will be invented — power is shown for information only.',
+    weaponNone: 'This hero has no exclusive weapon in the dataset.',
+    weaponPower: 'Weapon power by level',
     sourceNote: 'Data from the whiteout-survival-data dataset (MIT license) — a single community source in “needs-review” state, regenerated automatically into a UI-independent data file. Values may change after game updates.',
     warn: {
       'empty-range': 'An item whose target does not exceed its current level — nothing counted.',
@@ -129,7 +152,21 @@ const COPY = {
 const RES_AR: Record<string, string> = {
   meat: 'لحم', wood: 'خشب', coal: 'فحم', iron: 'حديد', steel: 'فولاذ',
   'fire-crystal': 'كريستال النار', 'refined-fire-crystal': 'الكريستال المصقول', 'fire-crystal-shard': 'شظايا كريستال النار',
+  'pet-food': 'طعام الحيوانات', 'expert-affinity': 'نقاط الألفة', 'expert-advancement': 'مواد تقدم الخبير',
 };
+const CG_SLOT_AR: Record<string, string> = { cap: 'القبعة', watch: 'الساعة', coat: 'المعطف', pants: 'البنطال', ring: 'الخاتم', weapon: 'السلاح' };
+const HG_SLOT_AR: Record<string, string> = { goggles: 'النظارات', gloves: 'القفازات', belt: 'الحزام', boots: 'الأحذية' };
+const TROOP_TYPE_AR: Record<string, string> = { infantry: 'المشاة', lancer: 'الرماح', marksman: 'الرماة' };
+const ENC_HERO_BY_ID = new Map(HEROES.map((h) => [h.id, h]));
+const PET_LIB_BY_ID = new Map<string, (typeof PETS_LIB)[number]>(PETS_LIB.map((p) => [p.id, p]));
+const EXPERT_LIB_BY_ID = new Map<string, (typeof EXPERTS_LIB)[number]>(EXPERTS_LIB.map((e) => [e.id, e]));
+function encHeroName(id: string, ar: boolean): string { const h = ENC_HERO_BY_ID.get(id); return h ? (ar ? (h.nameAr ?? h.name) : h.name) : id; }
+function petDisplayName(id: string, ar: boolean): string { const p = PET_LIB_BY_ID.get(id) ?? PET_BY_ID.get(id); return p ? (ar ? (p.arName ?? p.name) : p.name) : id; }
+function expertDisplayName(id: string, ar: boolean): string { const e = EXPERT_LIB_BY_ID.get(id) ?? EXPERT_BY_ID.get(id); return e ? (ar ? (e.arName ?? e.name) : e.name) : id; }
+function cgSlotName(id: string, ar: boolean): string { return ar ? (CG_SLOT_AR[id] ?? P2_CHIEF_GEAR_SLOTS.find((s) => s.id === id)?.name ?? id) : (P2_CHIEF_GEAR_SLOTS.find((s) => s.id === id)?.name ?? id); }
+function hgSlotName(id: string, ar: boolean): string { return ar ? (HG_SLOT_AR[id] ?? P2_HERO_GEAR_SLOTS.find((s) => s.id === id)?.name ?? id) : (P2_HERO_GEAR_SLOTS.find((s) => s.id === id)?.name ?? id); }
+function charmSlotName(id: string, ar: boolean): string { return ar ? (TROOP_TYPE_AR[id] ?? P2_CHARM_SLOTS.find((s) => s.id === id)?.name ?? id) : (P2_CHARM_SLOTS.find((s) => s.id === id)?.name ?? id); }
+function troopTypeName(t: string, ar: boolean): string { return ar ? (TROOP_TYPE_AR[t] ?? t) : t.charAt(0).toUpperCase() + t.slice(1); }
 const CAT_AR: Record<string, string> = {
   Military: 'عسكرية', 'Inner City': 'داخلية', Entertainment: 'ترفيهية', Battle: 'المعركة', Economy: 'الاقتصاد', Growth: 'النمو',
 };
@@ -144,8 +181,8 @@ function bName(b: CalcBuilding, ar: boolean): string { return ar ? (b.arName ?? 
 function rName(r: CalcResearch, ar: boolean): string { return ar ? (r.arName ?? r.name) : r.name; }
 function tName(t: CalcTroop, ar: boolean): string { return ar ? (t.arName ?? t.name) : t.name; }
 function resName(id: string, ar: boolean): string {
-  if (ar) return RES_AR[id] ?? CALC_ITEM_NAMES[id]?.arName ?? CALC_ITEM_NAMES[id]?.name ?? id;
-  return CALC_ITEM_NAMES[id]?.name ?? RES_AR[id] ?? id;
+  if (ar) return RES_AR[id] ?? CALC_ITEM_NAMES[id]?.arName ?? P2_ITEM_NAMES[id]?.arName ?? CALC_ITEM_NAMES[id]?.name ?? P2_ITEM_NAMES[id]?.name ?? id;
+  return CALC_ITEM_NAMES[id]?.name ?? P2_ITEM_NAMES[id]?.name ?? RES_AR[id] ?? id;
 }
 function statName(key: string, fallback: string, ar: boolean): string {
   if (!ar) return fallback;
@@ -172,6 +209,7 @@ function examplePlan(): PlanItem[] {
 
 function defaultPayload(): CalcPayload {
   return {
+    version: PAYLOAD_VERSION,
     plan: examplePlan(),
     settings: { autoBuildings: true, autoResearch: true, assumedCurrent: 'furnace' },
     inventory: {},
@@ -182,27 +220,14 @@ function defaultPayload(): CalcPayload {
   };
 }
 
-function encodePayload(p: CalcPayload): string {
-  return btoa(encodeURIComponent(JSON.stringify(p))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-}
-function decodePayload(s: string): CalcPayload | null {
-  try {
-    const b64 = s.replace(/-/g, '+').replace(/_/g, '/');
-    const json = decodeURIComponent(atob(b64));
-    const parsed = JSON.parse(json) as CalcPayload;
-    if (!parsed || !Array.isArray(parsed.plan)) return null;
-    return { ...defaultPayload(), ...parsed };
-  } catch { return null; }
-}
-
 function loadInitialPayload(): CalcPayload {
   try {
     const m = window.location.hash.match(/plan=([A-Za-z0-9_-]+)/);
-    if (m) { const p = decodePayload(m[1]); if (p) return p; }
+    if (m) { const p = decodePayload(m[1], defaultPayload()); if (p) return p; }
   } catch { /* ignore */ }
   try {
     const raw = localStorage.getItem(CURRENT_KEY);
-    if (raw) { const p = JSON.parse(raw) as CalcPayload; if (Array.isArray(p.plan)) return { ...defaultPayload(), ...p }; }
+    if (raw) { const p = migratePayload(JSON.parse(raw), defaultPayload()); if (p) return p; }
   } catch { /* ignore */ }
   return defaultPayload();
 }
@@ -214,6 +239,11 @@ function downloadCsv(result: PlanResult, ar: boolean, c: (typeof COPY)[Lang]) {
   const nameOf = (s: PlanResult['steps'][number]) => {
     if (s.kind === 'building') { const b = BUILDING_BY_ID.get(s.refId); return b ? bName(b, ar) : s.refId; }
     if (s.kind === 'research') { const r = RESEARCH_BY_ID.get(s.refId); return r ? rName(r, ar) : s.refId; }
+    if (s.kind === 'chiefGear') return cgSlotName(s.refId, ar);
+    if (s.kind === 'charm') return charmSlotName(s.refId, ar);
+    if (s.kind === 'pet') return petDisplayName(s.refId, ar);
+    if (s.kind === 'expert') return expertDisplayName(s.refId, ar);
+    if (s.kind === 'heroStar' || s.kind === 'heroGear') return encHeroName(s.refId, ar);
     const t = TROOP_BY_ID.get(s.refId); return t ? tName(t, ar) : s.refId;
   };
   for (const s of result.steps) {
@@ -282,8 +312,30 @@ export default function UpgradeCalculator() {
   const furnaceB = BUILDING_BY_ID.get('furnace');
   const [fcCurrent, setFcCurrent] = useState(() => buildingLevelIndex('furnace', '30'));
   const [fcTarget, setFcTarget] = useState(() => buildingLevelIndex('furnace', 'FC 5'));
+  // phase-2 forms
+  const [cgSlot, setCgSlot] = useState(P2_CHIEF_GEAR_SLOTS[0]?.id ?? 'cap');
+  const [cgCurrent, setCgCurrent] = useState(0);
+  const [cgTarget, setCgTarget] = useState(29);
+  const [charmId, setCharmId] = useState(P2_CHARM_SLOTS[0]?.id ?? 'infantry');
+  const [chCurrent, setChCurrent] = useState(0);
+  const [chTarget, setChTarget] = useState(20);
+  const [hgHeroId, setHgHeroId] = useState(HEROES[0]?.id ?? '');
+  const [hgSlot, setHgSlot] = useState(P2_HERO_GEAR_SLOTS[0]?.id ?? 'goggles');
+  const [hgTroop, setHgTroop] = useState('infantry');
+  const [hgTrack, setHgTrack] = useState<HeroGearTrack>('enhancement');
+  const [hgCurrent, setHgCurrent] = useState(0);
+  const [hgTarget, setHgTarget] = useState(80);
+  const [petId, setPetId] = useState(P2_PETS[0]?.id ?? '');
+  const [petCurrent, setPetCurrent] = useState(0);
+  const [petTarget, setPetTarget] = useState(10);
+  const [exId, setExId] = useState(P2_EXPERTS[0]?.id ?? '');
+  const [exCurrent, setExCurrent] = useState(0);
+  const [exTarget, setExTarget] = useState(10);
+  const [hsHeroId, setHsHeroId] = useState('jeronimo');
+  const [hsCurrent, setHsCurrent] = useState(0);
+  const [hsTarget, setHsTarget] = useState(30);
 
-  const payload = useMemo<CalcPayload>(() => ({ plan, settings, inventory, speedMode, simplePercents, detailed, speedups }), [plan, settings, inventory, speedMode, simplePercents, detailed, speedups]);
+  const payload = useMemo<CalcPayload>(() => ({ version: PAYLOAD_VERSION, plan, settings, inventory, speedMode, simplePercents, detailed, speedups }), [plan, settings, inventory, speedMode, simplePercents, detailed, speedups]);
 
   useEffect(() => {
     try { localStorage.setItem(CURRENT_KEY, JSON.stringify(payload)); } catch { /* ignore */ }
@@ -337,6 +389,14 @@ export default function UpgradeCalculator() {
   const selectedTroop = TROOP_BY_ID.get(tId) ?? CALC_TROOPS[0];
   const selectedTierObj = selectedTroop?.tiers.find((x) => x.tier === tTier);
   const promoteNoData = tMode === 'promote' && selectedTierObj != null && !selectedTierObj.promotionCost;
+  const selectedPet = PET_BY_ID.get(petId) ?? P2_PETS[0];
+  const selectedExpert = EXPERT_BY_ID.get(exId) ?? P2_EXPERTS[0];
+  const selectedHsHero = P2_HERO_BY_ID.get(hsHeroId) ?? P2_HEROES[0];
+  const hgTrackMax = hgTrack === 'mastery' ? P2_HG_MASTERY.length : 100;
+  const hgPiece = HERO_GEAR_PIECE_BY_KEY.get(`${hgSlot}:${hgTroop}`);
+  const hgPieceAtTarget = hgTrack === 'enhancement' && hgPiece ? hgPiece.levels[Math.min(Math.max(hgTarget, 1), hgPiece.levels.length) - 1] : null;
+  const heroesWithData = HEROES.filter((h) => P2_HERO_BY_ID.has(h.id));
+  const selectedHsEnc = ENC_HERO_BY_ID.get(hsHeroId);
 
   const addBuildingItem = (buildingId: string, current: number, target: number) => {
     setPlan((prev) => [...prev.filter((i) => !(i.kind === 'building' && i.buildingId === buildingId)),
@@ -361,12 +421,26 @@ export default function UpgradeCalculator() {
     });
   };
 
+  const planKey = (item: PlanItem): string => {
+    if (item.kind === 'building') return `b:${item.buildingId}`;
+    if (item.kind === 'research') return `r:${item.researchId}`;
+    if (item.kind === 'troop') return `t:${item.troopId}:${item.mode}:${item.tier}:${item.sourceTier ?? ''}:${item.count}`;
+    if (item.kind === 'chiefGear') return `cg:${item.slotId}`;
+    if (item.kind === 'charm') return `ch:${item.charmId}`;
+    if (item.kind === 'heroGear') return `hg:${item.heroId}:${item.slotId}:${item.troopType}:${item.track}`;
+    if (item.kind === 'pet') return `pet:${item.petId}`;
+    if (item.kind === 'expert') return `exp:${item.expertId}`;
+    return `hs:${item.heroId}`;
+  };
+
+  const addP2Item = (item: P2Item) => {
+    const k = planKey(item);
+    setPlan((prev) => [...prev.filter((i) => planKey(i) !== k), item]);
+  };
+
   const resolvedByKey = useMemo(() => {
     const m = new Map<string, PlanResult['items'][number]>();
-    for (const i of result.items) {
-      const k = i.kind === 'building' ? `b:${i.buildingId}` : i.kind === 'research' ? `r:${i.researchId}` : `t:${i.troopId}:${i.mode}:${i.tier}:${i.sourceTier ?? ''}:${i.count}`;
-      m.set(k, i);
-    }
+    for (const i of result.items) m.set(planKey(i as PlanItem), i);
     return m;
   }, [result]);
 
@@ -382,6 +456,26 @@ export default function UpgradeCalculator() {
       const r = RESEARCH_BY_ID.get(item.researchId);
       return r ? `${rName(r, ar)}: ${item.current} ← ${item.target}` : item.researchId;
     }
+    if (item.kind === 'chiefGear') {
+      const from = item.current <= 0 ? 'Lv 0' : P2_CHIEF_GEAR_STEPS[Math.min(item.current, P2_CHIEF_GEAR_STEPS.length) - 1]?.name;
+      const to = P2_CHIEF_GEAR_STEPS[Math.min(Math.max(item.target, 1), P2_CHIEF_GEAR_STEPS.length) - 1]?.name;
+      return `${cgSlotName(item.slotId, ar)}: ${from} ← ${to}`;
+    }
+    if (item.kind === 'charm') {
+      const from = item.current <= 0 ? 'Lv 0' : P2_CHARM_STEPS[Math.min(item.current, P2_CHARM_STEPS.length) - 1]?.name;
+      const to = P2_CHARM_STEPS[Math.min(Math.max(item.target, 1), P2_CHARM_STEPS.length) - 1]?.name;
+      return `${charmSlotName(item.charmId, ar)}: ${from} ← ${to}`;
+    }
+    if (item.kind === 'heroGear') {
+      return `${encHeroName(item.heroId, ar)} · ${hgSlotName(item.slotId, ar)} · ${troopTypeName(item.troopType, ar)} · ${c.tracks[item.track]}: ${item.current} ← ${item.target}`;
+    }
+    if (item.kind === 'pet') return `${petDisplayName(item.petId, ar)}: ${item.current} ← ${item.target}`;
+    if (item.kind === 'expert') return `${expertDisplayName(item.expertId, ar)}: ${item.current} ← ${item.target}`;
+    if (item.kind === 'heroStar') {
+      const hero = P2_HERO_BY_ID.get(item.heroId);
+      const stepLabel = (idx: number) => idx <= 0 || !hero ? '★0' : `★${hero.steps[Math.min(idx, hero.steps.length) - 1]?.star}.${hero.steps[Math.min(idx, hero.steps.length) - 1]?.tier}`;
+      return `${encHeroName(item.heroId, ar)}: ${stepLabel(item.current)} ← ${stepLabel(item.target)}`;
+    }
     const t = TROOP_BY_ID.get(item.troopId);
     const base = t ? tName(t, ar) : item.troopId;
     return item.mode === 'train'
@@ -389,7 +483,7 @@ export default function UpgradeCalculator() {
       : `${base} T${item.sourceTier ?? '?'}→T${item.tier} ×${item.count}`;
   };
 
-  const autoItems = result.items.filter((i) => i.autoAdded || i.raisedByPrereq);
+  const autoItems = result.items.filter((i) => (i as { autoAdded?: boolean }).autoAdded || (i as { raisedByPrereq?: boolean }).raisedByPrereq);
   const coreOrder = [...CORE_RESOURCES];
   const orderedRows = [...result.resourceRows].sort((a, b) => {
     const ia = coreOrder.indexOf(a.itemId as (typeof CORE_RESOURCES)[number]);
@@ -416,6 +510,39 @@ export default function UpgradeCalculator() {
     setPlan(p.plan); setSettings(p.settings); setInventory(p.inventory);
     setSpeedMode(p.speedMode); setSimplePercents(p.simplePercents);
     setDetailed(p.detailed); setSpeedups(p.speedups);
+  };
+
+  const completedOptions = (max: number, labelOf: (v: number) => string) => (
+    <>{Array.from({ length: max + 1 }, (_, i) => <option key={i} value={i}>{labelOf(i)}</option>)}</>
+  );
+  const chiefStepOptions = () => {
+    const groups: Array<{ tier: string; idxs: number[] }> = [];
+    P2_CHIEF_GEAR_STEPS.forEach((s, i) => {
+      let g = groups.find((x) => x.tier === s.tier);
+      if (!g) { g = { tier: s.tier, idxs: [] }; groups.push(g); }
+      g.idxs.push(i);
+    });
+    return (
+      <>
+        <option value={0}>Lv 0</option>
+        {groups.map((g) => (
+          <optgroup key={g.tier} label={g.tier}>
+            {g.idxs.map((i) => <option key={i} value={i + 1}>{P2_CHIEF_GEAR_STEPS[i].name}</option>)}
+          </optgroup>
+        ))}
+      </>
+    );
+  };
+  const charmStepLabel = (v: number) => (v <= 0 ? 'Lv 0' : P2_CHARM_STEPS[Math.min(v, P2_CHARM_STEPS.length) - 1]?.name ?? `Lv ${v}`);
+  const hgStepLabel = (v: number) => {
+    if (v <= 0) return 'Lv 0';
+    if (hgTrack === 'mastery') { const e = P2_HG_MASTERY[Math.min(v, P2_HG_MASTERY.length) - 1]; return e ? `Lv ${e.level} · Stage ${e.stage}` : `Lv ${v}`; }
+    return `Lv ${v}`;
+  };
+  const hsStepLabel = (v: number) => {
+    if (v <= 0 || !selectedHsHero) return '★0';
+    const s = selectedHsHero.steps[Math.min(v, selectedHsHero.steps.length) - 1];
+    return s ? `★${s.star}.${s.tier}` : '★0';
   };
 
   const levelOptions = (b: CalcBuilding, withNotBuilt: boolean) => (
@@ -448,7 +575,8 @@ export default function UpgradeCalculator() {
       let title = s.refId;
       if (s.kind === 'building') { const b = BUILDING_BY_ID.get(s.refId); title = b ? bName(b, ar) : s.refId; }
       else if (s.kind === 'research') { const r = RESEARCH_BY_ID.get(s.refId); title = r ? rName(r, ar) : s.refId; }
-      else { const t = TROOP_BY_ID.get(s.refId); title = t ? tName(t, ar) : s.refId; }
+      else if (s.kind === 'troop') { const t = TROOP_BY_ID.get(s.refId); title = t ? tName(t, ar) : s.refId; }
+      else { const it = result.items.find((i) => planKey(i as PlanItem) === s.itemKey); title = it ? planLabel(it as PlanItem) : s.refId; }
       const gk = `${s.itemKey}`;
       let gi = idx.get(gk);
       if (gi == null) { gi = groups.length; idx.set(gk, gi); groups.push({ key: gk, title, steps: [] }); }
@@ -480,7 +608,7 @@ export default function UpgradeCalculator() {
 
       {/* Tabs */}
       <div className="flex flex-wrap gap-2 mb-6" role="tablist" aria-label={c.title}>
-        {(['buildings', 'research', 'troops', 'crystal'] as Tab[]).map((t) => (
+        {(['buildings', 'research', 'troops', 'crystal', 'chiefGear', 'charms', 'heroGear', 'pets', 'experts', 'heroes'] as Tab[]).map((t) => (
           <button key={t} type="button" role="tab" aria-selected={tab === t} onClick={() => setTab(t)}
             className={`px-5 py-2.5 rounded-full text-sm font-bold transition-colors ${tab === t ? 'bg-gradient-to-l from-[#B8934A] to-[#D6AE63] text-black' : 'bg-[#101722] border border-white/10 text-[#B9C4D1] hover:text-white hover:border-[#D6AE63]/40'}`}>
             {c.tabs[t]}
@@ -671,6 +799,192 @@ export default function UpgradeCalculator() {
         </section>
       )}
 
+      {/* Chief gear tab */}
+      {tab === 'chiefGear' && (
+        <section className={`${cardCls} mb-6`}>
+          <h2 className="font-heading font-bold text-lg text-white mb-1">{c.tabs.chiefGear}</h2>
+          <p className="text-xs text-[#929EAD] leading-6 mb-4">{c.chiefGearNote}</p>
+          <div className="grid md:grid-cols-4 gap-3 items-end">
+            <Field label={c.slot}>
+              <select className={inputCls} value={cgSlot} onChange={(e) => setCgSlot(e.target.value)} aria-label={c.slot}>
+                {P2_CHIEF_GEAR_SLOTS.map((s) => <option key={s.id} value={s.id}>{cgSlotName(s.id, ar)} · {s.troopType}</option>)}
+              </select>
+            </Field>
+            <Field label={c.current}>
+              <select className={inputCls} value={cgCurrent} onChange={(e) => setCgCurrent(Number(e.target.value))} aria-label={c.current}>{chiefStepOptions()}</select>
+            </Field>
+            <Field label={c.target}>
+              <select className={inputCls} value={cgTarget} onChange={(e) => setCgTarget(Number(e.target.value))} aria-label={c.target}>{chiefStepOptions()}</select>
+            </Field>
+            <button type="button" className={goldBtnCls} onClick={() => addP2Item({ kind: 'chiefGear', slotId: cgSlot, current: cgCurrent, target: cgTarget })}>{c.add}</button>
+          </div>
+          <p className="text-[11px] text-[#68788c] mt-3">{c.phase2Note}</p>
+        </section>
+      )}
+
+      {/* Charms tab */}
+      {tab === 'charms' && (
+        <section className={`${cardCls} mb-6`}>
+          <h2 className="font-heading font-bold text-lg text-white mb-1">{c.tabs.charms}</h2>
+          <p className="text-xs text-[#929EAD] leading-6 mb-4">{c.charmNote}</p>
+          <div className="grid md:grid-cols-4 gap-3 items-end">
+            <Field label={c.slot}>
+              <select className={inputCls} value={charmId} onChange={(e) => setCharmId(e.target.value)} aria-label={c.slot}>
+                {P2_CHARM_SLOTS.map((s) => <option key={s.id} value={s.id}>{charmSlotName(s.id, ar)}</option>)}
+              </select>
+            </Field>
+            <Field label={c.current}>
+              <select className={inputCls} value={chCurrent} onChange={(e) => setChCurrent(Number(e.target.value))} aria-label={c.current}>{completedOptions(P2_CHARM_STEPS.length, charmStepLabel)}</select>
+            </Field>
+            <Field label={c.target}>
+              <select className={inputCls} value={chTarget} onChange={(e) => setChTarget(Number(e.target.value))} aria-label={c.target}>{completedOptions(P2_CHARM_STEPS.length, charmStepLabel)}</select>
+            </Field>
+            <button type="button" className={goldBtnCls} onClick={() => addP2Item({ kind: 'charm', charmId, current: chCurrent, target: chTarget })}>{c.add}</button>
+          </div>
+          <p className="text-[11px] text-[#68788c] mt-3">{c.phase2Note}</p>
+        </section>
+      )}
+
+      {/* Hero gear tab */}
+      {tab === 'heroGear' && (
+        <section className={`${cardCls} mb-6`}>
+          <h2 className="font-heading font-bold text-lg text-white mb-1">{c.tabs.heroGear}</h2>
+          <p className="text-xs text-[#929EAD] leading-6 mb-4">{c.hgNote}</p>
+          <div className="grid md:grid-cols-3 gap-3 items-end">
+            <Field label={c.hero}>
+              <select className={inputCls} value={hgHeroId} onChange={(e) => setHgHeroId(e.target.value)} aria-label={c.hero}>
+                {HEROES.map((h) => <option key={h.id} value={h.id}>{encHeroName(h.id, ar)}</option>)}
+              </select>
+            </Field>
+            <Field label={c.slot}>
+              <select className={inputCls} value={hgSlot} onChange={(e) => setHgSlot(e.target.value)} aria-label={c.slot}>
+                {P2_HERO_GEAR_SLOTS.map((s) => <option key={s.id} value={s.id}>{hgSlotName(s.id, ar)}</option>)}
+              </select>
+            </Field>
+            <Field label={c.troopType}>
+              <select className={inputCls} value={hgTroop} onChange={(e) => setHgTroop(e.target.value)} aria-label={c.troopType}>
+                {['infantry', 'lancer', 'marksman'].map((t) => <option key={t} value={t}>{troopTypeName(t, ar)}</option>)}
+              </select>
+            </Field>
+            <Field label={c.track}>
+              <select className={inputCls} value={hgTrack} onChange={(e) => { const t = e.target.value as HeroGearTrack; setHgTrack(t); const mx = t === 'mastery' ? P2_HG_MASTERY.length : 100; setHgTarget((v) => Math.min(v, mx)); setHgCurrent(0); }} aria-label={c.track}>
+                {(['enhancement', 'empowerment', 'mastery'] as HeroGearTrack[]).map((t) => <option key={t} value={t}>{c.tracks[t]}</option>)}
+              </select>
+            </Field>
+            <Field label={c.current}>
+              <select className={inputCls} value={hgCurrent} onChange={(e) => setHgCurrent(Number(e.target.value))} aria-label={c.current}>{completedOptions(hgTrackMax, hgStepLabel)}</select>
+            </Field>
+            <Field label={c.target}>
+              <select className={inputCls} value={hgTarget} onChange={(e) => setHgTarget(Number(e.target.value))} aria-label={c.target}>{completedOptions(hgTrackMax, hgStepLabel)}</select>
+            </Field>
+          </div>
+          <button type="button" className={`${goldBtnCls} mt-4`} onClick={() => addP2Item({ kind: 'heroGear', heroId: hgHeroId, slotId: hgSlot, troopType: hgTroop, track: hgTrack, current: hgCurrent, target: Math.min(hgTarget, hgTrackMax) })}>{c.add}</button>
+          {hgPieceAtTarget && hgPiece && (
+            <p className="mt-3 text-xs leading-6 text-[#B9C4D1]">
+              {c.hgStatsAtTarget} <span dir="ltr">{hgPiece.combatStat}: {num(hgPieceAtTarget.combat)} · {ar ? 'الصحة' : 'Health'}: {num(hgPieceAtTarget.health)} · {hgPiece.percentStat}: {hgPieceAtTarget.percent}%</span>
+            </p>
+          )}
+          <p className="text-[11px] text-[#68788c] mt-2">{c.phase2Note}</p>
+        </section>
+      )}
+
+      {/* Pets tab */}
+      {tab === 'pets' && selectedPet && (
+        <section className={`${cardCls} mb-6`}>
+          <h2 className="font-heading font-bold text-lg text-white mb-1">{c.tabs.pets}</h2>
+          <p className="text-xs text-[#929EAD] leading-6 mb-4">{c.petNote}</p>
+          <div className="grid md:grid-cols-4 gap-3 items-end">
+            <Field label={c.pet}>
+              <select className={inputCls} value={petId} onChange={(e) => { setPetId(e.target.value); setPetCurrent(0); const p = PET_BY_ID.get(e.target.value); setPetTarget(Math.min(10, p?.maxLevel ?? 10)); }} aria-label={c.pet}>
+                {P2_PETS.map((p) => <option key={p.id} value={p.id}>{petDisplayName(p.id, ar)}{p.rarity ? ` · ${p.rarity}` : ''}</option>)}
+              </select>
+            </Field>
+            <Field label={c.current}>
+              <select className={inputCls} value={petCurrent} onChange={(e) => setPetCurrent(Number(e.target.value))} aria-label={c.current}>{completedOptions(selectedPet.maxLevel, (v) => `Lv ${v}`)}</select>
+            </Field>
+            <Field label={c.target}>
+              <select className={inputCls} value={petTarget} onChange={(e) => setPetTarget(Number(e.target.value))} aria-label={c.target}>{completedOptions(selectedPet.maxLevel, (v) => `Lv ${v}`)}</select>
+            </Field>
+            <button type="button" className={goldBtnCls} onClick={() => addP2Item({ kind: 'pet', petId, current: petCurrent, target: Math.min(petTarget, selectedPet.maxLevel) })}>{c.add}</button>
+          </div>
+          {selectedPet.skillName && (
+            <p className="mt-3 text-xs leading-6 text-[#B9C4D1]">
+              {ar ? 'المهارة' : 'Skill'}: <span dir="ltr">{selectedPet.skillName}{selectedPet.skillValues.length ? ` (${selectedPet.skillValues.join(' / ')})` : ''}</span>
+            </p>
+          )}
+          <p className="mt-1 text-xs leading-6 text-amber-300">{c.petSkillCost}</p>
+          <p className="text-[11px] text-[#68788c] mt-2">{c.phase2Note}</p>
+        </section>
+      )}
+
+      {/* Experts tab */}
+      {tab === 'experts' && selectedExpert && (
+        <section className={`${cardCls} mb-6`}>
+          <h2 className="font-heading font-bold text-lg text-white mb-1">{c.tabs.experts}</h2>
+          <p className="text-xs text-[#929EAD] leading-6 mb-4">{c.expertNote}</p>
+          <div className="grid md:grid-cols-4 gap-3 items-end">
+            <Field label={c.expert}>
+              <select className={inputCls} value={exId} onChange={(e) => setExId(e.target.value)} aria-label={c.expert}>
+                {P2_EXPERTS.map((x) => <option key={x.id} value={x.id}>{expertDisplayName(x.id, ar)}{x.generation ? ` · G${x.generation}` : ''}</option>)}
+              </select>
+            </Field>
+            <Field label={c.current}>
+              <select className={inputCls} value={exCurrent} onChange={(e) => setExCurrent(Number(e.target.value))} aria-label={c.current}>{completedOptions(selectedExpert.affinity.length, (v) => `Lv ${v}`)}</select>
+            </Field>
+            <Field label={c.target}>
+              <select className={inputCls} value={exTarget} onChange={(e) => setExTarget(Number(e.target.value))} aria-label={c.target}>{completedOptions(selectedExpert.affinity.length, (v) => `Lv ${v}`)}</select>
+            </Field>
+            <button type="button" className={goldBtnCls} onClick={() => addP2Item({ kind: 'expert', expertId: exId, current: exCurrent, target: exTarget })}>{c.add}</button>
+          </div>
+          <p className="text-[11px] text-[#68788c] mt-3">{c.phase2Note}</p>
+        </section>
+      )}
+
+      {/* Heroes tab */}
+      {tab === 'heroes' && selectedHsHero && (
+        <section className={`${cardCls} mb-6`}>
+          <h2 className="font-heading font-bold text-lg text-white mb-1">{c.tabs.heroes}</h2>
+          <p className="text-xs text-[#929EAD] leading-6 mb-4">{c.heroShardNote}</p>
+          <div className="grid md:grid-cols-4 gap-3 items-end">
+            <Field label={c.hero}>
+              <select className={inputCls} value={hsHeroId} onChange={(e) => { setHsHeroId(e.target.value); setHsCurrent(0); setHsTarget(P2_HERO_BY_ID.get(e.target.value)?.steps.length ?? 30); }} aria-label={c.hero}>
+                {heroesWithData.map((h) => <option key={h.id} value={h.id}>{encHeroName(h.id, ar)} — G{h.generation} · {h.rarity} · {h.troopClass}</option>)}
+              </select>
+            </Field>
+            <Field label={c.current}>
+              <select className={inputCls} value={hsCurrent} onChange={(e) => setHsCurrent(Number(e.target.value))} aria-label={c.current}>{completedOptions(selectedHsHero.steps.length, hsStepLabel)}</select>
+            </Field>
+            <Field label={c.target}>
+              <select className={inputCls} value={hsTarget} onChange={(e) => setHsTarget(Number(e.target.value))} aria-label={c.target}>{completedOptions(selectedHsHero.steps.length, hsStepLabel)}</select>
+            </Field>
+            <button type="button" className={goldBtnCls} onClick={() => addP2Item({ kind: 'heroStar', heroId: hsHeroId, current: hsCurrent, target: Math.min(hsTarget, selectedHsHero.steps.length) })}>{c.add}</button>
+          </div>
+          {selectedHsEnc && (
+            <p className="mt-3 text-xs leading-6 text-[#B9C4D1]">
+              {encHeroName(hsHeroId, ar)} · G{selectedHsEnc.generation} · {selectedHsEnc.rarity} · {selectedHsEnc.troopClass}
+              {selectedHsHero.weapon ? ` · ${ar ? 'سلاح حصري' : 'Exclusive weapon'}: ${selectedHsHero.weapon.name}` : ''}
+            </p>
+          )}
+          {selectedHsHero.weapon ? (
+            <div className="mt-4 border-t border-white/5 pt-4">
+              <p className="text-sm font-bold text-white">{ar ? 'السلاح الحصري' : 'Exclusive weapon'}: <span dir="ltr">{selectedHsHero.weapon.name}</span></p>
+              <p className="text-xs leading-6 text-[#B9C4D1] mt-1">
+                {c.weaponPower}: <span dir="ltr">{selectedHsHero.weapon.powers.map((p, i) => `Lv${i + 1}: ${num(p)}`).join(' · ')}</span>
+              </p>
+              {selectedHsHero.weapon.skills.length > 0 && (
+                <p className="text-xs leading-6 text-[#B9C4D1]">
+                  {ar ? 'مهارات السلاح' : 'Weapon skills'}: <span dir="ltr">{selectedHsHero.weapon.skills.map((s) => `${s.name} (Lv ${s.unlockLevel ?? '—'})`).join(' · ')}</span>
+                </p>
+              )}
+              <p className="text-xs leading-6 text-amber-300 mt-1">{c.weaponNoCost}</p>
+            </div>
+          ) : (
+            <p className="mt-4 border-t border-white/5 pt-4 text-xs leading-6 text-[#929EAD]">{c.weaponNone}</p>
+          )}
+          <p className="text-[11px] text-[#68788c] mt-3">{c.phase2Note}</p>
+        </section>
+      )}
+
       {/* Plan list */}
       <section className={`${cardCls} mb-6`} aria-label={c.plan}>
         <h2 className="font-heading font-bold text-lg text-white mb-3">{c.plan} <span className="text-[#929EAD] text-sm">({plan.length})</span></h2>
@@ -679,14 +993,15 @@ export default function UpgradeCalculator() {
         ) : (
           <ul className="space-y-2">
             {plan.map((item, idx) => {
-              const key = item.kind === 'building' ? `b:${item.buildingId}` : item.kind === 'research' ? `r:${item.researchId}` : `t:${item.troopId}:${item.mode}:${item.tier}:${item.sourceTier ?? ''}:${item.count}`;
+              const key = planKey(item);
               const res = resolvedByKey.get(key);
+              const resFlags = res as { autoAdded?: boolean; raisedByPrereq?: boolean } | undefined;
               return (
                 <li key={idx} className="flex items-center justify-between gap-3 bg-[#0D1420] border border-white/5 rounded-xl px-4 py-2.5">
                   <span className="text-sm text-white min-w-0 truncate">
                     {planLabel(item)}
-                    {res?.autoAdded && <span className="ms-2 px-1.5 py-0.5 rounded bg-[#7FB0BE]/15 text-[#7FB0BE] text-[10px] font-bold">{c.autoAdded}</span>}
-                    {res?.raisedByPrereq && <span className="ms-2 px-1.5 py-0.5 rounded bg-[#D6AE63]/15 text-[#EAD9A8] text-[10px] font-bold">{c.raised}</span>}
+                    {resFlags?.autoAdded && <span className="ms-2 px-1.5 py-0.5 rounded bg-[#7FB0BE]/15 text-[#7FB0BE] text-[10px] font-bold">{c.autoAdded}</span>}
+                    {resFlags?.raisedByPrereq && <span className="ms-2 px-1.5 py-0.5 rounded bg-[#D6AE63]/15 text-[#EAD9A8] text-[10px] font-bold">{c.raised}</span>}
                   </span>
                   <button type="button" className="text-xs text-red-300 hover:text-red-200 hover:bg-red-500/10 shrink-0 py-1.5 px-2 rounded-md" onClick={() => setPlan((prev) => prev.filter((_, i) => i !== idx))} aria-label={`${c.remove}: ${planLabel(item)}`}>{c.remove}</button>
                 </li>
@@ -727,7 +1042,7 @@ export default function UpgradeCalculator() {
           <h2 className="font-heading font-bold text-lg text-white mb-1">{c.inventory}</h2>
           <p className="text-[11px] text-[#68788c] leading-5 mb-4">{c.inventoryNote}</p>
           <div className="grid grid-cols-2 gap-3">
-            {CORE_RESOURCES.map((id) => (
+            {[...CORE_RESOURCES, ...orderedRows.map((r) => r.itemId).filter((id) => !(CORE_RESOURCES as readonly string[]).includes(id))].map((id) => (
               <label key={id} className="block">
                 <span className={`${labelCls} flex items-center gap-1.5`}>
                   <GameImage src={ITEM_IMAGES[id]} alt="" className="w-5 h-5 object-contain" />
@@ -855,7 +1170,7 @@ export default function UpgradeCalculator() {
             <div className="flex flex-wrap gap-1.5">
               {Object.entries(result.bonusGains).sort((a, b) => Math.abs(b[1].delta) - Math.abs(a[1].delta)).slice(0, 14).map(([key, g]) => (
                 <span key={key} className="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] text-[#B9C4D1]">
-                  {statName(key, g.stat, ar)} <span className="text-[#EAD9A8] font-bold" dir="ltr">+{g.delta}%</span>
+                  {statName(key, g.stat, ar)} <span className="text-[#EAD9A8] font-bold" dir="ltr">+{g.delta}{key.endsWith(':combat') || key.endsWith(':health') ? '' : '%'}</span>
                 </span>
               ))}
             </div>
