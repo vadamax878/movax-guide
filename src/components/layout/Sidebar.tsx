@@ -104,6 +104,14 @@ export const NAV_GROUPS: NavGroup[] = [
       { label: 'حول التقييم', labelEn: 'About Ratings', to: '/about-ratings' },
     ],
   },
+  {
+    key: 'accountProgress', icon: '📊', labelKey: 'accountProgress', to: '/account-progress-analyzer',
+    subs: [],
+  },
+  {
+    key: 'smartCalendar', icon: '📅', labelKey: 'smartCalendar', to: '/smart-calendar',
+    subs: [],
+  },
 ];
 
 interface SidebarProps {

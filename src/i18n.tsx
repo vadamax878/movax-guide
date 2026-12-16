@@ -20,6 +20,9 @@ const STRINGS = {
     heroesCount: 'بطلًا', eventsCount: 'فعالية', gensCount: 'جيلًا',
     sourceNote: 'بيانات موثقة بالمصدر — انظر سجل المصادر في الموسوعة.',
     viewAll: 'عرض الكل', collapse: 'طيّ القائمة', expand: 'توسيع القائمة',
+    // New pages
+    accountProgress: 'محلل تقدم الحساب', smartCalendar: 'التقويم الذكي',
+    accountProgressShort: 'تقدم الحساب', smartCalendarShort: 'التقويم',
   },
   en: {
     home: 'Home', heroes: 'Heroes', events: 'Events', pets: 'Pets',
@@ -38,6 +41,9 @@ const STRINGS = {
     heroesCount: 'heroes', eventsCount: 'events', gensCount: 'generations',
     sourceNote: 'Source-documented data — see the encyclopedia source registry.',
     viewAll: 'View all', collapse: 'Collapse menu', expand: 'Expand menu',
+    // New pages
+    accountProgress: 'Account Progress Analyzer', smartCalendar: 'Smart Calendar',
+    accountProgressShort: 'Account Progress', smartCalendarShort: 'Calendar',
   },
 } as const;
 
