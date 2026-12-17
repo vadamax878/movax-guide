@@ -73,7 +73,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { label: 'تطوير الحاكم والتمائم', labelEn: 'Chief & Charms', to: '/sections/chief' },
       { label: 'عتاد الحاكم', labelEn: 'Chief Gear', to: '/sections/chief' },
       { label: 'عتاد الأبطال', labelEn: 'Hero Gear', to: '/sections/chief' },
-      { label: 'الخبراء', labelEn: 'Experts', to: '/sections/experts' },
+      { label: 'الخبراء', labelEn: 'Experts', to: '/experts' },
     ],
   },
   {
@@ -110,6 +110,10 @@ export const NAV_GROUPS: NavGroup[] = [
   },
   {
     key: 'smartCalendar', icon: '📅', labelKey: 'smartCalendar', to: '/smart-calendar',
+    subs: [],
+  },
+  {
+    key: 'experts', icon: '👨‍🏫', labelKey: 'experts', to: '/experts',
     subs: [],
   },
 ];

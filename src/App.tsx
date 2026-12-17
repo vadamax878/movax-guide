@@ -21,6 +21,8 @@ const State4701 = lazy(() => import('./pages/State4701'));
 const UpgradeCalculator = lazy(() => import('./pages/UpgradeCalculator'));
 const AccountProgressAnalyzer = lazy(() => import('./pages/AccountProgressAnalyzer'));
 const SmartCalendar = lazy(() => import('./pages/SmartCalendar'));
+const ExpertsIndex = lazy(() => import('./pages/ExpertsIndex'));
+const ExpertDetail = lazy(() => import('./pages/ExpertDetail'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 function PageFallback() {
@@ -53,6 +55,8 @@ const router = createBrowserRouter([
   { path: '/calculator', element: <Page><UpgradeCalculator /></Page> },
   { path: '/account-progress-analyzer', element: <Page><AccountProgressAnalyzer /></Page> },
   { path: '/smart-calendar', element: <Page><SmartCalendar /></Page> },
+  { path: '/experts', element: <Page><ExpertsIndex /></Page> },
+  { path: '/experts/:slug', element: <Page><ExpertDetail /></Page> },
   { path: '/sections/:topic', element: <Page><SectionHub /></Page> },
   { path: '*', element: <Page><NotFound /></Page> },
 ]);

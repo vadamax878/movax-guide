@@ -15,7 +15,6 @@ export default function HeroCard({ hero }: HeroCardProps) {
   const ar = lang === 'ar';
   const rarity = RARITIES[hero.rarity]!;
   const troopClass = TROOP_CLASSES[hero.troopClass]!;
-  const gen = hero.generation;
 
   return (
     <Link
@@ -28,7 +27,6 @@ export default function HeroCard({ hero }: HeroCardProps) {
           <GameImage src={HERO_PORTRAITS[hero.slug]} alt={hero.name} className="absolute inset-0 w-full h-full object-cover object-top" />
           <div className="absolute top-2 end-2 flex gap-1 z-10">
             <span className={`px-2 py-1 rounded text-[10px] font-bold ${rarity.color}`}>{ar ? rarity.labelAr : rarity.label}</span>
-            <span className="bg-white/10 px-2 py-1 rounded text-[10px] text-white/80 font-bold">{ar ? `جيل ${gen}` : `Gen ${gen}`}</span>
           </div>
         </div>
         <div className="text-start">

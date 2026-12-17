@@ -23,6 +23,8 @@ const STRINGS = {
     // New pages
     accountProgress: 'محلل تقدم الحساب', smartCalendar: 'التقويم الذكي',
     accountProgressShort: 'تقدم الحساب', smartCalendarShort: 'التقويم',
+    experts: 'نظام الخبراء', expertShort: 'الخبراء',
+    expertsPage: 'دليل الخبراء', expertDetail: 'تفاصيل الخبير',
     // Smart Calendar (free)
     calendarFreeNote: 'التقويم مجاني بالكامل — لا يحتاج مفتاحاً أو اشتراكاً.',
     calendarEstimatedNote: 'بعض المواعيد تقديرية بناءً على جداول مجتمع اللعبة، وليست مواعيد رسمية من API.',
@@ -67,6 +69,8 @@ const STRINGS = {
     // New pages
     accountProgress: 'Account Progress Analyzer', smartCalendar: 'Smart Calendar',
     accountProgressShort: 'Account Progress', smartCalendarShort: 'Calendar',
+    experts: 'Expert System', expertShort: 'Experts',
+    expertsPage: 'Expert Guide', expertDetail: 'Expert Details',
     // Smart Calendar (free)
     calendarFreeNote: 'The calendar is completely free — no key or subscription required.',
     calendarEstimatedNote: 'Some dates are estimated based on community schedules, not official API data.',

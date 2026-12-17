@@ -1,6 +1,5 @@
 import { useState, useMemo } from 'react';
 import { HEROES } from '../data/heroes';
-import { GENERATIONS } from '../data/generations';
 import { RARITIES, TROOP_CLASSES } from '../constants';
 import { TroopClass, Rarity, GenerationNumber, Hero } from '../types';
 import HeroCard from '../components/heroes/HeroCard';
@@ -64,21 +63,20 @@ export default function HeroesIndex() {
                   {ar ? 'الكل' : 'All'}
                 </button>
                 {ALL_GENS.map((g: GenerationNumber) => {
-                  const gData = GENERATIONS.find((x) => x.number === g);
-                  return (
-                    <button
-                      key={g}
-                      onClick={() => setGenFilter(g)}
-                      className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all ${
-                        genFilter === g
-                          ? 'gold-bg text-black'
-                          : 'border border-white/10 bg-white/5 text-white/60 hover:text-white hover:border-white/30'
-                      }`}
-                    >
-                      {ar ? `جيل ${g}` : `Gen ${g}`}{gData ? ` (${gData.heroes.length})` : ''}
-                    </button>
-                  );
-                })}
+                    return (
+                      <button
+                        key={g}
+                        onClick={() => setGenFilter(g)}
+                        className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all ${
+                          genFilter === g
+                            ? 'gold-bg text-black'
+                            : 'border border-white/10 bg-white/5 text-white/60 hover:text-white hover:border-white/30'
+                        }`}
+                      >
+                        {ar ? `الجيل ${g}` : `Generation ${g}`}
+                      </button>
+                    );
+                  })}
               </div>
             </div>
             <div className="space-y-2">
