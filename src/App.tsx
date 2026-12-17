@@ -23,6 +23,10 @@ const AccountProgressAnalyzer = lazy(() => import('./pages/AccountProgressAnalyz
 const SmartCalendar = lazy(() => import('./pages/SmartCalendar'));
 const ExpertsIndex = lazy(() => import('./pages/ExpertsIndex'));
 const ExpertDetail = lazy(() => import('./pages/ExpertDetail'));
+const BearPlanner = lazy(() => import('./pages/BearPlanner'));
+const DevPlanner = lazy(() => import('./pages/DevPlanner'));
+const HeroUsageComparison = lazy(() => import('./pages/HeroUsageComparison'));
+const DailyAssistant = lazy(() => import('./pages/DailyAssistant'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 function PageFallback() {
@@ -57,6 +61,10 @@ const router = createBrowserRouter([
   { path: '/smart-calendar', element: <Page><SmartCalendar /></Page> },
   { path: '/experts', element: <Page><ExpertsIndex /></Page> },
   { path: '/experts/:slug', element: <Page><ExpertDetail /></Page> },
+  { path: '/bear-planner', element: <Page><BearPlanner /></Page> },
+  { path: '/dev-planner', element: <Page><DevPlanner /></Page> },
+  { path: '/usage-comparison', element: <Page><HeroUsageComparison /></Page> },
+  { path: '/daily-assistant', element: <Page><DailyAssistant /></Page> },
   { path: '/sections/:topic', element: <Page><SectionHub /></Page> },
   { path: '*', element: <Page><NotFound /></Page> },
 ]);

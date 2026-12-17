@@ -116,6 +116,26 @@ export const NAV_GROUPS: NavGroup[] = [
     key: 'experts', icon: '👨‍🏫', labelKey: 'experts', to: '/experts',
     subs: [],
   },
+  {
+    key: 'heroTools', icon: '⚔️', labelKey: 'heroTools', to: '/hero-comparer',
+    subs: [
+      { label: 'مقارن الأبطال', labelEn: 'Hero Comparer', to: '/hero-comparer' },
+      { label: 'مخطط الدب', labelEn: 'Bear Planner', to: '/bear-planner' },
+      { label: 'مقارنة الاستخدام', labelEn: 'Usage Comparison', to: '/usage-comparison' },
+    ],
+  },
+  {
+    key: 'devTools', icon: '🏗️', labelKey: 'devTools', to: '/dev-planner',
+    subs: [
+      { label: 'خطة التطوير', labelEn: 'Dev Planner', to: '/dev-planner' },
+    ],
+  },
+  {
+    key: 'eventTools', icon: '📅', labelKey: 'eventTools', to: '/daily-assistant',
+    subs: [
+      { label: 'المساعد اليومي', labelEn: 'Daily Assistant', to: '/daily-assistant' },
+    ],
+  },
 ];
 
 interface SidebarProps {
