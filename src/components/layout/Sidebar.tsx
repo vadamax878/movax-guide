@@ -9,88 +9,46 @@ export const NAV_GROUPS: NavGroup[] = [
   { key: 'home', icon: '🏠', labelKey: 'home', to: '/', subs: [] },
   { key: 'state4701', icon: '🏰', labelKey: 'state4701', to: '/state-4701', subs: [] },
   {
-    key: 'calculator', icon: '🧮', labelKey: 'calculator', to: '/calculator',
-    subs: [
-      { label: 'حاسبة المباني', labelEn: 'Building Calculator', to: '/calculator' },
-      { label: 'حاسبة الأبحاث', labelEn: 'Research Calculator', to: '/calculator' },
-      { label: 'حاسبة تدريب الجنود', labelEn: 'Troop Calculator', to: '/calculator' },
-      { label: 'حاسبة الكريستال', labelEn: 'Crystal Calculator', to: '/calculator' },
-    ],
-  },
-  {
     key: 'heroes', icon: '🦸', labelKey: 'heroes', to: '/heroes',
     subs: [
       { label: 'جميع الأبطال', labelEn: 'All Heroes', to: '/heroes' },
       { label: 'الأجيال', labelEn: 'Generations', to: '/generations' },
       { label: 'مهارات الأبطال', labelEn: 'Hero Skills', to: '/sections/hero-skills' },
       { label: 'إحصائيات الأبطال', labelEn: 'Hero Stats', to: '/sections/hero-stats' },
-      { label: 'أفضل التشكيلات', labelEn: 'Best Formations', to: '/sections/formations' },
       { label: 'استخدامات الأبطال', labelEn: 'Hero Uses', to: '/sections/hero-uses' },
-    ],
-  },
-  {
-    key: 'pets', icon: '🐾', labelKey: 'pets', to: '/pets',
-    subs: [
-      { label: 'جميع الحيوانات', labelEn: 'All Pets', to: '/pets' },
-      { label: 'المهارات والتطوير', labelEn: 'Skills & Growth', to: '/sections/pets' },
-      { label: 'أفضل الاستخدامات', labelEn: 'Best Uses', to: '/sections/pets-guide' },
-    ],
-  },
-  {
-    key: 'development', icon: '🏗️', labelKey: 'development', to: '/development',
-    subs: [
-      { label: 'المباني', labelEn: 'Buildings', to: '/sections/buildings' },
-      { label: 'متطلبات وتكاليف التطوير', labelEn: 'Requirements & Costs', to: '/development' },
-      { label: 'ترتيب الأولويات', labelEn: 'Priorities', to: '/development' },
-      { label: 'الأبحاث والتقنيات', labelEn: 'Research & Tech', to: '/sections/research' },
-      { label: 'الاقتصاد والموارد', labelEn: 'Economy', to: '/economy' },
-    ],
-  },
-  {
-    key: 'army', icon: '⚔️', labelKey: 'army', to: '/sections/troops',
-    subs: [
-      { label: 'المشاة والرماح والرماة', labelEn: 'Troop Types', to: '/sections/troops' },
-      { label: 'مستويات الجنود', labelEn: 'Troop Levels', to: '/sections/troops' },
-      { label: 'التشكيلات', labelEn: 'Formations', to: '/sections/formations' },
-      { label: 'الحشود والهجوم والدفاع', labelEn: 'Rallies, Attack & Defense', to: '/sections/formations' },
-      { label: 'معارك التحالف', labelEn: 'Alliance Battles', to: '/sections/events-alliance' },
-    ],
-  },
-  {
-    key: 'chief', icon: '👑', labelKey: 'chief', to: '/sections/chief',
-    subs: [
-      { label: 'تطوير الحاكم والتمائم', labelEn: 'Chief & Charms', to: '/sections/chief' },
-      { label: 'عتاد الحاكم', labelEn: 'Chief Gear', to: '/sections/chief' },
-      { label: 'عتاد الأبطال', labelEn: 'Hero Gear', to: '/sections/chief' },
-    ],
-  },
-  {
-    key: 'guides', icon: '📚', labelKey: 'guides', to: '/sections/guides',
-    subs: [
-      { label: 'نصائح المبتدئين والمتقدمة', labelEn: 'Beginner & Advanced Tips', to: '/sections/guides' },
-      { label: 'الأخطاء الشائعة', labelEn: 'Common Mistakes', to: '/sections/guides' },
-      { label: 'الشروحات والحيل', labelEn: 'Guides & Tricks', to: '/sections/guides' },
-      { label: 'دليل التحالف', labelEn: 'Alliance Guide', to: '/sections/events-alliance' },
-      { label: 'حول التقييم', labelEn: 'About Ratings', to: '/about-ratings' },
-    ],
-  },
-  {
-    key: 'smartCalendar', icon: '📅', labelKey: 'smartCalendar', to: '/smart-calendar',
-    subs: [],
-  },
-  {
-    key: 'heroTools', icon: '⚔️', labelKey: 'heroTools', to: '/hero-comparer',
-    subs: [
+      { label: 'أفضل التشكيلات', labelEn: 'Best Formations', to: '/sections/formations' },
       { label: 'مقارن الأبطال', labelEn: 'Hero Comparer', to: '/hero-comparer' },
       { label: 'مقارنة الاستخدام', labelEn: 'Usage Comparison', to: '/usage-comparison' },
     ],
   },
   {
-    key: 'experts', icon: '🎓', labelKey: 'experts', to: '/experts',
+    key: 'development', icon: '🏗️', labelKey: 'development', to: '/development',
     subs: [
-      { label: 'دليل الخبراء', labelEn: 'Expert Guide', to: '/experts' },
+      { label: 'تطوير المباني', labelEn: 'Buildings', to: '/sections/buildings' },
+      { label: 'تطوير الأبحاث', labelEn: 'Research', to: '/sections/research' },
+      { label: 'تطوير القوات', labelEn: 'Troops', to: '/sections/troops' },
+      { label: 'تطوير الحاكم', labelEn: 'Chief Development', to: '/development' },
+      { label: 'عتاد الحاكم', labelEn: 'Chief Gear', to: '/development' },
+      { label: 'تمائم الحاكم', labelEn: 'Chief Charms', to: '/development' },
+      { label: 'عتاد الأبطال', labelEn: 'Hero Gear', to: '/development' },
+      { label: 'الاقتصاد والموارد', labelEn: 'Economy', to: '/economy' },
     ],
   },
+  { key: 'pets', icon: '🐾', labelKey: 'pets', to: '/pets', subs: [] },
+  { key: 'archive', icon: '📦', labelKey: 'archive', to: '/archive', subs: [] },
+  {
+    key: 'events', icon: '📅', labelKey: 'events', to: '/sections/events',
+    subs: [
+      { label: 'فعاليات SVS', labelEn: 'SVS Events', to: '/sections/events-svs' },
+      { label: 'فعاليات فردية', labelEn: 'Solo Events', to: '/sections/events-solo' },
+      { label: 'فعاليات المواسم', labelEn: 'Seasonal Events', to: '/sections/events-seasonal' },
+      { label: '説明 الفعاليات', labelEn: 'Event Guides', to: '/sections/events-tips' },
+    ],
+  },
+  { key: 'guides', icon: '📚', labelKey: 'guides', to: '/sections/guides', subs: [] },
+  { key: 'calculator', icon: '🧮', labelKey: 'calculator', to: '/calculator', subs: [] },
+  { key: 'smartCalendar', icon: '📆', labelKey: 'smartCalendar', to: '/smart-calendar', subs: [] },
+  { key: 'experts', icon: '🎓', labelKey: 'experts', to: '/experts', subs: [] },
 ];
 
 interface SidebarProps {
@@ -104,7 +62,6 @@ export default function Sidebar({ collapsed, mobileOpen, onCloseMobile }: Sideba
   const location = useLocation();
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({});
 
-  // Auto-open the group containing the current route (once per route change).
   useEffect(() => {
     const active = NAV_GROUPS.find((g) =>
       g.subs.some((s) => location.pathname === s.to || location.pathname.startsWith(s.to + '/')) ||
@@ -190,14 +147,12 @@ export default function Sidebar({ collapsed, mobileOpen, onCloseMobile }: Sideba
 
   return (
     <>
-      {/* Desktop sidebar */}
       <aside className={`hidden md:flex flex-col ${desktopWidth} shrink-0 h-screen sticky top-0 bg-[#0B101B] border-e border-white/5 transition-[width] duration-200`}>
         {brand(false)}
         {renderNav(false)}
         <p className={`px-4 py-3 text-[10px] text-[#5f6d7d] border-t border-white/5 ${collapsed ? 'hidden' : ''}`}>{t('sourceNote')}</p>
       </aside>
 
-      {/* Mobile drawer */}
       {mobileOpen && (
         <div className="md:hidden fixed inset-0 z-[70]">
           <button type="button" aria-label={t('closeMenu')} onClick={onCloseMobile} className="absolute inset-0 bg-black/60" />

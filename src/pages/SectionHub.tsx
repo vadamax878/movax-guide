@@ -1,16 +1,16 @@
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, Navigate } from 'react-router-dom';
 import { useState } from 'react';
 import Layout from '../components/layout/Layout';
 import HeroCard from '../components/heroes/HeroCard';
 import GameImage from '../components/ui/GameImage';
-import { HERO_PORTRAITS, EVENT_IMAGES, PET_IMAGES, BUILDING_IMAGES, CHIEF_GEAR_BY_SLOT_RARITY, HERO_GEAR_IMAGES } from '../data/imageMap';
+import { HERO_PORTRAITS, EVENT_IMAGES, PET_IMAGES, BUILDING_IMAGES } from '../data/imageMap';
 import { HEROES } from '../data/heroes';
 import { EVENTS } from '../data/events';
 import { COMBAT_PLANS } from '../data/combatPlans';
 import { GENERATIONS } from '../data/generations';
 import {
   EVENT_LIB, PETS_LIB, TROOPS_LIB, BUILDINGS_LIB, RESEARCH_LIB,
-  EXPERTS_LIB, CHIEF_GEAR_SLOTS, CHARM_SLOTS, HERO_GEAR_SLOTS,
+  EXPERTS_LIB,
 } from '../data/sections';
 import { BATTLE_TYPES, TROOP_CLASSES, RARITIES } from '../constants';
 import { useLang } from '../i18n';
@@ -33,7 +33,6 @@ const TITLES: Record<string, { ar: string; en: string }> = {
   troops: { ar: 'الجيش — الأنواع والمستويات', en: 'Army — Types & Levels' },
   chief: { ar: 'الحاكم والعتاد والتمائم', en: 'Chief, Gear & Charms' },
   experts: { ar: 'الخبراء', en: 'Experts' },
-  svs: { ar: 'حرب الولايات SVS', en: 'SVS — State vs State' },
   guides: { ar: 'الأدلة والنصائح الشائعة', en: 'Guides & Common Tips' },
 };
 
@@ -60,13 +59,6 @@ function categoryLabel(cat: string | null | undefined, arMode: boolean): string 
 }
 
 const COST_AR: Record<string, string> = { meat: 'لحم', wood: 'خشب', coal: 'فحم', iron: 'حديد' };
-
-// Community Arabic names for gear slots (common nouns used by Arabic players).
-// These are COMMUNITY terms, not official in-game names — labelled as such in UI.
-const COMMUNITY_SLOT_AR: Record<string, string> = {
-  Cap: 'قبعة', Watch: 'ساعة يد', Coat: 'معطف', Pants: 'سروال', Ring: 'خاتم', Weapon: 'سلاح',
-  Goggles: 'نظارات', Gloves: 'قفازات', Belt: 'حزام', Boots: 'حذاء',
-};
 
 // Practical intro per section: `doc` = what the documented data on this page is;
 // `tips` = community strategy guidance (labelled as such in the UI, never as facts).
@@ -295,6 +287,17 @@ export default function SectionHub() {
     ? 'الأسماء والأرقام الإنجليزية من مجموعة بيانات مجتمع اللعبة المثبتة (whiteout-survival-data@0.12.0) وحالتها «تحتاج مراجعة» حتى تقاطعها مع مصدر ثانٍ. الأسماء العربية الرسمية تُستخدم عند توفرها في بنك الأسماء.'
     : 'English names/numbers come from the pinned community dataset (whiteout-survival-data@0.12.0) and stay "needs-review" until cross-checked with a second source. Official Arabic names are used where available in the names bank.';
 
+  // Redirects for old/removed section paths
+  const redirectTo: Record<string, string> = {
+    chief: '/development',
+    resources: '/economy',
+    svs: '/sections/events-svs',
+    'events-alliance': '/sections/guides',
+  };
+  if (redirectTo[topic]) {
+    return <Navigate to={redirectTo[topic]} replace />;
+  }
+
   switch (topic) {
     case 'hero-skills': return (
       <Shell topic={topic} note={ar ? 'المهارات كما هي في بيانات الموقع الحالية (عربي/إنجليزي).' : 'Skills from current site data.'}>
@@ -388,10 +391,9 @@ export default function SectionHub() {
       </Shell>
     );
 
-    case 'events-alliance':
     case 'events-solo':
     case 'events-seasonal': {
-      const want = topic === 'events-alliance' ? 'alliance' : topic === 'events-solo' ? 'solo' : 'holiday';
+      const want = topic === 'events-solo' ? 'solo' : 'holiday';
       const slugs = Object.entries(EVENT_LIB).filter(([, v]) => v.category === want).map(([k]) => k);
       return (
         <Shell topic={topic} note={libNote}>
@@ -608,62 +610,6 @@ export default function SectionHub() {
       </Shell>
     );
 
-    case 'chief': return (
-      <Shell topic={topic} note={libNote}>
-        <p className="text-[12px] text-[#929EAD] mb-4">
-          {ar
-            ? 'أسماء القطع العربية أسماء مجتمعية متداولة بين اللاعبين العرب (قبعة، ساعة يد…) وليست أسماء رسمية من داخل اللعبة.'
-            : 'Arabic slot names are common community terms used by Arabic players (cap, watch…), not official in-game names.'}
-        </p>
-        <div className="grid md:grid-cols-3 gap-4">
-          <div className={cardCls}>
-            <h3 className="font-bold text-white mb-3">{ar ? 'عتاد الحاكم' : 'Chief Gear'} ({CHIEF_GEAR_SLOTS.length})</h3>
-            <ul className="space-y-1.5 text-[13px] text-[#B9C4D1]">
-              {CHIEF_GEAR_SLOTS.map((g) => {
-                const bestRarity = (['Mythic', 'Legendary', 'Epic', 'Rare', 'Common'] as const).find((r) => g.rarities.includes(r));
-                return (
-                <li key={g.id}>
-                  <GameImage src={bestRarity ? CHIEF_GEAR_BY_SLOT_RARITY[`${g.name}-${bestRarity}`] : undefined} alt={g.name} className="inline-block w-9 h-9 object-contain align-middle me-2" />
-                  <span className="text-white/90">{ar ? (COMMUNITY_SLOT_AR[g.name] ?? g.name) : g.name}</span>{' '}
-                  <span className="text-[#68788c]" dir="ltr">({g.name})</span>{' '}
-                  <span className="text-[#68788c]">· {ar ? (TROOP_CLASSES[g.troopType.toLowerCase()]?.labelAr ?? g.troopType) : g.troopType} · {g.rarities.join('/')}</span>
-                </li>
-                );
-              })}
-            </ul>
-          </div>
-          <div className={cardCls}>
-            <h3 className="font-bold text-white mb-3">{ar ? 'تمائم الحاكم' : 'Chief Charms'} ({CHARM_SLOTS.length})</h3>
-            <ul className="space-y-1.5 text-[13px] text-[#B9C4D1]">
-              {CHARM_SLOTS.map((c) => (
-                <li key={c.id}>
-                  <span className="text-white/90">{ar ? (TROOP_CLASSES[c.troopType.toLowerCase()]?.labelAr ?? c.name) : c.name}</span>{' '}
-                  <span className="text-[#68788c]" dir="ltr">({c.name})</span>{' '}
-                  <span className="text-[#68788c]">· {c.slotsCount ?? '?'} {ar ? 'فتحة' : 'slots'}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className={cardCls}>
-            <h3 className="font-bold text-white mb-3">{ar ? 'عتاد الأبطال' : 'Hero Gear'} ({HERO_GEAR_SLOTS.length})</h3>
-            <ul className="space-y-1.5 text-[13px] text-[#B9C4D1]">
-              {HERO_GEAR_SLOTS.map((g) => {
-                const firstVariant = g.variants[0];
-                return (
-                <li key={g.id}>
-                  <GameImage src={firstVariant ? HERO_GEAR_IMAGES[`${g.name.toLowerCase()}-${firstVariant}`] : undefined} alt={g.name} className="inline-block w-9 h-9 object-contain align-middle me-2" />
-                  <span className="text-white/90">{ar ? (COMMUNITY_SLOT_AR[g.name] ?? g.name) : g.name}</span>{' '}
-                  <span className="text-[#68788c]" dir="ltr">({g.name})</span>{' '}
-                  <span className="text-[#68788c]">· {g.variants.map((v) => (ar ? (TROOP_CLASSES[v]?.labelAr ?? v) : v)).join('/')}</span>
-                </li>
-                );
-              })}
-            </ul>
-          </div>
-        </div>
-      </Shell>
-    );
-
     case 'experts': return (
       <Shell topic={topic} note={libNote}>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -682,20 +628,6 @@ export default function SectionHub() {
         </div>
       </Shell>
     );
-
-    case 'svs': {
-      return (
-        <Shell topic={topic} note={libNote}>
-          <div className={`${cardCls} p-6 text-center`}>
-            <h2 className="font-heading font-bold text-xl text-white mb-4">{ar ? 'حرب الولايات SVS' : 'SVS State vs State'}</h2>
-            <p className="text-[#B9C4D1] text-sm mb-6">{ar ? 'نُقل محتوى حرب الولايات إلى قسم الفعاليات والأحداث. انقر أدناه للانتقال إلى الصفحة.' : 'SVS content has been moved to the Events & Events section. Click below to go to the page.'}</p>
-            <Link to="/sections/events-svs" className="px-6 py-3 bg-[#D6AE63] text-black font-bold rounded-xl hover:bg-[#EAD9A8] transition-colors">
-              {ar ? 'الذهاب إلى فعاليات SVS' : 'Go to SVS Events'}
-            </Link>
-          </div>
-        </Shell>
-      );
-    }
 
     case 'guides': return (
       <Shell topic={topic}>

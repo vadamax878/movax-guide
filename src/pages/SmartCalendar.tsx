@@ -301,6 +301,10 @@ export default function SmartCalendar() {
   const { data: svsScoresData } = useSvSScores(stateId, { cacheTtlMs: 300_000 });
   const { data: svsHistoryData } = useSvSHistory(stateId, { cacheTtlMs: 300_000 });
 
+  const apiFailed = Boolean(stateError || svsError);
+  const apiSource = apiFailed ? 'محلي (المصدر الخارجي غير متاح)' : 'واجهة برمجة (مجاني)';
+  const apiSourceEn = apiFailed ? 'Local (external source unavailable)' : 'API (free)';
+
   const svsMatchup = svsData as { season: number; stage: string; state: { kid: number; name?: string | null }; opponent: { kid: number; name?: string | null } } | null;
   const svsScores = svsScoresData as { season: number; stage: string; state: number; opponent: number; score: number; opponent_score: number; days: Array<{ day: number; name: string; status: string; begin_ts: number; end_ts: number; state_score: number; opponent_score: number }> } | null;
   const svsHistory = svsHistoryData as { svs?: Array<{ season: number; date: string; ts: number; opponent: number; prep: string; castle: string | null; result: string; pending: boolean; prep_score: number | null; opponent_prep_score: number | null; prep_days: Array<{ day: number; name: string; status: string; begin_ts: number; end_ts: number }> }> } | null;
@@ -531,9 +535,21 @@ export default function SmartCalendar() {
           </div>
         )}
 
+        {/* Data source indicator */}
+        <div className={`mb-4 p-3 rounded-xl text-sm border ${apiFailed
+          ? 'bg-[#4A4A2A]/30 border-[#D6AE63]/50 text-[#D6AE63]'
+          : 'bg-[#1A3B1A]/30 border-[#4ADE80]/50 text-[#4ADE80]'}`}>
+          <span className="font-bold">{lang === 'ar' ? 'مصدر البيانات:' : 'Data source:'}</span>
+          <span className="ml-2">{lang === 'ar' ? apiSource : apiSourceEn}</span>
+          {apiFailed && (
+            <span className="ml-2 text-[10px] opacity-80">{lang === 'ar' ? 'يتم استخدام أحداث محلية مجتمعية.' : 'Using local community events.'}</span>
+          )}
+        </div>
+
         {(stateError || svsError) && (
           <div className="mb-4 p-3 rounded-xl bg-[#5B2A2A]/30 border border-[#8B3A3A]/50 text-[#F4A3A3] text-sm">
-            {(stateError || svsError) || c.error}
+            <div className="font-bold">{lang === 'ar' ? 'فشل جلب البيانات الخارجية:' : 'External data fetch failed:'}</div>
+            <div className="text-[11px] mt-1">{stateError || svsError || c.error}</div>
             <span className="text-[10px] text-[#F4A3A3]/70 block mt-1">{c.networkError}</span>
           </div>
         )}

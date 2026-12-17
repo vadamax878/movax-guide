@@ -28,7 +28,7 @@ const SECTION_TOPICS: Array<{ to: string; ar: string; en: string }> = [
   { to: '/sections/buildings', ar: 'المباني ومتطلبات التطوير', en: 'Buildings & Requirements' },
   { to: '/sections/research', ar: 'الأبحاث والتقنيات', en: 'Research & Technologies' },
   { to: '/sections/troops', ar: 'الجيش — الأنواع والمستويات', en: 'Army — Types & Levels' },
-  { to: '/sections/chief', ar: 'الحاكم والعتاد والتمائم', en: 'Chief, Gear & Charms' },
+  { to: '/archive', ar: 'الأرشيف المرجعي', en: 'Reference Archive' },
   { to: '/sections/guides', ar: 'الأدلة والنصائح الشائعة', en: 'Guides & Common Tips' },
   { to: '/state-4701', ar: 'مركز المقاطعة 4701', en: 'State 4701 Center' },
   { to: '/calculator', ar: 'حاسبة التطوير', en: 'Upgrade Calculator' },
@@ -75,7 +75,7 @@ export default function Topbar({ collapsed, onToggleSidebar, onOpenMobile }: Top
     const slots = libData ? [...libData.CHIEF_GEAR_SLOTS, ...libData.CHARM_SLOTS, ...libData.HERO_GEAR_SLOTS]
       .filter((s) => matchLib(s.name, COMMUNITY_SLOT_AR[s.name]))
       .slice(0, 3)
-      .map((s): R => ({ to: '/sections/chief', title: lang === 'ar' ? (COMMUNITY_SLOT_AR[s.name] ?? s.name) : s.name, sub: s.name, section: t('chief') })) : [];
+      .map((s): R => ({ to: '/development', title: lang === 'ar' ? (COMMUNITY_SLOT_AR[s.name] ?? s.name) : s.name, sub: s.name, section: t('development') })) : [];
     const topics: R[] = SECTION_TOPICS
       .filter((s) => matchLib(s.en, s.ar))
       .slice(0, 3)
