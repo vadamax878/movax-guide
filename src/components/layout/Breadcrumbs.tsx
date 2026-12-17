@@ -9,7 +9,6 @@ const BREADCRUMB_MAP: Record<string, BreadcrumbItem[]> = {
   '/': [{ label: 'الرئيسية' }],
   '/heroes': [{ label: 'الرئيسية', to: '/' }, { label: 'الأبطال' }],
   '/generations': [{ label: 'الرئيسية', to: '/' }, { label: 'الأجيال' }],
-  '/events': [{ label: 'الرئيسية', to: '/' }, { label: 'الفعاليات' }],
   '/about-ratings': [{ label: 'الرئيسية', to: '/' }, { label: 'حول التقييم' }],
 };
 
@@ -26,13 +25,6 @@ function getBreadcrumbs(pathname: string): BreadcrumbItem[] {
       { label: 'الرئيسية', to: '/' },
       { label: 'الأجيال', to: '/generations' },
       { label: 'الجيل', to: pathname },
-    ];
-  }
-  if (pathname.startsWith('/events/') && pathname !== '/events') {
-    return [
-      { label: 'الرئيسية', to: '/' },
-      { label: 'الفعاليات', to: '/events' },
-      { label: 'الفعالية', to: pathname },
     ];
   }
   return BREADCRUMB_MAP[pathname] ?? [{ label: 'الرئيسية' }];

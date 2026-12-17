@@ -5,7 +5,7 @@ const NAV_LINKS = [
   { to: '/', label: 'الرئيسية' },
   { to: '/heroes', label: 'قائمة الأبطال' },
   { to: '/generations', label: 'الأجيال 1–19' },
-  { to: '/events', label: 'الفعاليات' },
+  { to: '/experts', label: 'موسوعة الخبراء' },
   { to: '/development', label: 'التطوير والاقتصاد' },
   { to: '/pets', label: 'الحيوانات الأليفة' },
   { to: '/about-ratings', label: 'حول التقييم' },

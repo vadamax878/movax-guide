@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useMemo, useRef, useState, useEffect } from 'react';
 import { HEROES } from '../../data/heroes';
-import { EVENTS } from '../../data/events';
 import { GENERATIONS } from '../../data/generations';
 import { useLang } from '../../i18n';
 
@@ -30,7 +29,6 @@ const SECTION_TOPICS: Array<{ to: string; ar: string; en: string }> = [
   { to: '/sections/research', ar: 'الأبحاث والتقنيات', en: 'Research & Technologies' },
   { to: '/sections/troops', ar: 'الجيش — الأنواع والمستويات', en: 'Army — Types & Levels' },
   { to: '/sections/chief', ar: 'الحاكم والعتاد والتمائم', en: 'Chief, Gear & Charms' },
-  { to: '/sections/experts', ar: 'الخبراء', en: 'Experts' },
   { to: '/sections/resources', ar: 'الموارد والعملات والعناصر', en: 'Resources, Currencies & Items' },
   { to: '/sections/svs', ar: 'حرب الولايات SVS', en: 'SVS — State vs State' },
   { to: '/sections/guides', ar: 'الأدلة والنصائح الشائعة', en: 'Guides & Common Tips' },
@@ -69,8 +67,6 @@ export default function Topbar({ collapsed, onToggleSidebar, onOpenMobile }: Top
     type R = { to: string; title: string; sub: string; section: string };
     const heroes = HEROES.filter((h) => h.name.toLocaleLowerCase('ar').includes(q) || h.nameAr.toLocaleLowerCase('ar').includes(q))
       .slice(0, 5).map((h): R => ({ to: `/heroes/${h.slug}`, title: lang === 'ar' ? h.nameAr : h.name, sub: h.name, section: t('heroes') }));
-    const events = EVENTS.filter((e) => e.name.toLocaleLowerCase('ar').includes(q) || e.nameAr.toLocaleLowerCase('ar').includes(q) || e.descriptionAr.toLocaleLowerCase('ar').includes(q))
-      .slice(0, 5).map((e): R => ({ to: `/events/${e.slug}`, title: lang === 'ar' ? e.nameAr : e.name, sub: e.name, section: t('events') }));
     const gens = GENERATIONS.filter((g) => String(g.number) === q || g.topHeroName.toLocaleLowerCase('ar').includes(q) || g.topHeroNameAr.toLocaleLowerCase('ar').includes(q))
       .slice(0, 3).map((g): R => ({ to: `/generations/${g.number}`, title: `${t('generations')} ${g.number}`, sub: g.topHeroName, section: t('generations') }));
     const matchLib = (name: string, arName?: string | null) =>
@@ -89,13 +85,12 @@ export default function Topbar({ collapsed, onToggleSidebar, onOpenMobile }: Top
     const sections: R[] = libData ? [
       ...sec(libData.PETS_LIB, '/sections/pets', t('pets')),
       ...sec(libData.BUILDINGS_LIB, '/sections/buildings', lang === 'ar' ? 'المباني' : 'Buildings'),
-      ...sec(libData.EXPERTS_LIB, '/sections/experts', lang === 'ar' ? 'الخبراء' : 'Experts'),
       ...sec(libData.ITEMS_LIB, '/sections/resources', t('resources')),
       ...sec(libData.RESEARCH_LIB, '/sections/research', lang === 'ar' ? 'الأبحاث' : 'Research'),
       ...sec(libData.TROOPS_LIB, '/sections/troops', t('army')),
       ...slots,
     ] : [];
-    return [...heroes, ...events, ...gens, ...topics, ...sections];
+    return [...heroes, ...gens, ...topics, ...sections];
   }, [query, lang, t, libData]);
 
   return (

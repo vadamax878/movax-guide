@@ -1,458 +1,664 @@
-export type ExpertSpecialty =
-  | 'field_march'
-  | 'rally_lead'
-  | 'rally_join'
-  | 'garrison_lead'
-  | 'garrison_join'
-  | 'exploration'
-  | 'arena_attack'
-  | 'arena_defend'
-  | 'bear_leader'
-  | 'bear_join'
-  | 'economy'
-  | 'development'
-  | 'war';
+import { Expert, ExpertSpecialty } from '../types';
+import { EXPERT_IMAGES } from './imageMap';
 
-export interface Expert {
-  id: string;
-  slug: string;
-  name: string;
-  nameAr: string;
-  title: string;
-  titleAr: string;
-  description: string;
-  descriptionAr: string;
-  specialties: ExpertSpecialty[];
-  recommendedHeroes: string[];
-  generationFocus: number[];
-  tips: string[];
-  tipsAr: string[];
-  image?: string;
-}
+const talent = (expertId: string, name: string, nameAr: string, desc: string, descAr: string, maxLevel: number, progressions: { label: string; values: (number | string)[] }[]) => ({
+  id: `${expertId}-talent`,
+  name,
+  nameAr,
+  img: `/images/experts/${expertId[0].toUpperCase() + expertId.slice(1)}/${expertId[0].toUpperCase() + expertId.slice(1)}-${name.replace(/\s/g, '')}.png`,
+  description: desc,
+  descriptionAr: descAr,
+  type: 'talent' as const,
+  maxLevel,
+  unlockAffinityLevel: 1,
+  affinityRequirements: [{ level: 1, affinityLevel: 1 }],
+  progressions,
+  costs: [],
+});
+
+const skill = (expertId: string, skillName: string, nameAr: string, desc: string, descAr: string, maxLevel: number, unlockAffinity: number, affinityReqs: { level: number; affinityLevel: number }[], progressions: { label: string; values: (number | string)[] }[], costs: { level: number; exp: number; books: number }[], totalSkillReqs?: { level: number; totalSkillLevel: number }[]) => ({
+  id: `${expertId}-${skillName.toLowerCase().replace(/\s/g, '-')}`,
+  name: skillName,
+  nameAr,
+  img: `/images/experts/${expertId[0].toUpperCase() + expertId.slice(1)}/skills/${expertId[0].toUpperCase() + expertId.slice(1)}-${skillName.replace(/\s/g, '')}.png`,
+  description: desc,
+  descriptionAr: descAr,
+  type: 'learned' as const,
+  maxLevel,
+  unlockAffinityLevel: unlockAffinity,
+  affinityRequirements: affinityReqs,
+  totalSkillRequirements: totalSkillReqs,
+  progressions,
+  costs,
+});
+
+const affinityMilestones = (costs: number[]) => [
+  { level: 1, affinityRequired: 1000, statBonus: 1.58 },
+  { level: 10, affinityRequired: 320, statBonus: 2.85, advancementCost: costs[0] },
+  { level: 20, affinityRequired: 520, statBonus: 4.2, advancementCost: costs[1] },
+  { level: 30, affinityRequired: 730, statBonus: 5.55, advancementCost: costs[2] },
+  { level: 40, affinityRequired: 1040, statBonus: 6.9, advancementCost: costs[3] },
+  { level: 50, affinityRequired: 1450, statBonus: 8.25, advancementCost: costs[4] },
+  { level: 60, affinityRequired: 1950, statBonus: 9.6, advancementCost: costs[5] },
+  { level: 70, affinityRequired: 2450, statBonus: 10.95, advancementCost: costs[6] },
+  { level: 80, affinityRequired: 2950, statBonus: 12.3, advancementCost: costs[7] },
+  { level: 90, affinityRequired: 3450, statBonus: 13.65, advancementCost: costs[8] },
+  { level: 100, affinityRequired: 3950, statBonus: 15.0, advancementCost: costs[9] },
+];
 
 export const EXPERTS: Expert[] = [
   {
-    id: 'jeronimo-expert',
-    slug: 'jeronimo-expert',
-    name: 'Jeronimo Expert',
-    nameAr: 'خبير جيرونيمو',
-    title: 'Field March & Rally Master',
-    titleAr: 'خبير المسيرات الميدانية والهجمات الجماعية',
-    description:
-      'Specialist in Jeronimo and top Generation 1 mythic heroes. Deep knowledge of field march, rally lead, garrison lead, and bear leader strategies. Best for early-to-mid game power building.',
-    descriptionAr:
-      'خبير متخصص في جيرونيمو وأفضل أبطال generation 1 الأسطوريين المطلقة. معرفة عميقة باستراتيجيات المسيرات الميدانية، قيادة الهجمات الجماعية، قيادة الحامية، وقيادة صيد الدببة. الأنسب لبناء القوة في المراحل المبكرة والمتوسطة.',
-    specialties: ['field_march', 'rally_lead', 'garrison_lead', 'bear_leader'],
-    recommendedHeroes: ['jeronimo', 'molly', 'zinman', 'natalia'],
-    generationFocus: [1, 2, 3],
-    tips: [
-      'Jeronimo is #1 in field march and arena attack — build him first.',
-      'Pair Jeronimo with Molly and Zinman for the strongest Gen 1 march.',
-      'Use Jeronimo as bear leader for maximum damage in Bear Trap events.',
-      'Rally lead with Jeronimo gives 100% score — don\'t waste him on rally join.',
+    id: 'cyrille',
+    slug: 'cyrille',
+    name: 'Cyrille',
+    nameAr: 'سيريل',
+    title: 'Bear Huntress',
+    titleAr: 'صيَّادة الدببة',
+    specialty: 'Bear Hunt',
+    specialtyAr: 'صيد الدببة',
+    generation: 1,
+    unlockDay: 120,
+    image: EXPERT_IMAGES.cyrille,
+    baseBonuses: [
+      { stat: 'Troops Attack', statKey: 'troops-attack', value: 15, amount: 15, unit: 'percent' },
     ],
-    tipsAr: [
-      'جيرونيمو هو #1 في المسيرات الميدانية وهجوم الساحة — قم ببناءه أولاً.',
-      'أزواج جيرونيمو مع مولي وزينمان لأقوى مسيرة من الجيل 1.',
-      'استخدم جيرونيمو كقائد صيد دببة لتحقيق أقصى ضرر في أحداث صيد الدببة.',
-      'قيادة الهجمات الجماعية مع جيرونيمو تعطي نتيجة 100% — لا تهدره في الانضمام للهجمات الجماعية.',
+    talent: talent('cyrille', 'Earthbreaker', 'كاسح الأرض', "Gives 1 → 5 Seeker Chest(s) every 120 gathering minutes (up to 10 → 30 daily, refreshing at 0:00 UTC).", 'يعطي 1 → 5 صندوق مستكشف كل 120 دقيقة جمع (حتى 10 → 30 يوميًا، يتم التحديث عند 0:00 ت ع م).', 11, [
+      { label: 'Chest Gain', values: [1, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5] },
+      { label: 'Daily Cap', values: [10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30] },
+      { label: 'Power', values: [36000, 72000, 108000, 144000, 180000, 216000, 252000, 288000, 324000, 360000, 396000] },
+    ]),
+    skills: [
+      skill('cyrille', 'Entrapment', 'الإمساك', "Cyrille's group hunting skills increase Bear Hunt Rally Capacity by 30,000 → 300,000.", 'تزيد مهارات سيريل في الصيد الجماعي سعة حشد صيد الدببة بمقدار 30,000 → 300,000.', 10, 1, [{ level: 1, affinityLevel: 1 }, { level: 5, affinityLevel: 30 }, { level: 8, affinityLevel: 50 }, { level: 10, affinityLevel: 70 }], [
+        { label: 'Rally Capacity', values: [30000, 60000, 90000, 120000, 150000, 180000, 210000, 240000, 270000, 300000] },
+        { label: 'Power', values: [3000, 6000, 9000, 12000, 15000, 18000, 21000, 24000, 27000, 30000] },
+      ], [
+        { level: 1, exp: 0, books: 0 }, { level: 2, exp: 3600, books: 70 }, { level: 3, exp: 7200, books: 140 }, { level: 4, exp: 10800, books: 210 }, { level: 5, exp: 14400, books: 280 }, { level: 6, exp: 18000, books: 350 }, { level: 7, exp: 21600, books: 420 }, { level: 8, exp: 25200, books: 490 }, { level: 9, exp: 28800, books: 560 }, { level: 10, exp: 32400, books: 630 },
+      ]),
+      skill('cyrille', 'Scavenging', 'الالتقاط', "No hunting weapon is lost. Recycling grants 1 → 5 x100 Enhancement XP Component rewards every Bear Hunt.", 'لا تُفقد أي أسلحة صيد. تمنح جهود إعادة التدوير 1 → 5 مكافأة من مكونات تعزيز XP بمقدار 100 في كل صيد دب.', 5, 20, [{ level: 1, affinityLevel: 20 }, { level: 3, affinityLevel: 40 }, { level: 5, affinityLevel: 80 }], [
+        { label: 'Item Quantity', values: [1, 2, 3, 4, 5] },
+        { label: 'Power', values: [13000, 26000, 39000, 52000, 65000] },
+      ], [
+        { level: 1, exp: 0, books: 0 }, { level: 2, exp: 27600, books: 400 }, { level: 3, exp: 55200, books: 800 }, { level: 4, exp: 110400, books: 1600 }, { level: 5, exp: 220800, books: 3200 },
+      ]),
+      skill('cyrille', 'Weapon Master', 'إتقان الأسلحة', "Increases Essence Stone rewards obtained in Bear Hunt by 1 → 5.", 'يزيد مكافآت أحجار الجوهر التي يتم الحصول عليها في صيد الدببة بمقدار 1 → 5.', 5, 30, [{ level: 1, affinityLevel: 30 }], [
+        { label: 'Essence Stones', values: [1, 2, 3, 4, 5] },
+        { label: 'Power', values: [20000, 40000, 60000, 80000, 100000] },
+      ], [
+        { level: 1, exp: 0, books: 0 }, { level: 2, exp: 43200, books: 500 }, { level: 3, exp: 86400, books: 1000 }, { level: 4, exp: 172800, books: 2000 }, { level: 5, exp: 345600, books: 4000 },
+      ], [{ level: 3, totalSkillLevel: 10 }, { level: 5, totalSkillLevel: 15 }]),
+      skill('cyrille', 'Ursa\'s Bane', 'لبوة الدب', "Increases Bear Hunt Troops Deployment capacity by 3,000 → 30,000.", 'يزيد سعة نشر قوات صيد الدببة بمقدار 3,000 → 30,000.', 10, 40, [{ level: 1, affinityLevel: 40 }], [
+        { label: 'Deployment Capacity', values: [3000, 6000, 9000, 12000, 15000, 18000, 21000, 24000, 27000, 30000] },
+        { label: 'Power', values: [7000, 14000, 21000, 28000, 35000, 42000, 49000, 56000, 63000, 70000] },
+      ], [
+        { level: 1, exp: 0, books: 0 }, { level: 2, exp: 10200, books: 100 }, { level: 3, exp: 20400, books: 200 }, { level: 4, exp: 30600, books: 300 }, { level: 5, exp: 41400, books: 400 }, { level: 6, exp: 51600, books: 500 }, { level: 7, exp: 61800, books: 600 }, { level: 8, exp: 72600, books: 700 }, { level: 9, exp: 82800, books: 800 }, { level: 10, exp: 93000, books: 900 },
+      ], [{ level: 5, totalSkillLevel: 18 }, { level: 8, totalSkillLevel: 24 }, { level: 10, totalSkillLevel: 29 }]),
     ],
+    affinityLevels: affinityMilestones([5, 15, 30, 50, 75, 105, 140, 180, 225, 275]),
+    totalSigilsTo100: 275,
+    totalAffinityTo100: 206020,
+    f2pRank: 2,
+    f2pNote: 'Core priority for all players. Bear Hunt is run frequently by most alliances.',
+    isEstimated: true,
+    f2pNoteAr: 'أولوية أساسية لجميع اللاعبين. يتم تشغيل صيد الدببة بشكل متكرر من قبل معظم التحالفات.',
   },
   {
-    id: 'natalia-expert',
-    slug: 'natalia-expert',
-    name: 'Natalia Expert',
-    nameAr: 'خبير ناتاليا',
-    title: 'Exploration & Bear Specialist',
-    titleAr: 'خبير الاستكشاف وصيد الدببة',
-    description:
-      'Natalia-focused expert covering exploration, bear leader, and garrison lead. Ideal for players who want a strong early-game infantry mythic with excellent exploration damage.',
-    descriptionAr:
-      'خبير متخصص في ناتاليا يغطي الاستكشاف، قيادة صيد الدببة، وقيادة الحامية. مثالي للاعبين الذين يريدون بطلة مشاة أسطورية مطلقة قوية في المراحل المبكرة مع ضرر استكشاف ممتاز.',
-    specialties: ['exploration', 'bear_leader', 'garrison_lead', 'field_march'],
-    recommendedHeroes: ['natalia', 'molly', 'jeronimo', 'zinman'],
-    generationFocus: [1],
-    tips: [
-      'Natalia scores 99 in exploration — one of the best Gen 1 explorers.',
-      'Use Natalia as bear leader with 95 score for consistent bear damage.',
-      'Gale Force gear is essential — prioritize it from First Purchase or VIP 1-6.',
-      'Natalia + Molly + Zinman is the classic Gen 1 garrison march.',
+    id: 'agnes',
+    slug: 'agnes',
+    name: 'Agnes',
+    nameAr: 'أغنيس',
+    title: 'Elite Politician',
+    titleAr: 'سياسي نخبة',
+    specialty: 'City Economy',
+    specialtyAr: 'اقتصاد المدينة',
+    generation: 1,
+    unlockDay: 120,
+    image: EXPERT_IMAGES.agnes,
+    baseBonuses: [
+      { stat: 'Troops Defense', statKey: 'troops-defense', value: 15, amount: 15, unit: 'percent' },
     ],
-    tipsAr: [
-      'ناتاليا تسجل 99 في الاستكشاف — واحدة من أفضل مستكشفي الجيل 1.',
-      'استخدم ناتاليا كقائدة صيد دببة بتسجيل 95 لتحقيق ضرر ثابت ضد الدب.',
-      'العتاد Gale Force ضروري — احصل عليه من الشراء الأول أو VIP 1-6.',
-      'ناتاليا + مولي + زينمان هي المسيرة الكلاسيكية للحامية من الجيل 1.',
+    talent: talent('agnes', 'Earthbreaker', 'كاسح الأرض', "Gives 1 → 5 Seeker Chest(s) every 120 gathering minutes (up to 10 → 30 daily, refreshing at 0:00 UTC).", 'يعطي 1 → 5 صندوق مستكشف كل 120 دقيقة جمع (حتى 10 → 30 يوميًا، يتم التحديث عند 0:00 ت ع م).', 11, [
+      { label: 'Chest Gain', values: [1, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5] },
+      { label: 'Daily Cap', values: [10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30] },
+    ]),
+    skills: [
+      skill('agnes', 'Efficient Recon', 'الاستكشاف الفعال', "Gives 2 → 8 extra Intel missions per day from the Lighthouse.", 'يعطي 2 → 8 مهام استخباراتية إضافية يوميًا من منارة المراقبة.', 5, 10, [{ level: 1, affinityLevel: 10 }, { level: 3, affinityLevel: 30 }, { level: 5, affinityLevel: 50 }], [
+        { label: 'Intel Gain', values: [2, 3, 4, 6, 8] },
+        { label: 'Power', values: [20000, 40000, 60000, 80000, 100000] },
+      ], [
+        { level: 1, exp: 0, books: 0 }, { level: 2, exp: 43200, books: 500 }, { level: 3, exp: 86400, books: 1000 }, { level: 4, exp: 172800, books: 2000 }, { level: 5, exp: 345600, books: 4000 },
+      ]),
+      skill('agnes', 'Optimization', 'التحسين', "Boosts Storehouse Chief Stamina gain by 10 → 40.", 'يزيد مكافأة طاقة الحاكم من مخزن الموارد بمقدار 10 → 40.', 5, 20, [{ level: 1, affinityLevel: 20 }, { level: 3, affinityLevel: 40 }, { level: 5, affinityLevel: 60 }], [
+        { label: 'Chief Stamina', values: [10, 15, 20, 30, 40] },
+        { label: 'Power', values: [16000, 32000, 48000, 64000, 80000] },
+      ], [
+        { level: 1, exp: 0, books: 0 }, { level: 2, exp: 34200, books: 400 }, { level: 3, exp: 69000, books: 800 }, { level: 4, exp: 138000, books: 1600 }, { level: 5, exp: 276000, books: 3200 },
+      ]),
+      skill('agnes', 'Project Management', 'إدارة المشاريع', "Speeds up construction by 2 → 8 hours on every new build and increases research speed by 1% → 5%.", 'يسرع التشييد بمقدار 2 → 8 ساعات على كل مبنى جديد ويزيد سرعة الأبحاث بنسبة 1% → 5%.', 5, 30, [{ level: 1, affinityLevel: 30 }], [
+        { label: 'Speed Boost (Hours)', values: [2, 3, 4, 6, 8] },
+        { label: 'Research Speed', values: [1, 2, 3, 4, 5] },
+        { label: 'Power', values: [7000, 14000, 21000, 28000, 35000] },
+      ], [
+        { level: 1, exp: 0, books: 0 }, { level: 2, exp: 13800, books: 200 }, { level: 3, exp: 27600, books: 400 }, { level: 4, exp: 55200, books: 800 }, { level: 5, exp: 110400, books: 1600 },
+      ], [{ level: 3, totalSkillLevel: 8 }, { level: 5, totalSkillLevel: 12 }]),
+      skill('agnes', 'Covert Knowledge', 'المعرفة السرية', "Gives 20 → 120 additional Mystery Badges upon daily mission completion and 1 → 4 more free refreshes at the Mystery Shop.", 'يعطي 20 → 120 شارة لغز إضافية عند إكمال المهام اليومية و 1 → 4 تحديثات مجانية إضافية في متجر الألغاز.', 10, 40, [{ level: 1, affinityLevel: 40 }], [
+        { label: 'Item Gain', values: [20, 30, 40, 50, 60, 70, 80, 90, 100, 120] },
+        { label: 'Refreshes', values: [1, 1, 1, 2, 2, 2, 3, 3, 3, 4] },
+        { label: 'Power', values: [7000, 14000, 21000, 28000, 35000, 42000, 49000, 56000, 63000, 70000] },
+      ], [
+        { level: 1, exp: 0, books: 0 }, { level: 2, exp: 10200, books: 100 }, { level: 3, exp: 20400, books: 200 }, { level: 4, exp: 30600, books: 300 }, { level: 5, exp: 41400, books: 400 }, { level: 6, exp: 51600, books: 500 }, { level: 7, exp: 61800, books: 600 }, { level: 8, exp: 72600, books: 700 }, { level: 9, exp: 82800, books: 800 }, { level: 10, exp: 93000, books: 900 },
+      ], [{ level: 5, totalSkillLevel: 15 }, { level: 8, totalSkillLevel: 20 }, { level: 10, totalSkillLevel: 24 }]),
     ],
+    affinityLevels: affinityMilestones([5, 15, 30, 50, 75, 105, 140, 180, 225, 275]),
+    totalSigilsTo100: 275,
+    totalAffinityTo100: 206020,
+    f2pRank: 1,
+    f2pNote: 'The safest first investment for F2P. Daily Intel Missions, Mystery Badges, stamina, and Seeker Chests generate value every single day.',
+    isEstimated: true,
+    f2pNoteAr: 'أكثر استثمار آمن أول شيء للاعب المجاني. مهام الاستخبارات اليومية، وشارات الألغاز، والطاقة، وصناديق المستكشف تولد قيمة كل يوم.',
   },
   {
-    id: 'molly-expert',
-    slug: 'molly-expert',
-    name: 'Molly Expert',
-    nameAr: 'خبير مولي',
-    title: 'Free Lancer Powerhouse',
-    titleAr: 'قوة الرماح المجانية',
-    description:
-      'Molly is the best free Lancers mythic in Generation 1. Expert in field march, garrison lead, and bear leader. Essential for F2P players building their first strong march.',
-    descriptionAr:
-      'مولي هي أفضل بطلة رماح أسطورية مطلقة مجانية من الجيل 1. خبيرة في المسيرات الميدانية، قيادة الحامية، وقيادة صيد الدببة. ضرورية للاعبين المجانيين لبناء أول مسيرة قوية.',
-    specialties: ['field_march', 'garrison_lead', 'bear_leader', 'exploration'],
-    recommendedHeroes: ['molly', 'jeronimo', 'zinman', 'natalia'],
-    generationFocus: [1],
-    tips: [
-      'Molly is free from 7-Day Sign-in — no need to spend diamonds.',
-      'Super Snowball freezes enemies — great for crowd control in field march.',
-      'Molly + Jeronimo + Zinman is the strongest free Gen 1 field march.',
-      'Frost Ambush gives Molly excellent passive damage under 50% health.',
+    id: 'holger',
+    slug: 'holger',
+    name: 'Holger',
+    nameAr: 'هولغر',
+    title: 'Arena Legend',
+    titleAr: 'أسطورة الساحة',
+    specialty: 'Arena',
+    specialtyAr: 'الساحة',
+    generation: 1,
+    unlockDay: 120,
+    image: EXPERT_IMAGES.holger,
+    baseBonuses: [
+      { stat: 'Troops Attack', statKey: 'troops-attack', value: 15, amount: 15, unit: 'percent' },
+      { stat: 'Troops Defense', statKey: 'troops-defense', value: 15, amount: 15, unit: 'percent' },
     ],
-    tipsAr: [
-      'مولي مجانية من هدايا تسجيل الدخول لمدة 7 أيام — لا حاجة لإنفاق الماسات.',
-      'كرة الثلج العملاقة تجمد الأعداء — ممتازة للتحكم في الحشود في المسيرات الميدانية.',
-      'مولي + جيرونيمو + زينمان هي أقوى مسيرة ميدانية مجانية من الجيل 1.',
-      'كمين الصقيع يعطي مولي ضررًا سلبيًا ممتازًا تحت 50% من الصحة.',
+    talent: talent('holger', 'Blade Dancing', 'رقص الشفرات', "Gives 50% → 100% chance of audience reward: 1 → 3 Arena Star Chest(s).", 'يعطي فرصة 50% → 100% لمكافأة الجمهور: 1 → 3 صندوق نجمة الساحة.', 11, [
+      { label: 'Reward Chance', values: [50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 100] },
+      { label: 'Chests', values: [1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 3] },
+    ]),
+    skills: [
+      skill('holger', 'Arena Elite', 'النخبة الساحات', "Increases Arena heroes' Attack and Health by 2% → 20%.", 'يزيد هجوم وصحة أبطال الساحة بنسبة 2% → 20%.', 10, 10, [{ level: 1, affinityLevel: 10 }, { level: 5, affinityLevel: 30 }, { level: 8, affinityLevel: 50 }, { level: 10, affinityLevel: 70 }], [
+        { label: 'Escort Boost', values: [2, 4, 6, 8, 10, 12, 14, 16, 18, 20] },
+        { label: 'Power', values: [42000, 84000, 126000, 168000, 210000, 252000, 294000, 336000, 378000, 420000] },
+      ], [
+        { level: 1, exp: 0, books: 0 }, { level: 2, exp: 82800, books: 600 }, { level: 3, exp: 165600, books: 1200 }, { level: 4, exp: 248400, books: 1800 }, { level: 5, exp: 331800, books: 2400 }, { level: 6, exp: 414600, books: 3000 }, { level: 7, exp: 497400, books: 3600 }, { level: 8, exp: 580200, books: 4200 }, { level: 9, exp: 663600, books: 4800 }, { level: 10, exp: 746400, books: 5400 },
+      ]),
+      skill('holger', 'Crowd Pleaser', 'إسعاد الجماهير', "Increases both daily and weekly Arena Tokens earned by 5% → 50%.", 'يزيد رموز الساحة المكتسبة يوميًا وأسبوعيًا بنسبة 5% → 50%.', 10, 20, [{ level: 1, affinityLevel: 20 }, { level: 5, affinityLevel: 40 }, { level: 8, affinityLevel: 60 }, { level: 10, affinityLevel: 80 }], [
+        { label: 'Arena Token Gain', values: [5, 10, 15, 20, 25, 30, 35, 40, 45, 50] },
+        { label: 'Power', values: [18000, 36000, 54000, 72000, 90000, 108000, 126000, 144000, 162000, 180000] },
+      ], [
+        { level: 1, exp: 0, books: 0 }, { level: 2, exp: 30600, books: 300 }, { level: 3, exp: 61800, books: 600 }, { level: 4, exp: 93000, books: 900 }, { level: 5, exp: 124200, books: 1200 }, { level: 6, exp: 155400, books: 1500 }, { level: 7, exp: 186600, books: 1800 }, { level: 8, exp: 217200, books: 2100 }, { level: 9, exp: 248400, books: 2400 }, { level: 10, exp: 279600, books: 2700 },
+      ]),
+      skill('holger', 'Arena Star', 'نجم الساحة', "Gives 0 → 3 more items in the Arena Shop at a 5% → 50% discount.", 'يعطي 0 → 3 عناصر إضافية في متجر الساحة بخصم 5% → 50%.', 10, 30, [{ level: 1, affinityLevel: 30 }], [
+        { label: 'Shop Items', values: [1, 1, 1, 1, 1, 2, 2, 2, 2, 3] },
+        { label: 'Price Drop', values: [5, 10, 15, 20, 25, 30, 35, 40, 45, 50] },
+        { label: 'Power', values: [18000, 36000, 54000, 72000, 90000, 108000, 126000, 144000, 162000, 180000] },
+      ], [
+        { level: 1, exp: 0, books: 0 }, { level: 2, exp: 30600, books: 300 }, { level: 3, exp: 61800, books: 600 }, { level: 4, exp: 93000, books: 900 }, { level: 5, exp: 124200, books: 1200 }, { level: 6, exp: 155400, books: 1500 }, { level: 7, exp: 186600, books: 1800 }, { level: 8, exp: 217200, books: 2100 }, { level: 9, exp: 248400, books: 2400 }, { level: 10, exp: 279600, books: 2700 },
+      ], [{ level: 5, totalSkillLevel: 14 }, { level: 8, totalSkillLevel: 20 }, { level: 10, totalSkillLevel: 28 }]),
+      skill('holger', 'Legacy', 'الإرث', "Gives heroes 2% → 20% additional Attack and Health in the Arena.", 'يعطي الأبطال 2% → 20% هجوم وصحة إضافيين في الساحة.', 10, 40, [{ level: 1, affinityLevel: 40 }], [
+        { label: 'Hero Stats Up', values: [2, 4, 6, 8, 10, 12, 14, 16, 18, 20] },
+        { label: 'Power', values: [42000, 84000, 126000, 168000, 210000, 252000, 294000, 336000, 378000, 420000] },
+      ], [
+        { level: 1, exp: 0, books: 0 }, { level: 2, exp: 82800, books: 600 }, { level: 3, exp: 165600, books: 1200 }, { level: 4, exp: 248400, books: 1800 }, { level: 5, exp: 331800, books: 2400 }, { level: 6, exp: 414600, books: 3000 }, { level: 7, exp: 497400, books: 3600 }, { level: 8, exp: 580200, books: 4200 }, { level: 9, exp: 663600, books: 4800 }, { level: 10, exp: 746400, books: 5400 },
+      ], [{ level: 5, totalSkillLevel: 22 }, { level: 8, totalSkillLevel: 30 }, { level: 10, totalSkillLevel: 39 }]),
     ],
+    affinityLevels: affinityMilestones([8, 24, 48, 80, 120, 168, 224, 288, 360, 440]),
+    totalSigilsTo100: 440,
+    totalAffinityTo100: 513070,
+    f2pRank: 3,
+    f2pNote: 'Next if you play the Arena daily. Arena Tokens are a valuable recurring currency.',
+    isEstimated: true,
+    f2pNoteAr: 'التالي إذا كنت تلعب الساحة يوميًا. رموز الساحة هي عملة متكررة ذات قيمة.',
   },
   {
-    id: 'zinman-expert',
-    slug: 'zinman-expert',
-    name: 'Zinman Expert',
-    nameAr: 'خبير زينمان',
-    title: 'Field March & Rally Lead',
-    titleAr: 'خبير المسيرات الميدانية وقيادة الهجمات الجماعية',
-    description:
-      'Zinman expert focusing on field march and rally lead strategies. Best paired with Jeronimo and Molly for Generation 1 dominance.',
-    descriptionAr:
-      'خبير متخصص في زينمان يركز على استراتيجيات المسيرات الميدانية وقيادة الهجمات الجماعية. الأفضل الاقتران مع جيرونيمو ومولي للهيمنة على الجيل 1.',
-    specialties: ['field_march', 'rally_lead', 'garrison_lead'],
-    recommendedHeroes: ['zinman', 'jeronimo', 'molly', 'natalia'],
-    generationFocus: [1],
-    tips: [
-      'Zinman is one of the strongest Gen 1 mythics for field march.',
-      'Pair Zinman with Jeronimo for 100% field march score.',
-      'Use Zinman as rally leader for strong rally damage.',
-      'Zinman shard is available from VIP Packs and Hall of Chiefs.',
+    id: 'romulus',
+    slug: 'romulus',
+    name: 'Romulus',
+    nameAr: 'رومولوس',
+    title: 'Military Advisor',
+    titleAr: 'مستشار عسكري',
+    specialty: 'PvP/Military',
+    specialtyAr: 'PvP / عسكري',
+    generation: 1,
+    unlockDay: 160,
+    image: EXPERT_IMAGES.romulus,
+    baseBonuses: [
+      { stat: 'Troops Lethality', statKey: 'troops-lethality', value: 20, amount: 20, unit: 'percent' },
+      { stat: 'Troops Health', statKey: 'troops-health', value: 20, amount: 20, unit: 'percent' },
     ],
-    tipsAr: [
-      'زينمان هو واحد من أقوى أبطال الجيل 1 الأسطوريين المطلقة في المسيرات الميدانية.',
-      'أزواج زينمان مع جيرونيمو للحصول على نتيجة 100% في المسيرات الميدانية.',
-      'استخدم زينمان كقائد لهجمات جماعية لضرر قوي.',
-      'شظايا زينمان متوفرة من حزم VIP وقاعة الرؤساء.',
+    talent: talent('romulus', "Commander's Crest", 'شارة القائد', "Increases heroes' Expedition Army size limit by 300 → 10,000.", 'يزيد حجم جيش البعثة للأبطال بمقدار 300 → 10,000.', 11, [
+      { label: 'Deployment Capacity', values: [300, 600, 1000, 1500, 2000, 3000, 4000, 5500, 7000, 8500, 10000] },
+    ]),
+    skills: [
+      skill('romulus', 'Call of War', 'نداء الحرب', "Allows free recruitment of 150 → 600 additional high-level troops from any Camp per day plus 1 → 10 Loyalty Tag(s) from the Enlistment Office.", 'يسمح بالتجنيد المجاني لـ 150 → 600 جندي عالي المستوى إضافي من أي معسكر يوميًا بالإضافة إلى 1 → 10 بطاقة ولاء من مكتب التجنيد.', 10, 10, [{ level: 1, affinityLevel: 10 }, { level: 5, affinityLevel: 30 }, { level: 8, affinityLevel: 50 }, { level: 10, affinityLevel: 70 }], [
+        { label: 'Troops', values: [150, 200, 250, 300, 350, 400, 450, 500, 550, 600] },
+        { label: 'Loyalty Tag', values: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+        { label: 'Power', values: [18000, 36000, 54000, 72000, 90000, 108000, 126000, 144000, 162000, 180000] },
+      ], [
+        { level: 1, exp: 0, books: 0 }, { level: 2, exp: 30600, books: 300 }, { level: 3, exp: 61800, books: 600 }, { level: 4, exp: 93000, books: 900 }, { level: 5, exp: 124200, books: 1200 }, { level: 6, exp: 155400, books: 1500 }, { level: 7, exp: 186600, books: 1800 }, { level: 8, exp: 217200, books: 2100 }, { level: 9, exp: 248400, books: 2400 }, { level: 10, exp: 279600, books: 2700 },
+      ]),
+      skill('romulus', 'Last Line', 'خط الدفاع الأخير', "Troops' Attack and Defense +0.5% → 10%.", "هجوم ودفاع القوات +0.5% → 10%.", 20, 20, [{ level: 1, affinityLevel: 20 }, { level: 6, affinityLevel: 30 }, { level: 11, affinityLevel: 50 }, { level: 16, affinityLevel: 70 }], [
+        { label: 'Troop Attack', values: [0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10] },
+        { label: 'Power', values: [108000, 216000, 324000, 432000, 540000, 648000, 756000, 864000, 972000, 1080000, 1188000, 1296000, 1404000, 1512000, 1620000, 1728000, 1836000, 1944000, 2052000, 2160000] },
+      ], [
+        { level: 1, exp: 0, books: 0 }, { level: 2, exp: 86400, books: 500 }, { level: 3, exp: 172800, books: 1000 }, { level: 4, exp: 259200, books: 1500 }, { level: 5, exp: 345600, books: 2000 }, { level: 6, exp: 432000, books: 2500 }, { level: 7, exp: 518400, books: 3000 }, { level: 8, exp: 604800, books: 3500 }, { level: 9, exp: 691200, books: 4000 }, { level: 10, exp: 777600, books: 4500 }, { level: 11, exp: 864000, books: 5000 }, { level: 12, exp: 950400, books: 5500 }, { level: 13, exp: 1036800, books: 6000 }, { level: 14, exp: 1209600, books: 7000 }, { level: 15, exp: 1382400, books: 8000 }, { level: 16, exp: 1382400, books: 8000 }, { level: 17, exp: 1555200, books: 9000 }, { level: 18, exp: 1555200, books: 9000 }, { level: 19, exp: 1728000, books: 10000 }, { level: 20, exp: 1728000, books: 10000 },
+      ]),
+      skill('romulus', 'Spirit of Aeetis', 'روح أييتيس', "Troops' Lethality and Health +0.5% → 10%.", "فدية وصحة القوات +0.5% → 10%.", 20, 30, [{ level: 1, affinityLevel: 30 }], [
+        { label: 'Troop Lethality', values: [0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10] },
+        { label: 'Power', values: [135000, 270000, 405000, 540000, 675000, 810000, 945000, 1080000, 1215000, 1350000, 1485000, 1620000, 1755000, 1890000, 2025000, 2160000, 2295000, 2430000, 2565000, 2700000] },
+      ], [
+        { level: 1, exp: 0, books: 0 }, { level: 2, exp: 159000, books: 800 }, { level: 3, exp: 297600, books: 1500 }, { level: 4, exp: 436800, books: 2200 }, { level: 5, exp: 595800, books: 3000 }, { level: 6, exp: 754800, books: 3800 }, { level: 7, exp: 894000, books: 4500 }, { level: 8, exp: 1033200, books: 5200 }, { level: 9, exp: 1192200, books: 6000 }, { level: 10, exp: 1351200, books: 6800 }, { level: 11, exp: 1490400, books: 7500 }, { level: 12, exp: 1629000, books: 8200 }, { level: 13, exp: 1788000, books: 9000 }, { level: 14, exp: 2086200, books: 10500 }, { level: 15, exp: 2384400, books: 12000 }, { level: 16, exp: 2384400, books: 12000 }, { level: 17, exp: 2682600, books: 13500 }, { level: 18, exp: 2682600, books: 13500 }, { level: 19, exp: 2980800, books: 15000 }, { level: 20, exp: 2980800, books: 15000 },
+      ], [{ level: 6, totalSkillLevel: 20 }, { level: 11, totalSkillLevel: 30 }, { level: 16, totalSkillLevel: 40 }, { level: 20, totalSkillLevel: 50 }]),
+      skill('romulus', 'One Heart', 'قلب واحد', "Enhances your Rally Capacity by 5,000 → 100,000.", "يزيد سعة هجومك الجماعي بمقدار 5,000 → 100,000.", 20, 40, [{ level: 1, affinityLevel: 40 }], [
+        { label: 'Rally Capacity', values: [5000, 10000, 15000, 20000, 25000, 30000, 35000, 40000, 45000, 50000, 55000, 60000, 65000, 70000, 75000, 80000, 85000, 90000, 95000, 100000] },
+        { label: 'Power', values: [150000, 300000, 450000, 600000, 750000, 900000, 1050000, 1200000, 1350000, 1500000, 1650000, 1800000, 1950000, 2100000, 2250000, 2400000, 2550000, 2700000, 2850000, 3000000] },
+      ], [
+        { level: 1, exp: 0, books: 0 }, { level: 2, exp: 179400, books: 800 }, { level: 3, exp: 336600, books: 1500 }, { level: 4, exp: 493800, books: 2200 }, { level: 5, exp: 673800, books: 3000 }, { level: 6, exp: 853200, books: 3800 }, { level: 7, exp: 1010400, books: 4500 }, { level: 8, exp: 1167600, books: 5200 }, { level: 9, exp: 1347600, books: 6000 }, { level: 10, exp: 1527600, books: 6800 }, { level: 11, exp: 1684800, books: 7500 }, { level: 12, exp: 1842000, books: 8200 }, { level: 13, exp: 2021400, books: 9000 }, { level: 14, exp: 2358600, books: 10500 }, { level: 15, exp: 2695200, books: 12000 }, { level: 16, exp: 2695200, books: 12000 }, { level: 17, exp: 3032400, books: 13500 }, { level: 18, exp: 3032400, books: 13500 }, { level: 19, exp: 3369600, books: 15000 }, { level: 20, exp: 3369600, books: 15000 },
+      ], [{ level: 6, totalSkillLevel: 30 }, { level: 11, totalSkillLevel: 45 }, { level: 16, totalSkillLevel: 55 }, { level: 20, totalSkillLevel: 69 }]),
     ],
+    affinityLevels: affinityMilestones([20, 60, 140, 260, 420, 620, 860, 1140, 1460, 1820]),
+    totalSigilsTo100: 1820,
+    totalAffinityTo100: 939960,
+    f2pRank: 8,
+    f2pNote: 'Most expensive Gen 1 expert. Flat stat boosts only. Leave until sigil income is comfortable.',
+    isEstimated: true,
+    f2pNoteAr: 'أغلى خبير في الجيل 1. تعزيزات إحصائية مسطحة فقط. اتركه حتى يصبح دخل السيغيل مريحًا.',
   },
   {
-    id: 'mia-expert',
-    slug: 'mia-expert',
-    name: 'Mia Expert',
-    nameAr: 'خبير ميا',
-    title: 'Exploration & Garrison',
-    titleAr: 'خبير الاستكشاف والحامية',
-    description:
-      'Mia expert covering exploration and garrison lead. Marksman mythic from Generation 3 with strong exploration damage and garrison utility.',
-    descriptionAr:
-      'خبير متخصص في ميا يغطي الاستكشاف وقيادة الحامية. بطلة رماة أسطورية مطلقة من الجيل 3 مع ضرر استكشاف قوي وفائدة للحامية.',
-    specialties: ['exploration', 'garrison_lead', 'field_march'],
-    recommendedHeroes: ['mia', 'logan', 'greg', 'jeronimo'],
-    generationFocus: [1, 2, 3],
-    tips: [
-      'Mia is a strong exploration marksman from Generation 3.',
-      'Pair Mia with Logan and Greg for Generation 3 exploration dominance.',
-      'Mia works well as garrison lead with high damage taken reduction.',
-      'Unlock Mia from Generation 3 hero recruitment and events.',
+    id: 'baldur',
+    slug: 'baldur',
+    name: 'Baldur',
+    nameAr: 'بالدور',
+    title: 'Negotiator',
+    titleAr: 'المفاوض',
+    specialty: 'Alliance Events',
+    specialtyAr: 'فعاليات التحالف',
+    generation: 2,
+    unlockDay: 200,
+    image: EXPERT_IMAGES.baldur,
+    baseBonuses: [
+      { stat: 'Troops Attack', statKey: 'troops-attack', value: 10, amount: 10, unit: 'percent' },
+      { stat: 'Troops Defense', statKey: 'troops-defense', value: 10, amount: 10, unit: 'percent' },
     ],
-    tipsAr: [
-      'ميا هي بطلة رماة قوية في الاستكشاف من الجيل 3.',
-      'أزواج ميا مع لوغان وجريج للهيمنة على الاستكشاف من الجيل 3.',
-      'ميا تعمل بشكل جيد كقائدة حامية مع تقليل عالي للضرر المتلقى.',
-      'افتح ميا من تجنيد أبطال الجيل 3 والأحداث.',
+    talent: talent('baldur', 'Master Negotiator', 'مفاوض ماهر', 'Reduces Alliance Shop prices and increases Alliance Championship rewards.', 'يخفض أسعار متجر التحالف ويزيد مكافآت بطولة التحالف.', 11, [
+      { label: 'Price Drop (%)', values: [5, 5, 5, 5, 5, 10, 10, 10, 10, 10, 11] },
+      { label: 'Reward Boost (%)', values: [20, 28, 36, 44, 52, 60, 68, 76, 84, 92, 100] },
+      { label: 'Power', values: [43000, 86000, 129000, 172000, 215000, 258000, 301000, 344000, 387000, 430000, 473000] },
+    ]),
+    skills: [
+      skill('baldur', 'Alliance Champion', 'بطل التحالف', "Increases Alliance Showdown and Alliance Championship rewards.", 'يزيد مكافآت عرض التحالف وبطولة التحالف.', 10, 10, [{ level: 1, affinityLevel: 10 }, { level: 5, affinityLevel: 30 }, { level: 8, affinityLevel: 50 }, { level: 10, affinityLevel: 70 }], [
+        { label: 'Reward Boost', values: [5, 10, 15, 20, 25, 30, 35, 40, 45, 50] },
+        { label: 'Power', values: [18000, 36000, 54000, 72000, 90000, 108000, 126000, 144000, 162000, 180000] },
+      ], [
+        { level: 1, exp: 0, books: 0 }, { level: 2, exp: 30600, books: 300 }, { level: 3, exp: 61800, books: 600 }, { level: 4, exp: 93000, books: 900 }, { level: 5, exp: 124200, books: 1200 }, { level: 6, exp: 155400, books: 1500 }, { level: 7, exp: 186600, books: 1800 }, { level: 8, exp: 217200, books: 2100 }, { level: 9, exp: 248400, books: 2400 }, { level: 10, exp: 279600, books: 2700 },
+      ]),
+      skill('baldur', 'Crazy Joe Ally', 'حليف Crazy Joe', "Increases Crazy Joe event rewards.", 'يزيد مكافآت حدث Crazy Joe.', 10, 20, [{ level: 1, affinityLevel: 20 }, { level: 5, affinityLevel: 40 }, { level: 8, affinityLevel: 60 }, { level: 10, affinityLevel: 80 }], [
+        { label: 'Reward Boost', values: [5, 10, 15, 20, 25, 30, 35, 40, 45, 50] },
+        { label: 'Power', values: [18000, 36000, 54000, 72000, 90000, 108000, 126000, 144000, 162000, 180000] },
+      ], [
+        { level: 1, exp: 0, books: 0 }, { level: 2, exp: 30600, books: 300 }, { level: 3, exp: 61800, books: 600 }, { level: 4, exp: 93000, books: 900 }, { level: 5, exp: 124200, books: 1200 }, { level: 6, exp: 155400, books: 1500 }, { level: 7, exp: 186600, books: 1800 }, { level: 8, exp: 217200, books: 2100 }, { level: 9, exp: 248400, books: 2400 }, { level: 10, exp: 279600, books: 2700 },
+      ]),
+      skill('baldur', 'Mobilization Master', 'إتقان التعبئة', "Increases Alliance Mobilization rewards and deployment capacity.", 'يزيد مكافآت تعبئة التحالف وسعة النشر.', 10, 30, [{ level: 1, affinityLevel: 30 }], [
+        { label: 'Reward Boost', values: [5, 10, 15, 20, 25, 30, 35, 40, 45, 50] },
+        { label: 'Power', values: [18000, 36000, 54000, 72000, 90000, 108000, 126000, 144000, 162000, 180000] },
+      ], [
+        { level: 1, exp: 0, books: 0 }, { level: 2, exp: 30600, books: 300 }, { level: 3, exp: 61800, books: 600 }, { level: 4, exp: 93000, books: 900 }, { level: 5, exp: 124200, books: 1200 }, { level: 6, exp: 155400, books: 1500 }, { level: 7, exp: 186600, books: 1800 }, { level: 8, exp: 217200, books: 2100 }, { level: 9, exp: 248400, books: 2400 }, { level: 10, exp: 279600, books: 2700 },
+      ]),
+      skill('baldur', 'Shop Negotiator', 'مفاوض المتجر', "Reduces Alliance Shop item prices by 5% → 50%.", "يخفض أسعار عناصر متجر التحالف بنسبة 5% → 50%.", 10, 40, [{ level: 1, affinityLevel: 40 }], [
+        { label: 'Price Drop', values: [5, 10, 15, 20, 25, 30, 35, 40, 45, 50] },
+        { label: 'Power', values: [18000, 36000, 54000, 72000, 90000, 108000, 126000, 144000, 162000, 180000] },
+      ], [
+        { level: 1, exp: 0, books: 0 }, { level: 2, exp: 30600, books: 300 }, { level: 3, exp: 61800, books: 600 }, { level: 4, exp: 93000, books: 900 }, { level: 5, exp: 124200, books: 1200 }, { level: 6, exp: 155400, books: 1500 }, { level: 7, exp: 186600, books: 1800 }, { level: 8, exp: 217200, books: 2100 }, { level: 9, exp: 248400, books: 2400 }, { level: 10, exp: 279600, books: 2700 },
+      ]),
     ],
+    affinityLevels: affinityMilestones([6, 18, 36, 60, 90, 126, 168, 216, 270, 330]),
+    totalSigilsTo100: 330,
+    totalAffinityTo100: 342380,
+    f2pRank: 4,
+    f2pNote: 'Core priority once available. Championship Badges help buy sigils for other experts.',
+    isEstimated: true,
+    f2pNoteAr: 'أولوية أساسية بمجرد توفره. شارات البطولة تساعد في شراء سيغيل للخبراء الآخرين.',
   },
   {
-    id: 'hector-expert',
-    slug: 'hector-expert',
-    name: 'Hector Expert',
-    nameAr: 'خبير هكتور',
-    title: 'Exploration & Bear Leader',
-    titleAr: 'خبير الاستكشاف وقائد صيد الدببة',
-    description:
-      'Hector expert focusing on exploration and bear leader strategies. Generation 5 infantry mythic with excellent bear damage and exploration utility.',
-    descriptionAr:
-      'خبير متخصص في هكتور يركز على استراتيجيات الاستكشاف وقيادة صيد الدببة. بطلة مشاة أسطورية مطلقة من الجيل 5 مع ضرر دب ممتاز وفائدة استكشافية.',
-    specialties: ['exploration', 'bear_leader', 'rally_lead'],
-    recommendedHeroes: ['hector', 'gwen', 'norah', 'jeronimo'],
-    generationFocus: [4, 5],
-    tips: [
-      'Hector is an excellent bear leader from Generation 5.',
-      'Pair Hector with Gwen and Norah for Generation 5 strength.',
-      'Hector provides strong exploration damage for infantry-focused accounts.',
-      'Unlock Hector from Generation 5 events and recruitment.',
+    id: 'fabian',
+    slug: 'fabian',
+    name: 'Fabian',
+    nameAr: 'فابيان',
+    title: 'Master of Arms',
+    titleAr: 'سيد الأسلحة',
+    specialty: 'Foundry Battle',
+    specialtyAr: 'معركة المسبك',
+    generation: 2,
+    unlockDay: 200,
+    image: EXPERT_IMAGES.fabian,
+    baseBonuses: [
+      { stat: 'Troops Lethality', statKey: 'troops-lethality', value: 15, amount: 15, unit: 'percent' },
+      { stat: 'Troops Health', statKey: 'troops-health', value: 15, amount: 15, unit: 'percent' },
     ],
-    tipsAr: [
-      'هكتور هو قائد دببة ممتاز من الجيل 5.',
-      'أزواج هكتور مع غوين ونorah لقوة الجيل 5.',
-      'هكتور يوفر ضررًا استكشافيًا قويًا للحسابات التي تركز على المشاة.',
-      'افتح هكتور من أحداث الجيل 5 وتجنيد الأبطال.',
+    talent: talent('fabian', 'Arsenal Expertise', 'خبرة الترسانة', 'Increases Arsenal Token rewards from Foundry Battle and Tundra Hellfire.', 'يزيد مكافآت رموز الترسانة من معركة المسبك ونار التندرا الجهنمية.', 11, [
+      { label: 'Token Boost', values: [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55] },
+    ]),
+    skills: [
+      skill('fabian', 'Foundry Combat', 'قتال المسبك', "Increases troop stats in Foundry Battle.", 'يزيد إحصائيات القوات في معركة المسبك.', 10, 10, [{ level: 1, affinityLevel: 10 }, { level: 5, affinityLevel: 30 }, { level: 8, affinityLevel: 50 }, { level: 10, affinityLevel: 70 }], [
+        { label: 'Stat Boost', values: [5, 10, 15, 20, 25, 30, 35, 40, 45, 50] },
+        { label: 'Power', values: [18000, 36000, 54000, 72000, 90000, 108000, 126000, 144000, 162000, 180000] },
+      ], [
+        { level: 1, exp: 0, books: 0 }, { level: 2, exp: 30600, books: 300 }, { level: 3, exp: 61800, books: 600 }, { level: 4, exp: 93000, books: 900 }, { level: 5, exp: 124200, books: 1200 }, { level: 6, exp: 155400, books: 1500 }, { level: 7, exp: 186600, books: 1800 }, { level: 8, exp: 217200, books: 2100 }, { level: 9, exp: 248400, books: 2400 }, { level: 10, exp: 279600, books: 2700 },
+      ]),
+      skill('fabian', 'Hellfire Recovery', 'تعافي الجحيم', "Increases troop recovery in Tundra Hellfire.", 'يزيد استعادة القوات في نار التندرا الجهنمية.', 10, 20, [{ level: 1, affinityLevel: 20 }, { level: 5, affinityLevel: 40 }, { level: 8, affinityLevel: 60 }, { level: 10, affinityLevel: 80 }], [
+        { label: 'Recovery Boost', values: [5, 10, 15, 20, 25, 30, 35, 40, 45, 50] },
+        { label: 'Power', values: [18000, 36000, 54000, 72000, 90000, 108000, 126000, 144000, 162000, 180000] },
+      ], [
+        { level: 1, exp: 0, books: 0 }, { level: 2, exp: 30600, books: 300 }, { level: 3, exp: 61800, books: 600 }, { level: 4, exp: 93000, books: 900 }, { level: 5, exp: 124200, books: 1200 }, { level: 6, exp: 155400, books: 1500 }, { level: 7, exp: 186600, books: 1800 }, { level: 8, exp: 217200, books: 2100 }, { level: 9, exp: 248400, books: 2400 }, { level: 10, exp: 279600, books: 2700 },
+      ]),
+      skill('fabian', 'Arsenal Commander', 'قائد الترسانة', "Increases Arsenal Token gain by 5% → 50%.", 'يزيد مكسب رموز الترسانة بنسبة 5% → 50%.', 10, 30, [{ level: 1, affinityLevel: 30 }], [
+        { label: 'Token Gain', values: [5, 10, 15, 20, 25, 30, 35, 40, 45, 50] },
+        { label: 'Power', values: [18000, 36000, 54000, 72000, 90000, 108000, 126000, 144000, 162000, 180000] },
+      ], [
+        { level: 1, exp: 0, books: 0 }, { level: 2, exp: 30600, books: 300 }, { level: 3, exp: 61800, books: 600 }, { level: 4, exp: 93000, books: 900 }, { level: 5, exp: 124200, books: 1200 }, { level: 6, exp: 155400, books: 1500 }, { level: 7, exp: 186600, books: 1800 }, { level: 8, exp: 217200, books: 2100 }, { level: 9, exp: 248400, books: 2400 }, { level: 10, exp: 279600, books: 2700 },
+      ]),
+      skill('fabian', 'War Prep', 'استعداد للحرب', "Increases rally capacity and troop deployment in Foundry Battle.", 'يزيد سعة الهجوم الجماعي ونشر القوات في معركة المسبك.', 10, 40, [{ level: 1, affinityLevel: 40 }], [
+        { label: 'Rally Capacity', values: [5000, 10000, 15000, 20000, 25000, 30000, 35000, 40000, 45000, 50000] },
+        { label: 'Power', values: [18000, 36000, 54000, 72000, 90000, 108000, 126000, 144000, 162000, 180000] },
+      ], [
+        { level: 1, exp: 0, books: 0 }, { level: 2, exp: 30600, books: 300 }, { level: 3, exp: 61800, books: 600 }, { level: 4, exp: 93000, books: 900 }, { level: 5, exp: 124200, books: 1200 }, { level: 6, exp: 155400, books: 1500 }, { level: 7, exp: 186600, books: 1800 }, { level: 8, exp: 217200, books: 2100 }, { level: 9, exp: 248400, books: 2400 }, { level: 10, exp: 279600, books: 2700 },
+      ]),
     ],
+    affinityLevels: affinityMilestones([12, 36, 72, 120, 180, 252, 336, 432, 540, 660]),
+    totalSigilsTo100: 660,
+    totalAffinityTo100: 854450,
+    f2pRank: 7,
+    f2pNote: 'Specialized. Only worth it if your alliance actively plays Foundry Battle or Tundra Hellfire.',
+    isEstimated: true,
+    f2pNoteAr: 'متخصص. يستحق ذلك فقط إذا كان تحالفك يلعب معركة المسبك أو نار التندرا الجهنمية بنشاط.',
   },
   {
-    id: 'gwen-expert',
-    slug: 'gwen-expert',
-    name: 'Gwen Expert',
-    nameAr: 'خبير غوين',
-    title: 'Exploration & Rally Lead',
-    titleAr: 'خبير الاستكشاف وقيادة الهجمات الجماعية',
-    description:
-      'Gwen expert covering exploration and rally lead. Generation 5 marksman mythic with strong exploration and rally utility.',
-    descriptionAr:
-      'خبير متخصص في غوين يغطي الاستكشاف وقيادة الهجمات الجماعية. بطلة رماة أسطورية مطلقة من الجيل 5 مع استكشاف قوي وفائدة للهجمات الجماعية.',
-    specialties: ['exploration', 'rally_lead', 'bear_leader'],
-    recommendedHeroes: ['gwen', 'hector', 'norah', 'jeronimo'],
-    generationFocus: [5],
-    tips: [
-      'Gwen is a top exploration marksman from Generation 5.',
-      'Pair Gwen with Hector for strong Generation 5 exploration.',
-      'Gwen works well as rally leader with good rally damage.',
-      'Unlock Gwen from Generation 5 hero recruitment.',
+    id: 'valeria',
+    slug: 'valeria',
+    name: 'Valeria',
+    nameAr: 'فاليريا',
+    title: 'High Marshal',
+    titleAr: 'المارشال العالي',
+    specialty: 'SvS Battle Phase',
+    specialtyAr: 'مرحلة معركة SvS',
+    generation: 2,
+    unlockDay: 200,
+    image: EXPERT_IMAGES.valeria,
+    baseBonuses: [
+      { stat: 'Troops Lethality', statKey: 'troops-lethality', value: 20, amount: 20, unit: 'percent' },
+      { stat: 'Troops Health', statKey: 'troops-health', value: 20, amount: 20, unit: 'percent' },
     ],
-    tipsAr: [
-      'غوين هي أفضل بطلة رماة في الاستكشاف من الجيل 5.',
-      'أزواج غوين مع هكتور لاستكشاف قوي من الجيل 5.',
-      'غوين تعمل بشكل جيد كقائدة لهجمات جماعية مع ضرر Rally جيد.',
-      'افتح غوين من تجنيد أبطال الجيل 5.',
+    talent: talent('valeria', 'Sunfire Command', 'قيادة الناري', 'Increases State of Power combat and preparation bonuses.', 'يزيد مكافآت القتال والاستعداد في حالة القوة.', 11, [
+      { label: 'Combat Boost', values: [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55] },
+    ]),
+    skills: [
+      skill('valeria', 'SvS Tactics', 'تكتيكات SvS', "Increases troop stats in State of Power battles.", 'يزيد إحصائيات القوات في معارك حالة القوة.', 10, 10, [{ level: 1, affinityLevel: 10 }, { level: 5, affinityLevel: 30 }, { level: 8, affinityLevel: 50 }, { level: 10, affinityLevel: 70 }], [
+        { label: 'Stat Boost', values: [5, 10, 15, 20, 25, 30, 35, 40, 45, 50] },
+        { label: 'Power', values: [18000, 36000, 54000, 72000, 90000, 108000, 126000, 144000, 162000, 180000] },
+      ], [
+        { level: 1, exp: 0, books: 0 }, { level: 2, exp: 30600, books: 300 }, { level: 3, exp: 61800, books: 600 }, { level: 4, exp: 93000, books: 900 }, { level: 5, exp: 124200, books: 1200 }, { level: 6, exp: 155400, books: 1500 }, { level: 7, exp: 186600, books: 1800 }, { level: 8, exp: 217200, books: 2100 }, { level: 9, exp: 248400, books: 2400 }, { level: 10, exp: 279600, books: 2700 },
+      ]),
+      skill('valeria', 'Preparation Master', 'إتقان الاستعداد', "Increases State of Power preparation points.", 'يزيد نقاط الاستعداد في حالة القوة.', 10, 20, [{ level: 1, affinityLevel: 20 }, { level: 5, affinityLevel: 40 }, { level: 8, affinityLevel: 60 }, { level: 10, affinityLevel: 80 }], [
+        { label: 'Prep Points', values: [5, 10, 15, 20, 25, 30, 35, 40, 45, 50] },
+        { label: 'Power', values: [18000, 36000, 54000, 72000, 90000, 108000, 126000, 144000, 162000, 180000] },
+      ], [
+        { level: 1, exp: 0, books: 0 }, { level: 2, exp: 30600, books: 300 }, { level: 3, exp: 61800, books: 600 }, { level: 4, exp: 93000, books: 900 }, { level: 5, exp: 124200, books: 1200 }, { level: 6, exp: 155400, books: 1500 }, { level: 7, exp: 186600, books: 1800 }, { level: 8, exp: 217200, books: 2100 }, { level: 9, exp: 248400, books: 2400 }, { level: 10, exp: 279600, books: 2700 },
+      ]),
+      skill('valeria', 'Sunfire Token', 'رمز الناري', "Increases Sunfire Token rewards by 5% → 50%.", 'يزيد مكافآت رموز 태양 الناري بنسبة 5% → 50%.', 10, 30, [{ level: 1, affinityLevel: 30 }], [
+        { label: 'Token Gain', values: [5, 10, 15, 20, 25, 30, 35, 40, 45, 50] },
+        { label: 'Power', values: [18000, 36000, 54000, 72000, 90000, 108000, 126000, 144000, 162000, 180000] },
+      ], [
+        { level: 1, exp: 0, books: 0 }, { level: 2, exp: 30600, books: 300 }, { level: 3, exp: 61800, books: 600 }, { level: 4, exp: 93000, books: 900 }, { level: 5, exp: 124200, books: 1200 }, { level: 6, exp: 155400, books: 1500 }, { level: 7, exp: 186600, books: 1800 }, { level: 8, exp: 217200, books: 2100 }, { level: 9, exp: 248400, books: 2400 }, { level: 10, exp: 279600, books: 2700 },
+      ]),
+      skill('valeria', 'Rally Commander', 'قائد الهجوم الجماعي', "Increases rally capacity in State of Power.", 'يزيد سعة الهجوم الجماعي في حالة القوة.', 10, 40, [{ level: 1, affinityLevel: 40 }], [
+        { label: 'Rally Capacity', values: [5000, 10000, 15000, 20000, 25000, 30000, 35000, 40000, 45000, 50000] },
+        { label: 'Power', values: [18000, 36000, 54000, 72000, 90000, 108000, 126000, 144000, 162000, 180000] },
+      ], [
+        { level: 1, exp: 0, books: 0 }, { level: 2, exp: 30600, books: 300 }, { level: 3, exp: 61800, books: 600 }, { level: 4, exp: 93000, books: 900 }, { level: 5, exp: 124200, books: 1200 }, { level: 6, exp: 155400, books: 1500 }, { level: 7, exp: 186600, books: 1800 }, { level: 8, exp: 217200, books: 2100 }, { level: 9, exp: 248400, books: 2400 }, { level: 10, exp: 279600, books: 2700 },
+      ]),
     ],
+    affinityLevels: affinityMilestones([20, 60, 120, 200, 300, 420, 560, 720, 900, 1100]),
+    totalSigilsTo100: 1100,
+    totalAffinityTo100: 1571080,
+    f2pRank: 6,
+    f2pNote: 'High priority for competitive SvS players. Expensive but impactful.',
+    isEstimated: true,
+    f2pNoteAr: 'أولوية عالية للاعبين التنافسيين في SvS. مكلف لكنه مؤثّر.',
   },
   {
-    id: 'logan-expert',
-    slug: 'logan-expert',
-    name: 'Logan Expert',
-    nameAr: 'خبير لوغان',
-    title: 'Generation 3 All-Rounder',
-    titleAr: 'خبير متعدد المهارات من الجيل 3',
-    description:
-      'Logan expert covering all major battle types. Generation 3 infantry mythic that is #1 or tied #1 in exploration, field march, rally lead, and garrison lead.',
-    descriptionAr:
-      'خبير متخصص في لوغان يغطي جميع أنواع المعارك الرئيسية. بطلة مشاة أسطورية مطلقة من الجيل 3 التي هي #1 أو متساوية #1 في الاستكشاف، المسيرات الميدانية، قيادة الهجمات الجماعية، وقيادة الحامية.',
-    specialties: ['exploration', 'field_march', 'rally_lead', 'garrison_lead'],
-    recommendedHeroes: ['logan', 'mia', 'greg', 'jeronimo'],
-    generationFocus: [3],
-    tips: [
-      'Logan is #1 or tied #1 in four battle types — incredible versatility.',
-      'Logan + Mia + Greg is the classic Generation 3 march.',
-      'Use Logan as rally lead for strong Generation 3 rally damage.',
-      'Logan shard is available from Generation 3 events.',
+    id: 'ronne',
+    slug: 'ronne',
+    name: 'Ronne',
+    nameAr: 'روني',
+    title: 'Convoy Queen',
+    titleAr: 'ملكة القافلة',
+    specialty: 'Tundra Trade Route',
+    specialtyAr: 'طريق تجارة التندرا',
+    generation: 2,
+    unlockDay: 230,
+    image: EXPERT_IMAGES.ronne,
+    baseBonuses: [
+      { stat: 'Troops Attack', statKey: 'troops-attack', value: 15, amount: 15, unit: 'percent' },
+      { stat: 'Troops Defense', statKey: 'troops-defense', value: 15, amount: 15, unit: 'percent' },
     ],
-    tipsAr: [
-      'لوغان هو #1 أو متساوي #1 في أربعة أنواع معارك — تنوع مذهل.',
-      'لوغان + ميا + جريج هي المسيرة الكلاسيكية من الجيل 3.',
-      'استخدم لوغان كقائد لهجمات جماعية لضرر Rally قوي من الجيل 3.',
-      'شظايا لوغان متوفرة من أحداث الجيل 3.',
+    talent: talent('ronne', 'Tundra Trade', 'تجارة التندرا', 'Increases Tundra Trade Route truck speed and cargo capacity.', 'يزيد سرعة وشحنة شاحنات طريق تجارة التندرا.', 11, [
+      { label: 'Cargo Boost', values: [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55] },
+    ]),
+    skills: [
+      skill('ronne', 'Convoy Protection', 'حماية القافلة', "Increases convoy combat stats in Tundra Trade Route.", 'يزيد إحصائيات قتال القافلة في طريق تجارة التندرا.', 10, 10, [{ level: 1, affinityLevel: 10 }, { level: 5, affinityLevel: 30 }, { level: 8, affinityLevel: 50 }, { level: 10, affinityLevel: 70 }], [
+        { label: 'Combat Boost', values: [5, 10, 15, 20, 25, 30, 35, 40, 45, 50] },
+        { label: 'Power', values: [18000, 36000, 54000, 72000, 90000, 108000, 126000, 144000, 162000, 180000] },
+      ], [
+        { level: 1, exp: 0, books: 0 }, { level: 2, exp: 30600, books: 300 }, { level: 3, exp: 61800, books: 600 }, { level: 4, exp: 93000, books: 900 }, { level: 5, exp: 124200, books: 1200 }, { level: 6, exp: 155400, books: 1500 }, { level: 7, exp: 186600, books: 1800 }, { level: 8, exp: 217200, books: 2100 }, { level: 9, exp: 248400, books: 2400 }, { level: 10, exp: 279600, books: 2700 },
+      ]),
+      skill('ronne', 'Faster Trucks', 'شاحنات أسرع', "Increases truck speed in Tundra Trade Route.", 'يزيد سرعة الشاحنات في طريق تجارة التندرا.', 10, 20, [{ level: 1, affinityLevel: 20 }, { level: 5, affinityLevel: 40 }, { level: 8, affinityLevel: 60 }, { level: 10, affinityLevel: 80 }], [
+        { label: 'Speed Boost', values: [5, 10, 15, 20, 25, 30, 35, 40, 45, 50] },
+        { label: 'Power', values: [18000, 36000, 54000, 72000, 90000, 108000, 126000, 144000, 162000, 180000] },
+      ], [
+        { level: 1, exp: 0, books: 0 }, { level: 2, exp: 30600, books: 300 }, { level: 3, exp: 61800, books: 600 }, { level: 4, exp: 93000, books: 900 }, { level: 5, exp: 124200, books: 1200 }, { level: 6, exp: 155400, books: 1500 }, { level: 7, exp: 186600, books: 1800 }, { level: 8, exp: 217200, books: 2100 }, { level: 9, exp: 248400, books: 2400 }, { level: 10, exp: 279600, books: 2700 },
+      ]),
+      skill('ronne', 'Extra Cargo', 'شحنة إضافية', "Increases cargo capacity and raid rewards in Tundra Trade Route.", 'يزيد سعة الشحنة ومكافآت الغارة في طريق تجارة التندرا.', 10, 30, [{ level: 1, affinityLevel: 30 }], [
+        { label: 'Cargo Boost', values: [5, 10, 15, 20, 25, 30, 35, 40, 45, 50] },
+        { label: 'Power', values: [18000, 36000, 54000, 72000, 90000, 108000, 126000, 144000, 162000, 180000] },
+      ], [
+        { level: 1, exp: 0, books: 0 }, { level: 2, exp: 30600, books: 300 }, { level: 3, exp: 61800, books: 600 }, { level: 4, exp: 93000, books: 900 }, { level: 5, exp: 124200, books: 1200 }, { level: 6, exp: 155400, books: 1500 }, { level: 7, exp: 186600, books: 1800 }, { level: 8, exp: 217200, books: 2100 }, { level: 9, exp: 248400, books: 2400 }, { level: 10, exp: 279600, books: 2700 },
+      ]),
+      skill('ronne', 'Trade Master', 'إتقان التجارة', "Increases Tundra Trade Route rally capacity.", 'يزيد سعة الهجوم الجماعي في طريق تجارة التندرا.', 10, 40, [{ level: 1, affinityLevel: 40 }], [
+        { label: 'Rally Capacity', values: [5000, 10000, 15000, 20000, 25000, 30000, 35000, 40000, 45000, 50000] },
+        { label: 'Power', values: [18000, 36000, 54000, 72000, 90000, 108000, 126000, 144000, 162000, 180000] },
+      ], [
+        { level: 1, exp: 0, books: 0 }, { level: 2, exp: 30600, books: 300 }, { level: 3, exp: 61800, books: 600 }, { level: 4, exp: 93000, books: 900 }, { level: 5, exp: 124200, books: 1200 }, { level: 6, exp: 155400, books: 1500 }, { level: 7, exp: 186600, books: 1800 }, { level: 8, exp: 217200, books: 2100 }, { level: 9, exp: 248400, books: 2400 }, { level: 10, exp: 279600, books: 2700 },
+      ]),
     ],
+    affinityLevels: affinityMilestones([8, 24, 48, 80, 120, 168, 224, 288, 360, 440]),
+    totalSigilsTo100: 440,
+    totalAffinityTo100: 513070,
+    f2pRank: 9,
+    f2pNote: 'Low priority for most players. Only develop if Trade Route rewards matter to you.',
+    isEstimated: true,
+    f2pNoteAr: 'أولوية منخفضة لمعظم اللاعبين. قم بالتطوير فقط إذا كانت مكافآت طريق التجارة تهمك.',
   },
   {
-    id: 'flint-expert',
-    slug: 'flint-expert',
-    name: 'Flint Expert',
-    nameAr: 'خبير فلينت',
-    title: 'Field March & Garrison Lead',
-    titleAr: 'خبير المسيرات الميدانية وقيادة الحامية',
-    description:
-      'Flint expert focusing on field march and garrison lead. Generation 2 lancer mythic with strong field march damage and rally lead capability.',
-    descriptionAr:
-      'خبير متخصص في فلينت يركز على المسيرات الميدانية وقيادة الحامية. بطلة رماح أسطورية مطلقة من الجيل 2 مع ضرر ميداني قوي وقدرة على قيادة الهجمات الجماعية.',
-    specialties: ['field_march', 'rally_lead', 'garrison_lead'],
-    recommendedHeroes: ['flint', 'alonso', 'philly', 'jeronimo'],
-    generationFocus: [2],
-    tips: [
-      'Flint is #1 or tied #1 in field march, rally lead, and garrison lead.',
-      'Pair Flint with Alonso and Philly for Generation 2 dominance.',
-      'Flint is an excellent choice for early Generation 2 accounts.',
-      'Unlock Flint from Generation 2 hero recruitment.',
+    id: 'kathy',
+    slug: 'kathy',
+    name: 'Kathy',
+    nameAr: 'كاثي',
+    title: 'Mining Specialist',
+    titleAr: 'متخصص التعدين',
+    specialty: 'Mining Specialist',
+    specialtyAr: 'متخصص التعدين',
+    generation: 3,
+    unlockDay: 225,
+    image: EXPERT_IMAGES.kathy,
+    baseBonuses: [
+      { stat: 'Troops Lethality', statKey: 'troops-lethality', value: 15, amount: 15, unit: 'percent' },
+      { stat: 'Troops Health', statKey: 'troops-health', value: 15, amount: 15, unit: 'percent' },
     ],
-    tipsAr: [
-      'فلينت هو #1 أو متساوي #1 في المسيرات الميدانية، قيادة الهجمات الجماعية، وقيادة الحامية.',
-      'أزواج فلينت مع ألونسو وفيلي للهيمنة على الجيل 2.',
-      'فلينت هو خيار ممتاز للحسابات في المراحل المبكرة من الجيل 2.',
-      'افتح فلينت من تجنيد أبطال الجيل 2.',
+    talent: talent('kathy', 'Mine Mastery', 'إتقان المنجم', 'Increases Frostfire Mine XP and Orichalcum rewards.', 'يزيد مكافآت XP والأوريكالكم في منجم الصقيع الناري.', 11, [
+      { label: 'Mine Boost', values: [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55] },
+    ]),
+    skills: [
+      skill('kathy', 'Mine Combat', 'قتال المنجم', "Increases troop stats in Frostfire Mine combat.", 'يزيد إحصائيات القوات في قتال منجم الصقيع الناري.', 10, 10, [{ level: 1, affinityLevel: 10 }, { level: 5, affinityLevel: 30 }, { level: 8, affinityLevel: 50 }, { level: 10, affinityLevel: 70 }], [
+        { label: 'Stat Boost', values: [5, 10, 15, 20, 25, 30, 35, 40, 45, 50] },
+        { label: 'Power', values: [18000, 36000, 54000, 72000, 90000, 108000, 126000, 144000, 162000, 180000] },
+      ], [
+        { level: 1, exp: 0, books: 0 }, { level: 2, exp: 30600, books: 300 }, { level: 3, exp: 61800, books: 600 }, { level: 4, exp: 93000, books: 900 }, { level: 5, exp: 124200, books: 1200 }, { level: 6, exp: 155400, books: 1500 }, { level: 7, exp: 186600, books: 1800 }, { level: 8, exp: 217200, books: 2100 }, { level: 9, exp: 248400, books: 2400 }, { level: 10, exp: 279600, books: 2700 },
+      ]),
+      skill('kathy', 'Orichalcum Gain', 'مكسب الأوريكالكم', "Increases Orichalcum rewards from Frostfire Mine.", 'يزيد مكافآت الأوريكالكم من منجم الصقيع الناري.', 10, 20, [{ level: 1, affinityLevel: 20 }, { level: 5, affinityLevel: 40 }, { level: 8, affinityLevel: 60 }, { level: 10, affinityLevel: 80 }], [
+        { label: 'Ore Gain', values: [5, 10, 15, 20, 25, 30, 35, 40, 45, 50] },
+        { label: 'Power', values: [18000, 36000, 54000, 72000, 90000, 108000, 126000, 144000, 162000, 180000] },
+      ], [
+        { level: 1, exp: 0, books: 0 }, { level: 2, exp: 30600, books: 300 }, { level: 3, exp: 61800, books: 600 }, { level: 4, exp: 93000, books: 900 }, { level: 5, exp: 124200, books: 1200 }, { level: 6, exp: 155400, books: 1500 }, { level: 7, exp: 186600, books: 1800 }, { level: 8, exp: 217200, books: 2100 }, { level: 9, exp: 248400, books: 2400 }, { level: 10, exp: 279600, books: 2700 },
+      ]),
+      skill('kathy', 'Charm Materials', 'مواد التعويذة', "Increases Charm material rewards from Frostfire Mine.", 'يزيد مكافآت مواد التعويذة من منجم الصقيع الناري.', 10, 30, [{ level: 1, affinityLevel: 30 }], [
+        { label: 'Material Gain', values: [5, 10, 15, 20, 25, 30, 35, 40, 45, 50] },
+        { label: 'Power', values: [18000, 36000, 54000, 72000, 90000, 108000, 126000, 144000, 162000, 180000] },
+      ], [
+        { level: 1, exp: 0, books: 0 }, { level: 2, exp: 30600, books: 300 }, { level: 3, exp: 61800, books: 600 }, { level: 4, exp: 93000, books: 900 }, { level: 5, exp: 124200, books: 1200 }, { level: 6, exp: 155400, books: 1500 }, { level: 7, exp: 186600, books: 1800 }, { level: 8, exp: 217200, books: 2100 }, { level: 9, exp: 248400, books: 2400 }, { level: 10, exp: 279600, books: 2700 },
+      ]),
+      skill('kathy', 'Mine Patrol', 'دورية المنجم', "Increases Mine Patrol rewards and attempts.", 'يزيد مكافآت ومحاولات دورية المنجم.', 10, 40, [{ level: 1, affinityLevel: 40 }], [
+        { label: 'Patrol Boost', values: [5, 10, 15, 20, 25, 30, 35, 40, 45, 50] },
+        { label: 'Power', values: [18000, 36000, 54000, 72000, 90000, 108000, 126000, 144000, 162000, 180000] },
+      ], [
+        { level: 1, exp: 0, books: 0 }, { level: 2, exp: 30600, books: 300 }, { level: 3, exp: 61800, books: 600 }, { level: 4, exp: 93000, books: 900 }, { level: 5, exp: 124200, books: 1200 }, { level: 6, exp: 155400, books: 1500 }, { level: 7, exp: 186600, books: 1800 }, { level: 8, exp: 217200, books: 2100 }, { level: 9, exp: 248400, books: 2400 }, { level: 10, exp: 279600, books: 2700 },
+      ]),
     ],
+    affinityLevels: affinityMilestones([10, 30, 60, 100, 150, 210, 280, 360, 450, 550]),
+    totalSigilsTo100: 550,
+    totalAffinityTo100: 769270,
+    f2pRank: 7,
+    f2pNote: 'Specialized. Prioritize when Frostfire Mine and Charm materials matter.',
+    isEstimated: true,
+    f2pNoteAr: 'متخصص. أعط الأولوية عندما تكون منجم الصقيع الناري ومواد التعويذة مهمة.',
   },
   {
-    id: 'alonso-expert',
-    slug: 'alonso-expert',
-    name: 'Alonso Expert',
-    nameAr: 'خبير ألونسو',
-    title: 'Generation 2 Lancer',
-    titleAr: 'خبير الرماح من الجيل 2',
-    description:
-      'Alonso expert covering field march and rally lead. Generation 2 lancer mythic that pairs well with Flint and Philly.',
-    descriptionAr:
-      'خبير متخصص في ألونسو يغطي المسيرات الميدانية وقيادة الهجمات الجماعية. بطلة رماح أسطورية مطلقة من الجيل 2 التي تتوافق جيدًا مع فلينت وفيلي.',
-    specialties: ['field_march', 'rally_lead', 'garrison_lead'],
-    recommendedHeroes: ['alonso', 'flint', 'philly', 'jeronimo'],
-    generationFocus: [2],
-    tips: [
-      'Alonso is a strong Generation 2 lancer for field march.',
-      'Pair Alonso with Flint for strong Generation 2 lancer synergy.',
-      'Alonso works well as rally lead with good rally damage.',
-      'Unlock Alonso from Generation 2 hero recruitment.',
+    id: 'gareth',
+    slug: 'gareth',
+    name: 'Gareth',
+    nameAr: 'غاريث',
+    title: 'Ironthorn Chief',
+    titleAr: 'رئيس الشوك الحديدي',
+    specialty: 'Troop Survivability',
+    specialtyAr: 'قدرة القوات على البقاء',
+    generation: 3,
+    unlockDay: 270,
+    image: EXPERT_IMAGES.gareth,
+    baseBonuses: [
+      { stat: 'Troops Lethality', statKey: 'troops-lethality', value: 30, amount: 30, unit: 'percent' },
+      { stat: 'Troops Health', statKey: 'troops-health', value: 30, amount: 30, unit: 'percent' },
     ],
-    tipsAr: [
-      'ألونسو هو بطلة رماح قوية من الجيل 2 للمسيرات الميدانية.',
-      'أزواج ألونسو مع فلينت لتناغم قوي للرماح من الجيل 2.',
-      'ألونسو تعمل بشكل جيد كقائدة لهجمات جماعية مع ضرر Rally جيد.',
-      'افتح ألونسو من تجنيد أبطال الجيل 2.',
+    talent: talent('gareth', 'Iron Defense', 'الدفاع الحديدي', 'Increases Infirmary capacity and troop Defense and Health.', 'يزيد سعة المشفى الميداني ودفاع وصحة القوات.', 11, [
+      { label: 'Defense Boost', values: [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55] },
+    ]),
+    skills: [
+      skill('gareth', 'Troop Training', 'تدريب القوات', "Increases daily troop training rewards.", 'يزيد مكافآت تدريب القوات اليومية.', 10, 10, [{ level: 1, affinityLevel: 10 }, { level: 5, affinityLevel: 30 }, { level: 8, affinityLevel: 50 }, { level: 10, affinityLevel: 70 }], [
+        { label: 'Training Boost', values: [5, 10, 15, 20, 25, 30, 35, 40, 45, 50] },
+        { label: 'Power', values: [18000, 36000, 54000, 72000, 90000, 108000, 126000, 144000, 162000, 180000] },
+      ], [
+        { level: 1, exp: 0, books: 0 }, { level: 2, exp: 30600, books: 300 }, { level: 3, exp: 61800, books: 600 }, { level: 4, exp: 93000, books: 900 }, { level: 5, exp: 124200, books: 1200 }, { level: 6, exp: 155400, books: 1500 }, { level: 7, exp: 186600, books: 1800 }, { level: 8, exp: 217200, books: 2100 }, { level: 9, exp: 248400, books: 2400 }, { level: 10, exp: 279600, books: 2700 },
+      ]),
+      skill('gareth', 'Healing Speed', 'سرعة الشفاء', "Increases healing speed in the Infirmary.", 'يزيد سرعة الشفاء في المشفى الميداني.', 10, 20, [{ level: 1, affinityLevel: 20 }, { level: 5, affinityLevel: 40 }, { level: 8, affinityLevel: 60 }, { level: 10, affinityLevel: 80 }], [
+        { label: 'Healing Boost', values: [5, 10, 15, 20, 25, 30, 35, 40, 45, 50] },
+        { label: 'Power', values: [18000, 36000, 54000, 72000, 90000, 108000, 126000, 144000, 162000, 180000] },
+      ], [
+        { level: 1, exp: 0, books: 0 }, { level: 2, exp: 30600, books: 300 }, { level: 3, exp: 61800, books: 600 }, { level: 4, exp: 93000, books: 900 }, { level: 5, exp: 124200, books: 1200 }, { level: 6, exp: 155400, books: 1500 }, { level: 7, exp: 186600, books: 1800 }, { level: 8, exp: 217200, books: 2100 }, { level: 9, exp: 248400, books: 2400 }, { level: 10, exp: 279600, books: 2700 },
+      ]),
+      skill('gareth', 'Troop Durability', 'متانة القوات', "Increases troop Defense and Health by 5% → 50%.", 'يزيد دفاع وصحة القوات بنسبة 5% → 50%.', 10, 30, [{ level: 1, affinityLevel: 30 }], [
+        { label: 'Durability Boost', values: [5, 10, 15, 20, 25, 30, 35, 40, 45, 50] },
+        { label: 'Power', values: [18000, 36000, 54000, 72000, 90000, 108000, 126000, 144000, 162000, 180000] },
+      ], [
+        { level: 1, exp: 0, books: 0 }, { level: 2, exp: 30600, books: 300 }, { level: 3, exp: 61800, books: 600 }, { level: 4, exp: 93000, books: 900 }, { level: 5, exp: 124200, books: 1200 }, { level: 6, exp: 155400, books: 1500 }, { level: 7, exp: 186600, books: 1800 }, { level: 8, exp: 217200, books: 2100 }, { level: 9, exp: 248400, books: 2400 }, { level: 10, exp: 279600, books: 2700 },
+      ]),
+      skill('gareth', 'Infirmary Capacity', 'سعة المشفى الميداني', "Increases Infirmary capacity by 5% → 50%.", 'يزيد سعة المشفى الميداني بنسبة 5% → 50%.', 10, 40, [{ level: 1, affinityLevel: 40 }], [
+        { label: 'Capacity Boost', values: [5, 10, 15, 20, 25, 30, 35, 40, 45, 50] },
+        { label: 'Power', values: [18000, 36000, 54000, 72000, 90000, 108000, 126000, 144000, 162000, 180000] },
+      ], [
+        { level: 1, exp: 0, books: 0 }, { level: 2, exp: 30600, books: 300 }, { level: 3, exp: 61800, books: 600 }, { level: 4, exp: 93000, books: 900 }, { level: 5, exp: 124200, books: 1200 }, { level: 6, exp: 155400, books: 1500 }, { level: 7, exp: 186600, books: 1800 }, { level: 8, exp: 217200, books: 2100 }, { level: 9, exp: 248400, books: 2400 }, { level: 10, exp: 279600, books: 2700 },
+      ]),
     ],
+    affinityLevels: affinityMilestones([30, 90, 210, 390, 630, 930, 1290, 1710, 2190, 2730]),
+    totalSigilsTo100: 2730,
+    totalAffinityTo100: 2561350,
+    f2pRank: 10,
+    f2pNote: 'Most expensive expert overall. Early training skill has value, but major skills need long-term investment.',
+    isEstimated: true,
+    f2pNoteAr: 'أغلى خبير بشكل عام. مهارة التدريب المبكرة لها قيمة، لكن المهارات الرئيسية تحتاج استثمار طويل الأمد.',
   },
   {
-    id: 'philly-expert',
-    slug: 'philly-expert',
-    name: 'Philly Expert',
-    nameAr: 'خبير فيلي',
-    title: 'Generation 2 Lancer Support',
-    titleAr: 'خبير دعم الرماح من الجيل 2',
-    description:
-      'Philly expert focusing on field march and rally lead. Generation 2 lancer mythic that complements Flint and Alonso.',
-    descriptionAr:
-      'خبير متخصص في فيلي يركز على المسيرات الميدانية وقيادة الهجمات الجماعية. بطلة رماح أسطورية مطلقة من الجيل 2 التي تكمل فلينت وألونسو.',
-    specialties: ['field_march', 'rally_lead', 'garrison_lead'],
-    recommendedHeroes: ['philly', 'flint', 'alonso', 'jeronimo'],
-    generationFocus: [2],
-    tips: [
-      'Philly is a solid Generation 2 lancer for field march.',
-      'Pair Philly with Flint and Alonso for complete Generation 2 lancer coverage.',
-      'Philly works well as rally lead or rally join.',
-      'Unlock Philly from Generation 2 hero recruitment.',
+    id: 'justus',
+    slug: 'justus',
+    name: 'Justus',
+    nameAr: 'جاستس',
+    title: 'Royal Counselor',
+    titleAr: 'المستشار الملكي',
+    specialty: 'Expert Growth',
+    specialtyAr: 'نمو الخبراء',
+    generation: 3,
+    unlockDay: 360,
+    image: EXPERT_IMAGES.justus,
+    baseBonuses: [
+      { stat: 'Troops Attack', statKey: 'troops-attack', value: 15, amount: 15, unit: 'percent' },
+      { stat: 'Troops Defense', statKey: 'troops-defense', value: 15, amount: 15, unit: 'percent' },
     ],
-    tipsAr: [
-      'فيلي هي بطلة رماح قوية من الجيل 2 للمسيرات الميدانية.',
-      'أزواج فيلي مع فلينت وألونسو لتغطية كاملة للرماح من الجيل 2.',
-      'فيلي تعمل بشكل جيد كقائدة لهجمات جماعية أو منضم للهجمات الجماعية.',
-      'افتح فيلي من تجنيد أبطال الجيل 2.',
+    talent: talent('justus', 'Former Glory', 'المجد السابق', 'Dynasty Honor Chests contain more Expert growth materials.', 'تحتوي صناديق شرف السلالة على مواد نمو خبراء أكثر.', 11, [
+      { label: 'Material Boost', values: [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55] },
+    ]),
+    skills: [
+      skill('justus', 'Glorious Gains', 'مكاسب مجيدة', "Increases Dynasty Honor Chest rewards from Exploration, beast rallies and Trek Encounters.", 'يزيد مكافآت صناديق شرف السلالة من الاستكشاف وهجمات الوحوش ومقابلات التريك.', 10, 10, [{ level: 1, affinityLevel: 10 }, { level: 5, affinityLevel: 30 }, { level: 8, affinityLevel: 50 }, { level: 10, affinityLevel: 70 }], [
+        { label: 'Reward Boost', values: [5, 10, 15, 20, 25, 30, 35, 40, 45, 50] },
+        { label: 'Power', values: [18000, 36000, 54000, 72000, 90000, 108000, 126000, 144000, 162000, 180000] },
+      ], [
+        { level: 1, exp: 0, books: 0 }, { level: 2, exp: 30600, books: 300 }, { level: 3, exp: 61800, books: 600 }, { level: 4, exp: 93000, books: 900 }, { level: 5, exp: 124200, books: 1200 }, { level: 6, exp: 155400, books: 1500 }, { level: 7, exp: 186600, books: 1800 }, { level: 8, exp: 217200, books: 2100 }, { level: 9, exp: 248400, books: 2400 }, { level: 10, exp: 279600, books: 2700 },
+      ]),
+      skill('justus', 'Treasure Seeker', 'باحث عن الكنوز', "Increases Labyrinth Raid rewards.", 'يزيد مكافآت غارة المتاهة.', 10, 20, [{ level: 1, affinityLevel: 20 }, { level: 5, affinityLevel: 40 }, { level: 8, affinityLevel: 60 }, { level: 10, affinityLevel: 80 }], [
+        { label: 'Reward Boost', values: [5, 10, 15, 20, 25, 30, 35, 40, 45, 50] },
+        { label: 'Power', values: [18000, 36000, 54000, 72000, 90000, 108000, 126000, 144000, 162000, 180000] },
+      ], [
+        { level: 1, exp: 0, books: 0 }, { level: 2, exp: 30600, books: 300 }, { level: 3, exp: 61800, books: 600 }, { level: 4, exp: 93000, books: 900 }, { level: 5, exp: 124200, books: 1200 }, { level: 6, exp: 155400, books: 1500 }, { level: 7, exp: 186600, books: 1800 }, { level: 8, exp: 217200, books: 2100 }, { level: 9, exp: 248400, books: 2400 }, { level: 10, exp: 279600, books: 2700 },
+      ]),
+      skill('justus', 'Master Diplomat', 'دبلوماسي ماهر', "Increases Pet Adventure attempts and rewards.", 'يزيد محاولات ومكافآت مغامرات الحيوانات الأليفة.', 10, 30, [{ level: 1, affinityLevel: 30 }], [
+        { label: 'Adventure Boost', values: [5, 10, 15, 20, 25, 30, 35, 40, 45, 50] },
+        { label: 'Power', values: [18000, 36000, 54000, 72000, 90000, 108000, 126000, 144000, 162000, 180000] },
+      ], [
+        { level: 1, exp: 0, books: 0 }, { level: 2, exp: 30600, books: 300 }, { level: 3, exp: 61800, books: 600 }, { level: 4, exp: 93000, books: 900 }, { level: 5, exp: 124200, books: 1200 }, { level: 6, exp: 155400, books: 1500 }, { level: 7, exp: 186600, books: 1800 }, { level: 8, exp: 217200, books: 2100 }, { level: 9, exp: 248400, books: 2400 }, { level: 10, exp: 279600, books: 2700 },
+      ]),
+      skill('justus', 'Fortune Wayfarer', 'مسافر الحظ', "Increases Dynasty Honor Chest drop rates for Expert Sigils and Books of Knowledge.", 'يزيد معدلات إسقاط صناديق شرف السلالة لسيغيل الخبراء وكتب المعرفة.', 10, 40, [{ level: 1, affinityLevel: 40 }], [
+        { label: 'Drop Rate', values: [5, 10, 15, 20, 25, 30, 35, 40, 45, 50] },
+        { label: 'Power', values: [18000, 36000, 54000, 72000, 90000, 108000, 126000, 144000, 162000, 180000] },
+      ], [
+        { level: 1, exp: 0, books: 0 }, { level: 2, exp: 30600, books: 300 }, { level: 3, exp: 61800, books: 600 }, { level: 4, exp: 93000, books: 900 }, { level: 5, exp: 124200, books: 1200 }, { level: 6, exp: 155400, books: 1500 }, { level: 7, exp: 186600, books: 1800 }, { level: 8, exp: 217200, books: 2100 }, { level: 9, exp: 248400, books: 2400 }, { level: 10, exp: 279600, books: 2700 },
+      ]),
     ],
-  },
-  {
-    id: 'eugene-expert',
-    slug: 'eugene-expert',
-    name: 'Eugene Expert',
-    nameAr: 'خبير يوجين',
-    title: 'Exploration & Rally Lead',
-    titleAr: 'خبير الاستكشاف وقيادة الهجمات الجماعية',
-    description:
-      'Eugene expert covering exploration and rally lead. Generation 1 infantry mythic with strong exploration utility.',
-    descriptionAr:
-      'خبير متخصص في يوجين يغطي الاستكشاف وقيادة الهجمات الجماعية. بطلة مشاة أسطورية مطلقة من الجيل 1 مع فائدة استكشافية قوية.',
-    specialties: ['exploration', 'rally_lead', 'field_march'],
-    recommendedHeroes: ['eugene', 'jeronimo', 'molly', 'zinman'],
-    generationFocus: [1],
-    tips: [
-      'Eugene is a solid Generation 1 explorer with good damage.',
-      'Pair Eugene with Jeronimo for strong Generation 1 exploration.',
-      'Eugene works well as rally lead for early game rallies.',
-      'Unlock Eugene from Generation 1 events and VIP Packs.',
-    ],
-    tipsAr: [
-      'يوجين هو مستكشف قوي من الجيل 1 مع ضرر جيد.',
-      'أزواج يوجين مع جيرونيمو لاستكشاف قوي من الجيل 1.',
-      'يوجين تعمل بشكل جيد كقائدة لهجمات جماعية في المراحل المبكرة.',
-      'افتح يوجين من أحداث الجيل 1 وحزم VIP.',
-    ],
-  },
-  {
-    id: 'gina-expert',
-    slug: 'gina-expert',
-    name: 'Gina Expert',
-    nameAr: 'خبير جينا',
-    title: 'Marksman & Economy',
-    titleAr: 'خبير الرماة والاقتصاد',
-    description:
-      'Gina expert focusing on marksman strategies and economy. Rare marksman from Generation 1 with energy recovery and movement speed benefits.',
-    descriptionAr:
-      'خبير متخصص في جينا يركز على استراتيجيات الرماة والاقتصاد. بطلة رماة نادرة من الجيل 1 مع استعادة الطاقة وفوائد سرعة الحركة.',
-    specialties: ['economy', 'bear_join'],
-    recommendedHeroes: ['gina', 'jesie', 'jasser', 'seo-yoon'],
-    generationFocus: [1],
-    tips: [
-      'Gina is a rare marksman from Generation 1 focused on economy.',
-      'Gina reduces energy consumption — useful for Polar Terror events.',
-      'Use Gina as bear joiner for exploration skill bonuses.',
-      'Gina shard is available from Gina\'s Revenge event.',
-    ],
-    tipsAr: [
-      'جينا هي بطلة رماة نادرة من الجيل 1 تركز على الاقتصاد.',
-      'جينا تقلل استهلاك الطاقة — مفيدة لأحداث الوحوش القطبية.',
-      'استخدم جينا كمنضم لصيد الدببة للحصول على مكافآت مهارات الاستكشاف.',
-      'شظايا جينا متوفرة من حدث انتقام جينا.',
-    ],
-  },
-  {
-    id: 'jasser-expert',
-    slug: 'jasser-expert',
-    name: 'Jasser Expert',
-    nameAr: 'خبير جاسر',
-    title: 'Bear Joiner & Field March',
-    titleAr: 'خبير الانضمام لصيد الدببة والمسيرات الميدانية',
-    description:
-      'Jasser expert focusing on bear join and field march. Generation 1 infantry with +25% damage for all troops when joining bear rallies.',
-    descriptionAr:
-      'خبير متخصص في جاسر يركز على الانضمام لصيد الدببة والمسيرات الميدانية. بطلة مشاة من الجيل 1 مع +25% ضرر لجميع القوات عند الانضمام لهجمات الدب الجماعية.',
-    specialties: ['bear_join', 'field_march', 'rally_join'],
-    recommendedHeroes: ['jasser', 'jessie', 'jeronimo', 'seo-yoon'],
-    generationFocus: [1],
-    tips: [
-      'Jasser gives +25% damage for all troops when joining bear rallies.',
-      'Pair Jasser with Jessie for maximum bear join damage.',
-      'Jasser is one of the best free bear joiners from Generation 1.',
-      'Unlock Jasser from Generation 1 hero recruitment.',
-    ],
-    tipsAr: [
-      'جاسر يعطي +25% ضرر لجميع القوات عند الانضمام لهجمات الدب الجماعية.',
-      'أزواج جاسر مع جيسي لتحقيق أقصى ضرر عند الانضمام لصيد الدببة.',
-      'جاسر هو واحد من أفضل منضمين صيد الدببة المجانيين من الجيل 1.',
-      'افتح جاسر من تجنيد أبطال الجيل 1.',
-    ],
-  },
-  {
-    id: 'seo-yoon-expert',
-    slug: 'seo-yoon-expert',
-    name: 'Seo-yoon Expert',
-    nameAr: 'خبير سيو-يون',
-    title: 'Bear Joiner & Exploration',
-    titleAr: 'خبير الانضمام لصيد الدببة والاستكشاف',
-    description:
-      'Seo-yoon expert focusing on bear join and exploration. Generation 1 infantry with strong exploration damage and bear join utility.',
-    descriptionAr:
-      'خبير متخصص في سيو-يون يركز على الانضمام لصيد الدببة والاستكشاف. بطلة مشاة من الجيل 1 مع ضرر استكشاف قوي وفائدة للانضمام لصيد الدببة.',
-    specialties: ['bear_join', 'exploration', 'rally_join'],
-    recommendedHeroes: ['seo-yoon', 'jasser', 'jessie', 'jeronimo'],
-    generationFocus: [1],
-    tips: [
-      'Seo-yoon gives +25% damage for all troops when joining bear rallies.',
-      'Pair Seo-yoon with Jasser for maximum bear join synergy.',
-      'Seo-yoon has strong exploration damage for Generation 1.',
-      'Unlock Seo-yoon from Generation 1 hero recruitment.',
-    ],
-    tipsAr: [
-      'سيو-يون يعطي +25% ضرر لجميع القوات عند الانضمام لهجمات الدب الجماعية.',
-      'أزواج سيو-يون مع جاسر لتحقيق أقصى تناغم عند الانضمام لصيد الدببة.',
-      'سيو-يون لديها ضرر استكشاف قوي من الجيل 1.',
-      'افتح سيو-يون من تجنيد أبطال الجيل 1.',
-    ],
+    affinityLevels: affinityMilestones([8, 24, 48, 80, 120, 168, 224, 288, 360, 440]),
+    totalSigilsTo100: 440,
+    totalAffinityTo100: 513070,
+    f2pRank: 5,
+    f2pNote: 'Good value for F2P. His chests feed your other experts and he needs only 440 sigils to max.',
+    isEstimated: true,
+    f2pNoteAr: 'قيمة جيدة للاعب المجاني. صناديقها تغذي خبراءك الآخرين وتحتاج فقط 440 سيغيل للوصول إلى الحد الأقصى.',
   },
 ];
 
-export const EXPERT_BY_ID = new Map(EXPERTS.map(e => [e.id, e]));
-export const EXPERT_BY_SLUG = new Map(EXPERTS.map(e => [e.slug, e]));
-
-export const SPECIALTY_LABELS: Record<ExpertSpecialty, { label: string; labelAr: string; color: string }> = {
-  field_march: { label: 'Field March', labelAr: 'مسيرة الميدان', color: 'border-blue-500/30 text-blue-400' },
-  rally_lead: { label: 'Rally Lead', labelAr: 'قائد الهجوم الجماعي', color: 'border-purple-500/30 text-purple-400' },
-  rally_join: { label: 'Rally Join', labelAr: 'منضم للهجوم الجماعي', color: 'border-indigo-500/30 text-indigo-400' },
-  garrison_lead: { label: 'Garrison Lead', labelAr: 'قائد الحامية', color: 'border-green-500/30 text-green-400' },
-  garrison_join: { label: 'Garrison Join', labelAr: 'منضم للحامية', color: 'border-emerald-500/30 text-emerald-400' },
-  exploration: { label: 'Exploration', labelAr: 'الاستكشاف', color: 'border-cyan-500/30 text-cyan-400' },
-  arena_attack: { label: 'Arena Attack', labelAr: 'هجوم الساحة', color: 'border-rose-500/30 text-rose-400' },
-  arena_defend: { label: 'Arena Defend', labelAr: 'دفاع الساحة', color: 'border-fuchsia-500/30 text-fuchsia-400' },
-  bear_leader: { label: 'Bear Leader', labelAr: 'قائد صيد الدببة', color: 'border-orange-500/30 text-orange-400' },
-  bear_join: { label: 'Bear Join', labelAr: 'منضم لصيد الدببة', color: 'border-amber-500/30 text-amber-400' },
-  economy: { label: 'Economy', labelAr: 'الاقتصاد', color: 'border-lime-500/30 text-lime-400' },
-  development: { label: 'Development', labelAr: 'التطوير', color: 'border-violet-500/30 text-violet-400' },
-  war: { label: 'War', labelAr: 'الحرب', color: 'border-red-500/30 text-red-400' },
+export const EXPERT_SPECIALTIES: Record<ExpertSpecialty, { label: string; labelAr: string }> = {
+  'Bear Hunt': { label: 'Bear Hunt', labelAr: 'صيد الدببة' },
+  'City Economy': { label: 'City Economy', labelAr: 'اقتصاد المدينة' },
+  'Arena': { label: 'Arena', labelAr: 'الساحة' },
+  'PvP/Military': { label: 'PvP / Military', labelAr: 'PvP / عسكري' },
+  'Alliance Events': { label: 'Alliance Events', labelAr: 'فعاليات التحالف' },
+  'Foundry Battle': { label: 'Foundry Battle', labelAr: 'معركة المسبك' },
+  'SvS Battle Phase': { label: 'SvS Battle Phase', labelAr: 'مرحلة معركة SvS' },
+  'Tundra Trade Route': { label: 'Tundra Trade Route', labelAr: 'طريق تجارة التندرا' },
+  'Mining Specialist': { label: 'Mining Specialist', labelAr: 'متخصص التعدين' },
+  'Troop Survivability': { label: 'Troop Survivability', labelAr: 'قدرة القوات على البقاء' },
+  'Expert Growth': { label: 'Expert Growth', labelAr: 'نمو الخبراء' },
 };
+
+export const EXPERT_GENERATIONS: { gen: number; label: string; labelAr: string; day: number }[] = [
+  { gen: 1, label: 'Generation 1', labelAr: 'الجيل 1', day: 120 },
+  { gen: 2, label: 'Generation 2', labelAr: 'الجيل 2', day: 200 },
+  { gen: 3, label: 'Generation 3', labelAr: 'الجيل 3', day: 230 },
+];
+
+export const EXPERT_UNLOCK_NOTE_AR = 'نظام الخبراء يبدأ بالظهور عند وصول عمر المقاطعة إلى 120 يومًا تقريبًا. لا يظهر جميع الخبراء في نفس اليوم — يظهر كل خبير حسب عمر المقاطعة والتحديثات.';
+export const EXPERT_UNLOCK_NOTE_EN = 'The Expert System starts appearing when your state reaches approximately day 120. Not all experts appear on the same day — each expert unlocks based on state age and updates.';

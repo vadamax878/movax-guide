@@ -29,17 +29,6 @@ export const NAV_GROUPS: NavGroup[] = [
     ],
   },
   {
-    key: 'events', icon: '🎯', labelKey: 'events', to: '/events',
-    subs: [
-      { label: 'جميع الفعاليات', labelEn: 'All Events', to: '/events' },
-      { label: 'فعاليات التحالف', labelEn: 'Alliance Events', to: '/sections/events-alliance' },
-      { label: 'الفعاليات الفردية', labelEn: 'Solo Events', to: '/sections/events-solo' },
-      { label: 'فعاليات المواسم', labelEn: 'Seasonal Events', to: '/sections/events-seasonal' },
-      { label: 'فعاليات SVS', labelEn: 'SVS Events', to: '/sections/events-svs' },
-      { label: 'شرح الفعاليات والنصائح', labelEn: 'Event Guides & Tips', to: '/sections/events-tips' },
-    ],
-  },
-  {
     key: 'pets', icon: '🐾', labelKey: 'pets', to: '/pets',
     subs: [
       { label: 'جميع الحيوانات', labelEn: 'All Pets', to: '/pets' },
@@ -73,7 +62,6 @@ export const NAV_GROUPS: NavGroup[] = [
       { label: 'تطوير الحاكم والتمائم', labelEn: 'Chief & Charms', to: '/sections/chief' },
       { label: 'عتاد الحاكم', labelEn: 'Chief Gear', to: '/sections/chief' },
       { label: 'عتاد الأبطال', labelEn: 'Hero Gear', to: '/sections/chief' },
-      { label: 'الخبراء', labelEn: 'Experts', to: '/experts' },
     ],
   },
   {
@@ -113,14 +101,9 @@ export const NAV_GROUPS: NavGroup[] = [
     subs: [],
   },
   {
-    key: 'experts', icon: '👨‍🏫', labelKey: 'experts', to: '/experts',
-    subs: [],
-  },
-  {
     key: 'heroTools', icon: '⚔️', labelKey: 'heroTools', to: '/hero-comparer',
     subs: [
       { label: 'مقارن الأبطال', labelEn: 'Hero Comparer', to: '/hero-comparer' },
-      { label: 'مخطط الدب', labelEn: 'Bear Planner', to: '/bear-planner' },
       { label: 'مقارنة الاستخدام', labelEn: 'Usage Comparison', to: '/usage-comparison' },
     ],
   },
@@ -134,6 +117,12 @@ export const NAV_GROUPS: NavGroup[] = [
     key: 'eventTools', icon: '📅', labelKey: 'eventTools', to: '/daily-assistant',
     subs: [
       { label: 'المساعد اليومي', labelEn: 'Daily Assistant', to: '/daily-assistant' },
+    ],
+  },
+  {
+    key: 'experts', icon: '🎓', labelKey: 'experts', to: '/experts',
+    subs: [
+      { label: 'دليل الخبراء', labelEn: 'Expert Guide', to: '/experts' },
     ],
   },
 ];

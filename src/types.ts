@@ -106,3 +106,101 @@ export interface Constants {
   rarities: Record<Rarity, { label: string; labelAr: string; color: string }>;
   generationDays: Record<number, number | string>;
 }
+
+export type ExpertSpecialty =
+  | 'Bear Hunt'
+  | 'City Economy'
+  | 'Arena'
+  | 'PvP/Military'
+  | 'Alliance Events'
+  | 'Foundry Battle'
+  | 'SvS Battle Phase'
+  | 'Tundra Trade Route'
+  | 'Mining Specialist'
+  | 'Troop Survivability'
+  | 'Expert Growth';
+
+export interface ExpertSkillProgression {
+  label: string;
+  values: (number | string)[];
+}
+
+export interface ExpertSkillCost {
+  level: number;
+  exp: number;
+  books: number;
+}
+
+export interface ExpertSkillAffinityReq {
+  level: number;
+  affinityLevel: number;
+}
+
+export interface ExpertSkillLevelCap {
+  affinityLevel: number;
+  maxLevel: number;
+}
+
+export interface ExpertSkillTotalSkillReq {
+  level: number;
+  totalSkillLevel: number;
+}
+
+export interface ExpertSkill {
+  id: string;
+  name: string;
+  nameAr: string;
+  img: string;
+  description: string;
+  descriptionAr: string;
+  type: 'talent' | 'learned';
+  maxLevel: number;
+  unlockAffinityLevel: number;
+  levelCaps?: ExpertSkillLevelCap[];
+  affinityRequirements: ExpertSkillAffinityReq[];
+  totalSkillRequirements?: ExpertSkillTotalSkillReq[];
+  progressions: ExpertSkillProgression[];
+  costs: ExpertSkillCost[];
+}
+
+export interface ExpertBaseBonus {
+  stat: string;
+  statKey: string;
+  value: number;
+  amount: number;
+  unit: string;
+}
+
+export interface ExpertAffinityLevel {
+  level: number;
+  affinityRequired: number;
+  statBonus: number;
+  advancementCost?: number;
+  affinityPower?: number;
+  levelPower?: number;
+  affinityPowerAfterAdvancement?: number;
+}
+
+export interface Expert {
+  id: string;
+  slug: string;
+  name: string;
+  nameAr: string;
+  title: string;
+  titleAr: string;
+  specialty: ExpertSpecialty;
+  specialtyAr: string;
+  generation: number;
+  unlockDay: number;
+  image: string;
+  baseBonuses: ExpertBaseBonus[];
+  talent: ExpertSkill;
+  skills: ExpertSkill[];
+  affinityLevels: ExpertAffinityLevel[];
+  totalSigilsTo100: number;
+  totalAffinityTo100: number;
+  f2pRank: number;
+  f2pNote: string;
+  f2pNoteAr: string;
+  isEstimated?: boolean;
+}

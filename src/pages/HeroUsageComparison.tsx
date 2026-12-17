@@ -1,6 +1,6 @@
-// MOVAX GUIDE — Hero Comparison by Usage.
-// Free, local-only tool. Compares heroes by battle-type ratings, skills, stars,
-// exclusive gear, and investment worth. No API dependency.
+// MOVAX GUIDE — Hero Comparison by Usage (v2).
+// Generation-filtered comparison by battle-type usage, with skills, stars,
+// exclusive gear, investment worth, and better alternatives. Real game data only.
 
 import { useMemo, useState, useCallback } from 'react';
 import { Link } from 'react-router-dom';
@@ -10,7 +10,7 @@ import GameImage from '../components/ui/GameImage';
 import { useLang } from '../i18n';
 import Layout from '../components/layout/Layout';
 
-const USAGE_STORAGE_KEY = 'movax-usage-comparison';
+const USAGE_STORAGE_KEY = 'movax-usage-comparison-v2';
 
 type UsageType =
   | 'rally_lead'
@@ -22,6 +22,44 @@ type UsageType =
   | 'bear_join'
   | 'exploration'
   | 'arena_attack';
+
+const USAGE_GROUPS: Array<{ key: string; label: string; labelAr: string; usages: UsageType[] }> = [
+  {
+    key: 'bear',
+    label: 'Bear Hunting', labelAr: 'صيد الدب',
+    usages: ['bear_leader', 'bear_join'],
+  },
+  {
+    key: 'combat',
+    label: 'Combat & Attack', labelAr: 'القتال والهجوم',
+    usages: ['field_march', 'rally_lead', 'arena_attack'],
+  },
+  {
+    key: 'defense',
+    label: 'Defense', labelAr: 'الدفاع',
+    usages: ['garrison_lead'],
+  },
+  {
+    key: 'rally',
+    label: 'Rallies', labelAr: 'الحشود',
+    usages: ['rally_lead', 'rally_join'],
+  },
+  {
+    key: 'rally_join',
+    label: 'Join Rallies', labelAr: 'انضمام للحشود',
+    usages: ['rally_join', 'garrison_join'],
+  },
+  {
+    key: 'arena',
+    label: 'Arena', labelAr: 'الساحة',
+    usages: ['arena_attack'],
+  },
+  {
+    key: 'exploration',
+    label: 'Exploration & Events', labelAr: 'الاستكشاف والفعاليات',
+    usages: ['exploration'],
+  },
+];
 
 const USAGE_LABELS: Record<UsageType, { label: string; labelAr: string }> = {
   rally_lead: { label: 'Rally Lead', labelAr: 'قيادة الهجوم الجماعي' },
@@ -40,12 +78,26 @@ export default function HeroUsageComparison() {
   const ar = lang === 'ar';
 
   const [usage, setUsage] = useState<UsageType>('rally_lead');
+  const [usageGroup, setUsageGroup] = useState<string>('combat');
+  const [selectedGen, setSelectedGen] = useState<number | null>(null);
   const [selected, setSelected] = useState<string[]>([]);
+  const [heroLevels, setHeroLevels] = useState<Record<string, { level: number; stars: number }>>({});
 
   const heroBySlug = useMemo(() => new Map(HEROES.map(h => [h.slug, h])), []);
+  const availableGenerations = useMemo(() => {
+    const gens = [...new Set(HEROES.map(h => h.generation))].sort((a, b) => a - b);
+    return gens.map(n => ({ number: n }));
+  }, []);
+
+  const filteredHeroes = useMemo(() => {
+    return HEROES.filter(h => {
+      if (selectedGen !== null && h.generation > selectedGen) return false;
+      return true;
+    });
+  }, [selectedGen]);
 
   const ratedHeroes = useMemo(() => {
-    return HEROES.filter(h => {
+    return filteredHeroes.filter(h => {
       const r = h.ratings.find(x => x.battleType === usage);
       return r && r.score > 0;
     }).sort((a, b) => {
@@ -53,7 +105,7 @@ export default function HeroUsageComparison() {
       const rb = b.ratings.find(x => x.battleType === usage)!.score;
       return rb - ra;
     });
-  }, [usage]);
+  }, [filteredHeroes, usage]);
 
   const isSelected = (slug: string) => selected.includes(slug);
 
@@ -63,19 +115,28 @@ export default function HeroUsageComparison() {
 
   const clearSelection = useCallback(() => setSelected([]), []);
 
+  const getHeroStats = useCallback((slug: string) => {
+    const s = heroLevels[slug];
+    return s ?? { level: 1, stars: 3 };
+  }, [heroLevels]);
+
+  const updateHeroStats = useCallback((slug: string, level: number, stars: number) => {
+    setHeroLevels(prev => ({ ...prev, [slug]: { level, stars } }));
+  }, []);
+
   const compareData = useMemo(() => {
     return selected.map(slug => {
       const h = heroBySlug.get(slug);
       if (!h) return null;
       const rating = h.ratings.find(r => r.battleType === usage);
-      const allRatings = h.ratings.map(r => ({ type: r.battleType, score: r.score }));
+      const stats = getHeroStats(slug);
       return {
         hero: h,
         rating: rating?.score ?? 0,
-        allRatings,
+        stats,
       };
     }).filter(Boolean);
-  }, [selected, heroBySlug, usage]);
+  }, [selected, heroBySlug, usage, getHeroStats]);
 
   const bestFor = useMemo(() => {
     const categories: Array<{ key: string; label: string; labelAr: string; slug: string | null; score: number }> = [
@@ -86,7 +147,7 @@ export default function HeroUsageComparison() {
       { key: 'exploration', label: t('bestForF2P'), labelAr: t('bestForF2P'), slug: null, score: 0 },
     ];
 
-    for (const h of HEROES) {
+    for (const h of filteredHeroes) {
       for (const cat of categories) {
         const r = h.ratings.find(x => x.battleType === cat.key);
         if (r && r.score > cat.score) {
@@ -96,7 +157,7 @@ export default function HeroUsageComparison() {
       }
     }
     return categories;
-  }, []);
+  }, [filteredHeroes]);
 
   const worthInvesting = useMemo(() => {
     return compareData.map(d => {
@@ -134,16 +195,23 @@ export default function HeroUsageComparison() {
     try {
       const raw = localStorage.getItem(USAGE_STORAGE_KEY);
       if (!raw) return;
-      const parsed = JSON.parse(raw) as string[];
-      if (Array.isArray(parsed)) setSelected(parsed);
+      const parsed = JSON.parse(raw) as { slugs: string[]; levels: Record<string, { level: number; stars: number }> };
+      if (parsed && Array.isArray(parsed.slugs)) {
+        setSelected(parsed.slugs);
+        if (parsed.levels) setHeroLevels(parsed.levels);
+      }
     } catch { /* ignore */ }
   }, []);
 
   const saveSelection = useCallback(() => {
     try {
-      localStorage.setItem(USAGE_STORAGE_KEY, JSON.stringify(selected));
+      localStorage.setItem(USAGE_STORAGE_KEY, JSON.stringify({ slugs: selected, levels: heroLevels }));
     } catch { /* ignore */ }
-  }, [selected]);
+  }, [selected, heroLevels]);
+
+  const groupForUsage = useMemo(() => {
+    return USAGE_GROUPS.find(g => g.usages.includes(usage));
+  }, [usage]);
 
   return (
     <Layout>
@@ -161,26 +229,59 @@ export default function HeroUsageComparison() {
         </h1>
         <p className="text-white/50 text-sm font-arabic">
           {ar
-            ? 'قارن الأبطال حسب نوع الاستخدام. اختر الأبطال، ثم شاهد التقييمات والمهارات والعتاد الحصري والاستحقاق للاستثمار.'
-            : 'Compare heroes by usage type. Select heroes, then view ratings, skills, exclusive gear, and investment worth.'}
+            ? 'قارن الأبطال حسب الاستخدام مع فلترة الأجيال. اختر جيلاً لعرض أبطال ذلك الجيل والأجيال السابقة فقط. قارن التقييمات والمهارات والنجوم والعتاد الحصري.'
+            : 'Compare heroes by usage with generation filtering. Select a generation to show heroes from that generation and earlier only. Compare ratings, skills, stars, and exclusive gear.'}
         </p>
       </section>
 
       <div className="glass-3d p-6 md:p-8 rounded-[24px] mb-8 space-y-6">
+
+        {/* Filters */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
             <label className="text-[11px] font-bold text-amber-400 uppercase tracking-wider mb-2 block">{t('compareByUsage')}</label>
             <div className="flex flex-wrap gap-2">
-              {Object.entries(USAGE_LABELS).map(([key, lbl]) => (
+              {USAGE_GROUPS.map(g => (
                 <button
-                  key={key}
-                  onClick={() => setUsage(key as UsageType)}
-                  className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all ${usage === key ? 'gold-bg text-black' : 'border border-white/10 bg-white/5 text-white/60 hover:text-white hover:border-white/30'}`}
+                  key={g.key}
+                  onClick={() => {
+                    setUsageGroup(g.key);
+                    setUsage(g.usages[0]);
+                  }}
+                  className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all ${usageGroup === g.key ? 'gold-bg text-black' : 'border border-white/10 bg-white/5 text-white/60 hover:text-white hover:border-white/30'}`}
                 >
-                  {ar ? lbl.labelAr : lbl.label}
+                  {ar ? g.labelAr : g.label}
                 </button>
               ))}
             </div>
+          </div>
+          <div>
+            <label className="text-[11px] font-bold text-amber-400 uppercase tracking-wider mb-2 block">{ar ? 'اختيار الجيل' : 'Generation Selection'}</label>
+            <div className="flex flex-wrap gap-1">
+              <button
+                key="all"
+                onClick={() => setSelectedGen(null)}
+                className={`px-2 py-1 rounded text-[10px] font-bold transition-all ${selectedGen === null ? 'gold-bg text-black' : 'border border-white/10 bg-white/5 text-white/60 hover:text-white hover:border-white/30'}`}
+              >
+                {ar ? 'جميع الأجيال' : 'All Generations'}
+              </button>
+              {availableGenerations.map(gen => {
+                return (
+                  <button
+                    key={gen.number}
+                    onClick={() => setSelectedGen(gen.number)}
+                    className={`px-2 py-1 rounded text-[10px] font-bold transition-all ${selectedGen === gen.number ? 'gold-bg text-black' : 'border border-white/10 bg-white/5 text-white/60 hover:text-white hover:border-white/30'}`}
+                  >
+                    {ar ? `الجيل ${gen.number}` : `Gen ${gen.number}`}
+                  </button>
+                );
+              })}
+            </div>
+            <p className="text-[10px] text-[#929EAD] mt-2 font-arabic">
+              {ar
+                ? `عند اختيار جيل N، تظهر أبطال الأجيال 1 إلى N فقط. الأجيال اللاحقة مخفية.`
+                : `Selecting Gen N shows heroes from generations 1 to N only. Later generations are hidden.`}
+            </p>
           </div>
           <div className="flex items-end">
             <div className="flex gap-2">
@@ -203,18 +304,43 @@ export default function HeroUsageComparison() {
                 {ar ? 'مسح' : 'Clear'}
               </button>
             </div>
-          </div>
-          <div className="flex items-end">
-            <span className={`text-xs font-bold ${selected.length > 0 ? 'text-[#D6AE63]' : 'text-white/50'}`}>
-              {selected.length} {ar ? 'محدد' : 'selected'}
-            </span>
+            <div className="flex items-end">
+              <span className={`text-xs font-bold ${selected.length > 0 ? 'text-[#D6AE63]' : 'text-white/50'}`}>
+                {selected.length} {ar ? 'محدد' : 'selected'}
+              </span>
+            </div>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {ratedHeroes.slice(0, 12).map(h => {
+        {/* Usage type selector within group */}
+        {groupForUsage && (
+          <div className="bg-[#101722] border border-white/5 rounded-xl p-4">
+            <h3 className="font-bold text-white text-lg mb-3">
+              {ar ? groupForUsage.labelAr : groupForUsage.label}
+            </h3>
+            <div className="flex flex-wrap gap-2">
+              {groupForUsage.usages.map(u => {
+                const lbl = USAGE_LABELS[u];
+                return (
+                  <button
+                    key={u}
+                    onClick={() => setUsage(u)}
+                    className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all ${usage === u ? 'gold-bg text-black' : 'border border-white/10 bg-white/5 text-white/60 hover:text-white hover:border-white/30'}`}
+                  >
+                    {ar ? lbl.labelAr : lbl.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* Hero grid */}
+        <div className="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-6 gap-4">
+          {ratedHeroes.slice(0, 24).map(h => {
             const r = h.ratings.find(x => x.battleType === usage);
             const sel = isSelected(h.slug);
+            const stats = getHeroStats(h.slug);
             return (
               <button
                 key={h.slug}
@@ -225,15 +351,43 @@ export default function HeroUsageComparison() {
               >
                 <GameImage src={HERO_PORTRAITS[h.slug]} alt={h.name} className="w-12 h-12 rounded-lg object-cover mb-1" />
                 <span className="text-xs font-bold truncate w-full text-center">{ar ? h.nameAr : h.name}</span>
-                <span className={`text-[10px] ${sel ? 'text-black font-bold' : 'text-white/50'}`}>{r?.score ?? 0}</span>
+                <div className="flex gap-1 text-[10px]">
+                  <span className={`text-white/60 ${sel ? 'text-black' : ''}`}>{r?.score ?? 0}</span>
+                  <span className="text-[#929EAD]">G{h.generation}</span>
+                </div>
+                {sel && (
+                  <div className="flex gap-1 w-full mt-1">
+                    <select
+                      value={stats.level}
+                      onChange={e => updateHeroStats(h.slug, parseInt(e.target.value) || 1, stats.stars)}
+                      className="w-1/2 text-[10px] bg-black/40 border border-white/10 text-white rounded px-1 py-0.5"
+                    >
+                      {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(l => (
+                        <option key={l} value={l}>{l}</option>
+                      ))}
+                    </select>
+                    <select
+                      value={stats.stars}
+                      onChange={e => updateHeroStats(h.slug, stats.level, parseInt(e.target.value) || 3)}
+                      className="w-1/2 text-[10px] bg-black/40 border border-white/10 text-white rounded px-1 py-0.5"
+                    >
+                      {[3, 4, 5].map(s => (
+                        <option key={s} value={s}>{s}★</option>
+                      ))}
+                    </select>
+                  </div>
+                )}
               </button>
             );
           })}
           {ratedHeroes.length === 0 && (
-            <div className="col-span-3 py-8 text-center text-white/40 text-sm">{ar ? 'لا توجد بيانات لهذا النوع من الاستخدام' : 'No data for this usage type'}</div>
+            <div className="col-span-full py-8 text-center text-white/40 text-sm">
+              {ar ? 'لا توجد بيانات للأبطال في هذا الاستخدام والجيل المختار' : 'No hero data for this usage and generation selection'}
+            </div>
           )}
         </div>
 
+        {/* Comparison results */}
         <div className="bg-white/5 border border-white/10 rounded-xl p-4">
           <h3 className="font-bold text-white text-lg mb-3">{t('skillImpact')}</h3>
           <p className="text-[#929EAD] text-sm font-arabic mb-3">
@@ -247,6 +401,7 @@ export default function HeroUsageComparison() {
                 if (!d) return null;
                 const h = d.hero;
                 const gear = h.exclusiveGear;
+                const stats = d.stats;
                 return (
                   <div key={h.slug} className="bg-[#101722] border border-white/5 rounded-lg p-3">
                     <div className="flex items-center justify-between mb-2">
@@ -259,13 +414,17 @@ export default function HeroUsageComparison() {
                     <div className="text-xs text-[#B9C4D1] space-y-1 font-arabic">
                       <div className="flex justify-between">
                         <span>{t('starImpact')}</span>
-                        <span className="text-white">{h.rarity === 'mythic' ? '5★' : h.rarity === 'epic' ? '4★' : '3★'}</span>
+                        <span className="text-white">{stats.stars}★ Lvl {stats.level}</span>
                       </div>
                       <div className="flex justify-between">
                         <span>{t('exclusiveGear')}</span>
                         <span className={`text-white ${gear.worth === 'ضروري' ? 'text-[#4ADE80]' : gear.worth === 'اختياري' ? 'text-[#F4A3A3]' : 'text-[#929EAD]'}`}>
                           {gear.name || ar ? 'غير متوفر' : 'Not available'}
                         </span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>{ar ? 'الجيل' : 'Generation'}</span>
+                        <span className="text-white">G{h.generation}</span>
                       </div>
                     </div>
                   </div>
@@ -275,6 +434,7 @@ export default function HeroUsageComparison() {
           )}
         </div>
 
+        {/* Worth investing */}
         <div className="bg-[#1A3B1A]/20 border border-[#4A7C4A]/30 rounded-xl p-4">
           <h3 className="font-bold text-[#4ADE80] text-lg mb-3">{t('worthInvesting')}</h3>
           <div className="space-y-2">
@@ -298,6 +458,7 @@ export default function HeroUsageComparison() {
           </div>
         </div>
 
+        {/* Better alternatives */}
         <div className="bg-[#1A3B1A]/20 border border-[#4A7C4A]/30 rounded-xl p-4">
           <h3 className="font-bold text-[#4ADE80] text-lg mb-3">{t('betterAlternative')}</h3>
           <div className="space-y-2">
@@ -321,6 +482,7 @@ export default function HeroUsageComparison() {
           </div>
         </div>
 
+        {/* Best for categories */}
         <div className="bg-[#151F2D]/40 border border-white/5 rounded-xl p-4">
           <h3 className="font-bold text-white text-lg mb-3">{t('bestForRallyLead')} / {t('bestForF2P')}</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -343,12 +505,13 @@ export default function HeroUsageComparison() {
           </div>
         </div>
 
+        {/* Generation info */}
         <div className="bg-white/5 border border-white/10 rounded-xl p-4">
           <h3 className="font-bold text-white text-lg mb-3">{t('changesByGeneration')}</h3>
           <p className="text-white/60 text-sm font-arabic">
             {ar
-              ? 'عند الوصول إلى جيل جديد، تتغير تقييمات الأبطال القديمة عادةً. الأبطال من الجيل 1 مثل جيرونيمو وناتاليا ومולי يبقون أقوياء في المراحل المبكرة، لكن الأبطال من الأجيال المتقدمة يقدمون تقييمات أعلى في الاستكشاف والمسيرات الميدانية. راجع صفحة الأجيال للتفاصيل.'
-              : 'When you reach a new generation, older hero ratings usually change. Gen 1 heroes like Jeronimo, Natalia, and Molly remain strong in early game, but advanced generation heroes offer higher ratings in exploration and field marches. Check the generations page for details.'}
+              ? `عند اختيار جيل معين، تظهر أبطال ذلك الجيل والأجيال السابقة فقط. على سبيل المثال، اختيار الجيل 3 يعرض أبطال الأجيال 1 و 2 و 3. الأبطال من الأجيال اللاحقة مخفيين تماماً. يتم تحديث النتائج تلقائياً عند تغيير الجيل.`
+              : 'When selecting a generation, only heroes from that generation and earlier are shown. For example, selecting Gen 3 shows heroes from generations 1, 2, and 3. Heroes from later generations are completely hidden. Results update automatically when generation changes.'}
           </p>
         </div>
       </div>

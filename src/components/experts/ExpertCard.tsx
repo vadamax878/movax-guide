@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { Expert, SPECIALTY_LABELS } from '../../data/experts';
+import { Expert } from '../../types';
+import GameImage from '../ui/GameImage';
 import { useLang } from '../../i18n';
 
 interface ExpertCardProps {
@@ -13,41 +14,31 @@ export default function ExpertCard({ expert }: ExpertCardProps) {
   return (
     <Link
       to={`/experts/${expert.slug}`}
-      className="glass-3d p-6 md:p-8 rounded-[24px] border border-white/5 hover:border-amber-500/30 transition-all hover:-translate-y-1 cursor-pointer group"
+      className="group block"
     >
-      <div className="flex items-start justify-between mb-4">
-        <div>
-          <h3 className="font-heading font-bold text-xl md:text-2xl text-white group-hover:text-amber-400 transition-colors">
+      <div className="glass-3d p-4 md:p-6 rounded-[24px] border border-white/5 hover:border-amber-500/30 transition-all hover:-translate-y-1 cursor-pointer">
+        <div className="aspect-square w-full rounded-xl overflow-hidden mb-3 relative">
+          <GameImage src={expert.image} alt={expert.name} className="absolute inset-0 w-full h-full object-cover object-top" />
+          <div className="absolute top-2 end-2 flex gap-1 z-10">
+            <span className="px-2 py-1 rounded text-[10px] font-bold text-amber-400 border border-amber-400/20">
+              Gen {expert.generation}
+            </span>
+          </div>
+        </div>
+        <div className="text-start">
+          <h3 className="font-bold text-base md:text-lg text-white mb-1 group-hover:text-amber-400 transition-colors">
             {ar ? expert.nameAr : expert.name}
           </h3>
-          <p className="text-amber-400 text-xs md:text-sm font-medium mb-1">{ar ? expert.titleAr : expert.title}</p>
-        </div>
-        <span className="text-xs font-bold text-white/60 bg-white/5 border border-white/10 px-2 py-1 rounded">
-          {ar ? expert.generationFocus.length + ' أجيال' : expert.generationFocus.length + ' Gens'}
-        </span>
-      </div>
-      <p className="text-white/60 text-sm font-arabic leading-relaxed mb-4 line-clamp-3">
-        {ar ? expert.descriptionAr : expert.description}
-      </p>
-      <div className="flex flex-wrap gap-1.5 mb-4">
-        {expert.specialties.map((s) => {
-          const label = SPECIALTY_LABELS[s];
-          return (
-            <span key={s} className={`px-2.5 py-1 rounded text-[10px] font-bold border ${label.color ? label.color : 'border-white/10'}`}>
-              {ar ? label.labelAr : label.label}
+          <p className="text-[#7FB0BE] text-xs md:text-sm font-medium mb-2" dir="ltr">{ar ? expert.specialtyAr : expert.specialty}</p>
+          <div className="flex flex-wrap gap-1.5 text-[10px] md:text-xs">
+            <span className="bg-white/5 px-2 py-1 rounded text-white/60">
+              {ar ? `اليوم ${expert.unlockDay}` : `Day ${expert.unlockDay}`}
             </span>
-          );
-        })}
-      </div>
-      <div className="flex flex-wrap gap-1.5 mb-4">
-        {expert.recommendedHeroes.slice(0, 3).map((h) => (
-          <span key={h} className="px-2 py-1 rounded bg-white/5 text-white/70 border border-white/10 text-[10px] font-medium capitalize">
-            {h}
-          </span>
-        ))}
-      </div>
-      <div className="text-xs text-white/40 border-t border-white/5 pt-3 font-arabic">
-        {ar ? 'نصائح: ' + expert.tipsAr.slice(0, 2).join(' • ') : 'Tips: ' + expert.tips.slice(0, 2).join(' • ')}
+            <span className="bg-white/5 px-2 py-1 rounded text-white/60">
+              {ar ? expert.f2pRank <= 3 ? 'أولوية عالية' : expert.f2pRank <= 6 ? 'أولوية متوسطة' : 'أولوية منخفضة' : expert.f2pRank <= 3 ? 'High Priority' : expert.f2pRank <= 6 ? 'Medium Priority' : 'Low Priority'}
+            </span>
+          </div>
+        </div>
       </div>
     </Link>
   );

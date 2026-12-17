@@ -10,8 +10,6 @@ const HeroesIndex = lazy(() => import('./pages/HeroesIndex'));
 const HeroPage = lazy(() => import('./pages/HeroPage'));
 const GenerationsIndex = lazy(() => import('./pages/GenerationsIndex'));
 const GenerationPage = lazy(() => import('./pages/GenerationPage'));
-const EventsIndex = lazy(() => import('./pages/EventsIndex'));
-const EventPage = lazy(() => import('./pages/EventPage'));
 const Development = lazy(() => import('./pages/Development'));
 const Economy = lazy(() => import('./pages/Economy'));
 const Pets = lazy(() => import('./pages/Pets'));
@@ -21,12 +19,12 @@ const State4701 = lazy(() => import('./pages/State4701'));
 const UpgradeCalculator = lazy(() => import('./pages/UpgradeCalculator'));
 const AccountProgressAnalyzer = lazy(() => import('./pages/AccountProgressAnalyzer'));
 const SmartCalendar = lazy(() => import('./pages/SmartCalendar'));
-const ExpertsIndex = lazy(() => import('./pages/ExpertsIndex'));
-const ExpertDetail = lazy(() => import('./pages/ExpertDetail'));
-const BearPlanner = lazy(() => import('./pages/BearPlanner'));
 const DevPlanner = lazy(() => import('./pages/DevPlanner'));
 const HeroUsageComparison = lazy(() => import('./pages/HeroUsageComparison'));
 const DailyAssistant = lazy(() => import('./pages/DailyAssistant'));
+const HeroComparer = lazy(() => import('./pages/HeroComparer'));
+const ExpertsIndex = lazy(() => import('./pages/ExpertsIndex'));
+const ExpertPage = lazy(() => import('./pages/ExpertPage'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 function PageFallback() {
@@ -49,8 +47,6 @@ const router = createBrowserRouter([
   { path: '/heroes/:slug', element: <Page><HeroPage /></Page> },
   { path: '/generations', element: <Page><GenerationsIndex /></Page> },
   { path: '/generations/:gen', element: <Page><GenerationPage /></Page> },
-  { path: '/events', element: <Page><EventsIndex /></Page> },
-  { path: '/events/:slug', element: <Page><EventPage /></Page> },
   { path: '/development', element: <Page><Development /></Page> },
   { path: '/economy', element: <Page><Economy /></Page> },
   { path: '/pets', element: <Page><Pets /></Page> },
@@ -59,12 +55,12 @@ const router = createBrowserRouter([
   { path: '/calculator', element: <Page><UpgradeCalculator /></Page> },
   { path: '/account-progress-analyzer', element: <Page><AccountProgressAnalyzer /></Page> },
   { path: '/smart-calendar', element: <Page><SmartCalendar /></Page> },
-  { path: '/experts', element: <Page><ExpertsIndex /></Page> },
-  { path: '/experts/:slug', element: <Page><ExpertDetail /></Page> },
-  { path: '/bear-planner', element: <Page><BearPlanner /></Page> },
   { path: '/dev-planner', element: <Page><DevPlanner /></Page> },
   { path: '/usage-comparison', element: <Page><HeroUsageComparison /></Page> },
   { path: '/daily-assistant', element: <Page><DailyAssistant /></Page> },
+  { path: '/hero-comparer', element: <Page><HeroComparer /></Page> },
+  { path: '/experts', element: <Page><ExpertsIndex /></Page> },
+  { path: '/experts/:slug', element: <Page><ExpertPage /></Page> },
   { path: '/sections/:topic', element: <Page><SectionHub /></Page> },
   { path: '*', element: <Page><NotFound /></Page> },
 ]);

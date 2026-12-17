@@ -2,10 +2,7 @@ import { Link } from 'react-router-dom';
 import Layout from '../components/layout/Layout';
 import { NAV_GROUPS } from '../components/layout/Sidebar';
 import { HEROES } from '../data/heroes';
-import { EVENTS } from '../data/events';
 import { GENERATIONS } from '../data/generations';
-import GameImage from '../components/ui/GameImage';
-import { EVENT_IMAGES } from '../data/imageMap';
 import { useEffect, useState } from 'react';
 import { useLang } from '../i18n';
 
@@ -13,7 +10,6 @@ const SHORTCUTS = [
   { to: '/calculator', ar: 'حاسبة التطوير', en: 'Upgrade Calculator', icon: '🧮' },
   { to: '/heroes', ar: 'قائمة الأبطال', en: 'Heroes', icon: '🦸' },
   { to: '/generations', ar: 'الأجيال 1–19', en: 'Generations 1–19', icon: '🏰' },
-  { to: '/events', ar: 'الفعاليات', en: 'Events', icon: '🎯' },
   { to: '/sections/svs', ar: 'حرب الولايات SVS', en: 'SVS Wars', icon: '🏆' },
   { to: '/sections/formations', ar: 'التشكيلات والحشود', en: 'Formations', icon: '⚔️' },
   { to: '/sections/guides', ar: 'الأدلة والنصائح', en: 'Guides & Tips', icon: '📚' },
@@ -33,13 +29,11 @@ export default function Home() {
     return () => { alive = false; };
   }, []);
   const latestHeroes = [...HEROES].sort((a, b) => b.generation - a.generation).slice(0, 6);
-  const latestEvents = [...EVENTS].sort((a, b) => Math.max(...b.relatedGenerations, 0) - Math.max(...a.relatedGenerations, 0)).slice(0, 6);
   // State 4701 and the Calculator get their own featured cards below — exclude them from the generic grid.
   const mainSections = NAV_GROUPS.filter((g) => g.key !== 'home' && g.key !== 'state4701' && g.key !== 'calculator');
 
   const stats = [
     { value: HEROES.length, label: t('heroesCount') },
-    { value: EVENTS.length, label: t('eventsCount') },
     { value: GENERATIONS.length, label: t('gensCount') },
     ...(petCount != null ? [{ value: petCount, label: ar ? 'حيوانًا' : 'pets' }] : []),
   ];
@@ -172,15 +166,15 @@ export default function Home() {
         </div>
         <div>
           <div className="flex items-center justify-between mb-3">
-            <h2 className="font-heading font-bold text-lg text-white">{ar ? 'أحدث الفعاليات' : 'Latest events'}</h2>
-            <Link to="/events" className="text-xs text-[#7FB0BE] hover:underline">{t('viewAll')}</Link>
+            <h2 className="font-heading font-bold text-lg text-white">{ar ? 'الأجيال الحديثة' : 'Latest generations'}</h2>
+            <Link to="/generations" className="text-xs text-[#7FB0BE] hover:underline">{t('viewAll')}</Link>
           </div>
           <div className="space-y-2">
-            {latestEvents.map((e) => (
-              <Link key={e.slug} to={`/events/${e.slug}`} className="lift-card flex items-center justify-between gap-3 bg-[#101722] border border-white/5 hover:border-[#D6AE63]/35 rounded-xl px-4 py-2.5 transition-colors">
-                <span className="flex items-center gap-2.5 min-w-0"><GameImage src={EVENT_IMAGES[e.slug]} alt="" className="w-16 h-10 shrink-0 rounded-md object-cover" /><span className="text-sm text-white truncate">{ar ? e.nameAr : e.name}</span></span>
-                <span className="text-[11px] text-[#929EAD]" dir="ltr">{e.name}</span>
-              </Link>
+            {latestHeroes.map((h) => (
+              <div key={h.slug} className="lift-card flex items-center justify-between gap-3 bg-[#101722] border border-white/5 hover:border-[#D6AE63]/35 rounded-xl px-4 py-2.5 transition-colors">
+                <span className="text-sm text-white">{ar ? h.nameAr : h.name}</span>
+                <span className="text-[11px] text-[#929EAD]">{ar ? `الجيل ${h.generation}` : `Gen ${h.generation}`}</span>
+              </div>
             ))}
           </div>
         </div>

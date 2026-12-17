@@ -4,9 +4,12 @@
 export const HERO_PORTRAITS: Record<string, string> = {
   "ahmose": "/images/heroes/Ahmose/Ahmose.webp",
   "aiden": "/images/heroes/Aiden/Aiden.webp",
+  "aisha": "/images/heroes/aisha.svg",
   "aisling": "/images/heroes/Aisling/Aisling.webp",
   "alonso": "/images/heroes/Alonso/Alonso.webp",
+  "aurora": "/images/heroes/aurora.svg",
   "bahiti": "/images/heroes/Bahiti/Bahiti.webp",
+  "balor": "/images/heroes/balor.svg",
   "bertha": "/images/heroes/Bertha/Bertha.webp",
   "blanchette": "/images/heroes/Blanchette/Blanchette.webp",
   "bradley": "/images/heroes/Bradley/Bradley.jpg",
@@ -38,17 +41,20 @@ export const HERO_PORTRAITS: Record<string, string> = {
   "jasser": "/images/heroes/Jasser/Jasser.webp",
   "jeronimo": "/images/heroes/Jeronimo/Jeronimo.webp",
   "jessie": "/images/heroes/Jessie/Jessie.webp",
+  "jordan": "/images/heroes/jordan.svg",
   "karol": "/images/heroes/Karol/Karol.webp",
   "ligeia": "/images/heroes/Ligeia/Ligeia.webp",
   "ling-xue": "/images/heroes/LingXue/LingXue.webp",
   "lloyd": "/images/heroes/Lloyd/Lloyd.jpg",
   "logan": "/images/heroes/Logan/Logan.webp",
+  "luca": "/images/heroes/luca.svg",
   "lumak-bokan": "/images/heroes/LumakBokan/LumakBokan.webp",
   "lynn": "/images/heroes/Lynn/Lynn.webp",
   "magnus": "/images/heroes/Magnus/Magnus.jpg",
   "mia": "/images/heroes/Mia/Mia.webp",
   "molly": "/images/heroes/Molly/Molly.webp",
   "natalia": "/images/heroes/Natalia/Natalia.webp",
+  "nikola": "/images/heroes/nikola.svg",
   "norah": "/images/heroes/Norah/Norah.webp",
   "patrick": "/images/heroes/Patrick/Patrick.webp",
   "philly": "/images/heroes/Philly/Philly.webp",
@@ -615,4 +621,18 @@ export const HERO_GEAR_IMAGES: Record<string, string> = {
   "goggles-infantry": "/images/hero-gear/goggles-infantry.webp",
   "goggles-lancer": "/images/hero-gear/goggles-lancer.webp",
   "goggles-marksman": "/images/hero-gear/goggles-marksman.webp"
+};
+
+export const EXPERT_IMAGES: Record<string, string> = {
+  "agnes": "/images/experts/Agnes/Agnes.png",
+  "baldur": "/images/experts/Baldur/Baldur.png",
+  "cyrille": "/images/experts/Cyrille/Cyrille.png",
+  "fabian": "/images/experts/Fabian/Fabian.png",
+  "gareth": "/images/experts/Gareth/Gareth.png",
+  "holger": "/images/experts/Holger/Holger.png",
+  "justus": "/images/experts/Justus/Justus.png",
+  "kathy": "/images/experts/Kathy/Kathy.png",
+  "romulus": "/images/experts/Romulus/Romulus.png",
+  "ronne": "/images/experts/Ronne/Ronne.png",
+  "valeria": "/images/experts/Valeria/Valeria.png"
 };
