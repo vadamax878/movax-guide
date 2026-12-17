@@ -209,7 +209,7 @@ function getTipsForEvent(name: string, lang: Lang) {
     tips.push({ type: 'movax', text: lang === 'ar' ? 'رابط: استخدم حاسبة التطوير لتحديد مدة تحسين المباني قبل الحدث.' : 'Link: Use Upgrade Calculator to plan building improvements before the event.' });
   }
   if (lower.includes('bear') || lower.includes('dragon') || lower.includes('monster')) {
-    tips.push({ type: 'community', text: lang === 'ar' ? '준비 troops와 속도업을 준비하세요.' : 'Prepare troops and speedups for monster hunting.' });
+    tips.push({ type: 'community', text: lang === 'ar' ? 'جهز القوات والتسريعات لصيد الوحوش.' : 'Prepare troops and speedups for monster hunting.' });
   }
   if (lower.includes('svs') || lower.includes('كسر') || lower.includes('war')) {
     tips.push({ type: 'community', text: lang === 'ar' ? 'تجنب إنفاق الموارد قبل SVS؛ احفظها ليوم المعركة.' : 'Avoid spending resources before SVS; save them for battle day.' });
@@ -281,7 +281,7 @@ export default function SmartCalendar() {
   const [searchParams] = useSearchParams();
   const stateIdFromUrl = searchParams.get('state');
   const stateId = stateIdFromUrl ? Number(stateIdFromUrl) : DEFAULT_STATE_ID;
-  const [view, setView] = useState<'monthly' | 'weekly' | 'upcoming'>('upcoming');
+  const [view, setView] = useState<'monthly' | 'weekly' | 'upcoming' | 'ended'>('upcoming');
   const [showAddForm, setShowAddForm] = useState(false);
   const [editId, setEditId] = useState<string | null>(null);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
@@ -387,6 +387,61 @@ export default function SmartCalendar() {
   const now = Date.now() / 1000;
   const upcomingEvents = allEvents.filter((e) => e.beginTs > now);
   const ongoingEvents = allEvents.filter((e) => e.beginTs <= now && e.endTs > now);
+  const endedEvents = allEvents.filter((e) => e.endTs <= now);
+
+  const [currentMonth, setCurrentMonth] = useState(new Date());
+  const [currentWeek, setCurrentWeek] = useState(new Date());
+
+  const weekdayNames = lang === 'ar'
+    ? ['السبت', 'الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة']
+    : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+  function eventsOnDay(events: CalendarEvent[], dayTs: number): CalendarEvent[] {
+    const start = new Date(dayTs * 1000);
+    start.setHours(0, 0, 0, 0);
+    const end = new Date(start);
+    end.setDate(end.getDate() + 1);
+    return events.filter((e) => {
+      const b = new Date(e.beginTs * 1000);
+      const en = new Date(e.endTs * 1000);
+      return b < end && en > start;
+    });
+  }
+
+  function getMonthDays(year: number, month: number): Date[] {
+    const first = new Date(year, month, 1);
+    const last = new Date(year, month + 1, 0);
+    const start = new Date(first);
+    start.setDate(start.getDate() - first.getDay());
+    const days: Date[] = [];
+    let d = new Date(start);
+    while (d <= last || d.getDay() !== 0) {
+      days.push(new Date(d));
+      d.setDate(d.getDate() + 1);
+      if (d > last && d.getDay() === 0) break;
+    }
+    return days;
+  }
+
+  function getWeekDays(date: Date): Date[] {
+    const day = new Date(date);
+    const offset = day.getDay();
+    day.setDate(day.getDate() - offset);
+    const days: Date[] = [];
+    for (let i = 0; i < 7; i++) {
+      days.push(new Date(day));
+      day.setDate(day.getDate() + 1);
+    }
+    return days;
+  }
+
+  function formatDay(date: Date, lang: Lang): string {
+    return date.toLocaleDateString(lang === 'ar' ? 'ar-EG' : 'en-US', { day: 'numeric' });
+  }
+
+  function formatMonthYear(date: Date, lang: Lang): string {
+    return date.toLocaleDateString(lang === 'ar' ? 'ar-EG' : 'en-US', { month: 'long', year: 'numeric' });
+  }
 
   // --- Add / edit form state ---
   const [formName, setFormName] = useState('');
@@ -423,10 +478,11 @@ export default function SmartCalendar() {
     setFormEstimated(ev.isEstimated);
   };
 
-  const viewItems: Array<{ key: 'monthly' | 'weekly' | 'upcoming'; label: string }> = [
+  const viewItems: Array<{ key: 'monthly' | 'weekly' | 'upcoming' | 'ended'; label: string }> = [
     { key: 'monthly', label: c.monthlyView },
     { key: 'weekly', label: c.weeklyView },
     { key: 'upcoming', label: c.upcomingView },
+    { key: 'ended', label: c.ended },
   ];
 
   return (
@@ -672,20 +728,156 @@ export default function SmartCalendar() {
           </div>
         )}
 
+        {view === 'monthly' && (
+          <div className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <h3 className="font-bold text-white text-lg">{c.monthlyView}</h3>
+                <p className="text-[#929EAD] text-sm">{formatMonthYear(currentMonth, lang)}</p>
+              </div>
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={() => setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth() - 1, 1))}
+                  className="text-[#7FB0BE] hover:text-white"
+                  aria-label="previous month"
+                >
+                  ‹
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth() + 1, 1))}
+                  className="text-[#7FB0BE] hover:text-white"
+                  aria-label="next month"
+                >
+                  ›
+                </button>
+              </div>
+            </div>
+            <div className="bg-[#101722] border border-white/5 rounded-xl overflow-hidden">
+              <div className="grid grid-cols-7 text-[10px] font-bold text-[#929EAD] uppercase border-b border-white/5">
+                {weekdayNames.map((w, i) => (
+                  <div key={i} className="py-2 text-center">{w}</div>
+                ))}
+              </div>
+              <div className="grid grid-cols-7">
+                {getMonthDays(currentMonth.getFullYear(), currentMonth.getMonth()).map((day) => {
+                  const dayTs = Math.floor(day.getTime() / 1000);
+                  const dayEvents = eventsOnDay(allEvents, dayTs);
+                  const isToday = day.toDateString() === new Date().toDateString();
+                  const isPast = day < new Date(new Date().setHours(0, 0, 0, 0));
+                  const isCurrentMonth = day.getMonth() === currentMonth.getMonth();
+                  return (
+                    <div
+                      key={day.getTime()}
+                      className={`aspect-square border-b border-r border-white/5 p-1 text-[10px] ${isCurrentMonth ? '' : 'text-[#4A5568]'}${isToday ? 'bg-[#D6AE63]/20' : ''}${isPast && isCurrentMonth ? 'text-[#4A5568]' : ''}`}
+                    >
+                      <div className={`flex items-center justify-between mb-1 ${isToday ? 'font-bold text-black' : 'text-white/60'}`}>
+                        <span>{formatDay(day, lang)}</span>
+                        {isToday && <span className="text-[9px]">●</span>}
+                      </div>
+                      <div className="space-y-0.5">
+                        {dayEvents.slice(0, 3).map((ev) => (
+                          <div
+                            key={ev.id}
+                            className={`text-[9px] px-1 py-0.5 rounded ${ev.isEstimated ? 'bg-[#4A4A2A]/30 text-[#D6AE63]' : 'bg-[#1A3B1A]/30 text-[#4ADE80]'}`}
+                          >
+                            {ev.name.length > 10 ? ev.name.slice(0, 10) + '…' : ev.name}
+                          </div>
+                        ))}
+                        {dayEvents.length > 3 && (
+                          <div className="text-[9px] text-[#929EAD]">+{dayEvents.length - 3}</div>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+            {allEvents.length === 0 && <p className="text-[#929EAD] text-sm py-4">{c.noEvents}</p>}
+          </div>
+        )}
+
         {view === 'weekly' && (
+          <div className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <h3 className="font-bold text-white text-lg">{c.weeklyView}</h3>
+                <p className="text-[#929EAD] text-sm">
+                  {formatDay(getWeekDays(currentWeek)[0], lang)} – {formatDay(getWeekDays(currentWeek)[6], lang)}
+                </p>
+              </div>
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={() => setCurrentWeek(new Date(currentWeek.getTime() - 7 * 86400 * 1000))}
+                  className="text-[#7FB0BE] hover:text-white"
+                  aria-label="previous week"
+                >
+                  ‹
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setCurrentWeek(new Date(currentWeek.getTime() + 7 * 86400 * 1000))}
+                  className="text-[#7FB0BE] hover:text-white"
+                  aria-label="next week"
+                >
+                  ›
+                </button>
+              </div>
+            </div>
+            <div className="bg-[#101722] border border-white/5 rounded-xl overflow-hidden">
+              <div className="grid grid-cols-7">
+                {getWeekDays(currentWeek).map((day) => {
+                  const dayTs = Math.floor(day.getTime() / 1000);
+                  const dayEvents = eventsOnDay([...ongoingEvents, ...upcomingEvents], dayTs);
+                  const isToday = day.toDateString() === new Date().toDateString();
+                  return (
+                    <div key={day.getTime()} className="border-r border-white/5 p-2">
+                      <div className={`text-[10px] font-bold text-center mb-2 ${isToday ? 'text-[#D6AE63]' : 'text-white/60'}`}>
+                        {formatDay(day, lang)}
+                        {isToday && <span className="text-[9px] ml-1">●</span>}
+                      </div>
+                      <div className="space-y-1">
+                        {dayEvents.length === 0 ? (
+                          <p className="text-[10px] text-[#4A5568] text-center">{c.noEvents}</p>
+                        ) : (
+                          dayEvents.map((ev) => (
+                            <div
+                              key={ev.id}
+                              className={`bg-[#151F2D]/40 border border-white/5 rounded-lg p-2 text-[10px] ${ev.beginTs <= now && ev.endTs > now ? 'border-[#4ADE80]/50' : ''}`}
+                            >
+                              <div className="font-bold text-white mb-0.5">{ev.name}</div>
+                              <div className={`text-[9px] ${ev.beginTs <= now && ev.endTs > now ? 'text-[#4ADE80]' : 'text-[#D6AE63]'}`}>
+                                {ev.beginTs <= now && ev.endTs > now ? c.ongoing : c.upcoming}
+                              </div>
+                              <div className="text-[#929EAD] text-[9px] mt-0.5">
+                                {formatEventTime(ev.beginTs, lang)} – {formatEventTime(ev.endTs, lang)}
+                              </div>
+                            </div>
+                          ))
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {view === 'ended' && (
           <div className="space-y-3">
-            <h3 className="font-bold text-white text-lg">{c.weeklyView}</h3>
-            {upcomingEvents.length === 0 && ongoingEvents.length === 0 ? (
+            <h3 className="font-bold text-white text-lg">{c.ended}</h3>
+            {endedEvents.length === 0 ? (
               <p className="text-[#929EAD] text-sm py-4">{c.noEvents}</p>
             ) : (
               <div className="space-y-2">
-                {[...ongoingEvents, ...upcomingEvents].map((ev) => (
+                {endedEvents.map((ev) => (
                   <div key={ev.id} className="bg-[#151F2D]/50 border border-white/5 rounded-xl p-3">
                     <div className="flex items-center justify-between mb-2">
-                      <div className="font-bold text-white">{ev.name}</div>
-                      <span className={`text-[10px] ${ev.beginTs <= now && ev.endTs > now ? 'text-[#4ADE80]' : 'text-[#D6AE63]'} bg-white/10 px-2 py-0.5 rounded`}>
-                        {ev.beginTs <= now && ev.endTs > now ? c.ongoing : c.upcoming}
-                      </span>
+                      <div className="font-bold text-white text-sm">{ev.name}</div>
+                      <span className="text-[10px] text-[#929EAD] bg-white/10 px-2 py-0.5 rounded">{c.ended}</span>
                     </div>
                     <div className="text-sm text-[#929EAD] space-y-1">
                       <div className="flex justify-between">

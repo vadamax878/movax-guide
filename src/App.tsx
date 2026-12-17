@@ -17,11 +17,8 @@ const AboutRatings = lazy(() => import('./pages/AboutRatings'));
 const SectionHub = lazy(() => import('./pages/SectionHub'));
 const State4701 = lazy(() => import('./pages/State4701'));
 const UpgradeCalculator = lazy(() => import('./pages/UpgradeCalculator'));
-const AccountProgressAnalyzer = lazy(() => import('./pages/AccountProgressAnalyzer'));
 const SmartCalendar = lazy(() => import('./pages/SmartCalendar'));
-const DevPlanner = lazy(() => import('./pages/DevPlanner'));
 const HeroUsageComparison = lazy(() => import('./pages/HeroUsageComparison'));
-const DailyAssistant = lazy(() => import('./pages/DailyAssistant'));
 const HeroComparer = lazy(() => import('./pages/HeroComparer'));
 const ExpertsIndex = lazy(() => import('./pages/ExpertsIndex'));
 const ExpertPage = lazy(() => import('./pages/ExpertPage'));
@@ -53,11 +50,8 @@ const router = createBrowserRouter([
   { path: '/about-ratings', element: <Page><AboutRatings /></Page> },
   { path: '/state-4701', element: <Page><State4701 /></Page> },
   { path: '/calculator', element: <Page><UpgradeCalculator /></Page> },
-  { path: '/account-progress-analyzer', element: <Page><AccountProgressAnalyzer /></Page> },
   { path: '/smart-calendar', element: <Page><SmartCalendar /></Page> },
-  { path: '/dev-planner', element: <Page><DevPlanner /></Page> },
   { path: '/usage-comparison', element: <Page><HeroUsageComparison /></Page> },
-  { path: '/daily-assistant', element: <Page><DailyAssistant /></Page> },
   { path: '/hero-comparer', element: <Page><HeroComparer /></Page> },
   { path: '/experts', element: <Page><ExpertsIndex /></Page> },
   { path: '/experts/:slug', element: <Page><ExpertPage /></Page> },

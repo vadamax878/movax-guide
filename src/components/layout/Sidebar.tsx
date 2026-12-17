@@ -65,24 +65,6 @@ export const NAV_GROUPS: NavGroup[] = [
     ],
   },
   {
-    key: 'resources', icon: '🎒', labelKey: 'resources', to: '/economy',
-    subs: [
-      { label: 'الموارد', labelEn: 'Resources', to: '/sections/resources' },
-      { label: 'العملات والعناصر', labelEn: 'Currencies & Items', to: '/sections/resources' },
-      { label: 'المتاجر', labelEn: 'Shops', to: '/economy' },
-      { label: 'أفضل طرق الإنفاق والتوفير', labelEn: 'Spending Tips', to: '/economy' },
-    ],
-  },
-  {
-    key: 'svs', icon: '🏆', labelKey: 'svs', to: '/sections/svs',
-    subs: [
-      { label: 'مرحلة الاستعداد وأيام التجهيز', labelEn: 'Prep & Build Days', to: '/sections/svs' },
-      { label: 'يوم المعركة', labelEn: 'Battle Day', to: '/sections/svs' },
-      { label: 'التشكيلات والنسب', labelEn: 'Formations & Ratios', to: '/sections/svs' },
-      { label: 'نصائح الهجوم والدفاع', labelEn: 'Attack & Defense Tips', to: '/sections/svs' },
-    ],
-  },
-  {
     key: 'guides', icon: '📚', labelKey: 'guides', to: '/sections/guides',
     subs: [
       { label: 'نصائح المبتدئين والمتقدمة', labelEn: 'Beginner & Advanced Tips', to: '/sections/guides' },
@@ -93,10 +75,6 @@ export const NAV_GROUPS: NavGroup[] = [
     ],
   },
   {
-    key: 'accountProgress', icon: '📊', labelKey: 'accountProgress', to: '/account-progress-analyzer',
-    subs: [],
-  },
-  {
     key: 'smartCalendar', icon: '📅', labelKey: 'smartCalendar', to: '/smart-calendar',
     subs: [],
   },
@@ -105,18 +83,6 @@ export const NAV_GROUPS: NavGroup[] = [
     subs: [
       { label: 'مقارن الأبطال', labelEn: 'Hero Comparer', to: '/hero-comparer' },
       { label: 'مقارنة الاستخدام', labelEn: 'Usage Comparison', to: '/usage-comparison' },
-    ],
-  },
-  {
-    key: 'devTools', icon: '🏗️', labelKey: 'devTools', to: '/dev-planner',
-    subs: [
-      { label: 'خطة التطوير', labelEn: 'Dev Planner', to: '/dev-planner' },
-    ],
-  },
-  {
-    key: 'eventTools', icon: '📅', labelKey: 'eventTools', to: '/daily-assistant',
-    subs: [
-      { label: 'المساعد اليومي', labelEn: 'Daily Assistant', to: '/daily-assistant' },
     ],
   },
   {
@@ -192,11 +158,6 @@ export default function Sidebar({ collapsed, mobileOpen, onCloseMobile }: Sideba
                 </>
               )}
             </button>
-            {forMobile || !collapsed ? (
-              <Link to={g.to} onClick={onCloseMobile} className="block px-3 pt-1 text-[11px] text-[#7FB0BE] hover:text-[#9CC7D2]">
-                {t('viewAll')}
-              </Link>
-            ) : null}
             {showSubs && (
               <ul className="mt-1 mb-2 space-y-0.5 ps-4 border-s border-white/10 ms-5">
                 {g.subs.map((s) => (

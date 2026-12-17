@@ -29,8 +29,6 @@ const SECTION_TOPICS: Array<{ to: string; ar: string; en: string }> = [
   { to: '/sections/research', ar: 'الأبحاث والتقنيات', en: 'Research & Technologies' },
   { to: '/sections/troops', ar: 'الجيش — الأنواع والمستويات', en: 'Army — Types & Levels' },
   { to: '/sections/chief', ar: 'الحاكم والعتاد والتمائم', en: 'Chief, Gear & Charms' },
-  { to: '/sections/resources', ar: 'الموارد والعملات والعناصر', en: 'Resources, Currencies & Items' },
-  { to: '/sections/svs', ar: 'حرب الولايات SVS', en: 'SVS — State vs State' },
   { to: '/sections/guides', ar: 'الأدلة والنصائح الشائعة', en: 'Guides & Common Tips' },
   { to: '/state-4701', ar: 'مركز المقاطعة 4701', en: 'State 4701 Center' },
   { to: '/calculator', ar: 'حاسبة التطوير', en: 'Upgrade Calculator' },
@@ -85,7 +83,7 @@ export default function Topbar({ collapsed, onToggleSidebar, onOpenMobile }: Top
     const sections: R[] = libData ? [
       ...sec(libData.PETS_LIB, '/sections/pets', t('pets')),
       ...sec(libData.BUILDINGS_LIB, '/sections/buildings', lang === 'ar' ? 'المباني' : 'Buildings'),
-      ...sec(libData.ITEMS_LIB, '/sections/resources', t('resources')),
+      ...sec(libData.ITEMS_LIB, '/economy', t('resources')),
       ...sec(libData.RESEARCH_LIB, '/sections/research', lang === 'ar' ? 'الأبحاث' : 'Research'),
       ...sec(libData.TROOPS_LIB, '/sections/troops', t('army')),
       ...slots,

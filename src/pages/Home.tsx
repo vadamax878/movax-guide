@@ -10,7 +10,6 @@ const SHORTCUTS = [
   { to: '/calculator', ar: 'حاسبة التطوير', en: 'Upgrade Calculator', icon: '🧮' },
   { to: '/heroes', ar: 'قائمة الأبطال', en: 'Heroes', icon: '🦸' },
   { to: '/generations', ar: 'الأجيال 1–19', en: 'Generations 1–19', icon: '🏰' },
-  { to: '/sections/svs', ar: 'حرب الولايات SVS', en: 'SVS Wars', icon: '🏆' },
   { to: '/sections/formations', ar: 'التشكيلات والحشود', en: 'Formations', icon: '⚔️' },
   { to: '/sections/guides', ar: 'الأدلة والنصائح', en: 'Guides & Tips', icon: '📚' },
 ];

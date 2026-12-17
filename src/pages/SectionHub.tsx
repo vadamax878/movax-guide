@@ -3,14 +3,14 @@ import { useState } from 'react';
 import Layout from '../components/layout/Layout';
 import HeroCard from '../components/heroes/HeroCard';
 import GameImage from '../components/ui/GameImage';
-import { HERO_PORTRAITS, EVENT_IMAGES, PET_IMAGES, BUILDING_IMAGES, ITEM_IMAGES, CHIEF_GEAR_BY_SLOT_RARITY, HERO_GEAR_IMAGES } from '../data/imageMap';
+import { HERO_PORTRAITS, EVENT_IMAGES, PET_IMAGES, BUILDING_IMAGES, CHIEF_GEAR_BY_SLOT_RARITY, HERO_GEAR_IMAGES } from '../data/imageMap';
 import { HEROES } from '../data/heroes';
 import { EVENTS } from '../data/events';
 import { COMBAT_PLANS } from '../data/combatPlans';
 import { GENERATIONS } from '../data/generations';
 import {
   EVENT_LIB, PETS_LIB, TROOPS_LIB, BUILDINGS_LIB, RESEARCH_LIB,
-  EXPERTS_LIB, CHIEF_GEAR_SLOTS, CHARM_SLOTS, HERO_GEAR_SLOTS, ITEMS_LIB,
+  EXPERTS_LIB, CHIEF_GEAR_SLOTS, CHARM_SLOTS, HERO_GEAR_SLOTS,
 } from '../data/sections';
 import { BATTLE_TYPES, TROOP_CLASSES, RARITIES } from '../constants';
 import { useLang } from '../i18n';
@@ -33,7 +33,6 @@ const TITLES: Record<string, { ar: string; en: string }> = {
   troops: { ar: 'الجيش — الأنواع والمستويات', en: 'Army — Types & Levels' },
   chief: { ar: 'الحاكم والعتاد والتمائم', en: 'Chief, Gear & Charms' },
   experts: { ar: 'الخبراء', en: 'Experts' },
-  resources: { ar: 'الموارد والعملات والعناصر', en: 'Resources, Currencies & Items' },
   svs: { ar: 'حرب الولايات SVS', en: 'SVS — State vs State' },
   guides: { ar: 'الأدلة والنصائح الشائعة', en: 'Guides & Common Tips' },
 };
@@ -391,15 +390,98 @@ export default function SectionHub() {
 
     case 'events-alliance':
     case 'events-solo':
-    case 'events-seasonal':
-    case 'events-svs': {
-      const want = topic === 'events-alliance' ? 'alliance' : topic === 'events-solo' ? 'solo' : topic === 'events-seasonal' ? 'holiday' : null;
-      const slugs = topic === 'events-svs'
-        ? EVENTS.filter((e) => e.slug === 'state-of-power' || /svs|state of power/i.test(e.name)).map((e) => e.slug)
-        : Object.entries(EVENT_LIB).filter(([, v]) => v.category === want).map(([k]) => k);
+    case 'events-seasonal': {
+      const want = topic === 'events-alliance' ? 'alliance' : topic === 'events-solo' ? 'solo' : 'holiday';
+      const slugs = Object.entries(EVENT_LIB).filter(([, v]) => v.category === want).map(([k]) => k);
       return (
         <Shell topic={topic} note={libNote}>
           <EventList slugs={slugs} />
+        </Shell>
+      );
+    }
+
+    case 'events-svs': {
+      const ev = EVENTS.find((e) => e.slug === 'state-of-power');
+      const svsTips = ev?.tipsAr ?? [];
+      return (
+        <Shell topic={topic} note={libNote}>
+          {ev && (
+            <div className={`${cardCls} mb-6`}>
+              <GameImage src={EVENT_IMAGES[ev.slug]} alt={ev.name} className="w-full h-40 object-cover rounded-xl mb-4" />
+              <Link to={`/events/${ev.slug}`} className="font-heading font-bold text-xl text-white hover:text-[#9CC7D2]">{ev.nameAr}</Link>
+              <p className="text-xs text-[#929EAD]" dir="ltr">{ev.name}</p>
+              <p className="mt-3 text-sm leading-7 text-[#B9C4D1]">{ev.descriptionAr}</p>
+              <p className="mt-2 text-sm leading-7 text-[#B9C4D1]">{ev.strategyAr}</p>
+              {EVENT_LIB[ev.slug]?.schedule && <p className="mt-3 text-[12px] text-[#68788c]" dir="ltr">Schedule (source): {EVENT_LIB[ev.slug].schedule}</p>}
+            </div>
+          )}
+          <div className="mb-6">
+            <h2 className="font-heading font-bold text-xl text-white mb-4">{ar ? 'محتوى حرب الولايات SVS — ضمن الفعاليات والأحداث' : 'SVS State vs State Content — Within Events & Events'}</h2>
+            <div className="space-y-5">
+              <div className={`${cardCls} p-5`}>
+                <h3 className="font-bold text-white text-lg mb-2">{ar ? '1. التحضير لحرب الولايات' : '1. SVS Preparation'}</h3>
+                <p className="text-[#B9C4D1] text-sm leading-6">{svsTips.find(t => t.includes('المرحلة الأولى') || t.includes('التجهيز')) || svsTips[1] || ar ? 'مرحلة التجهيز تستمر 5 أيام. كل يوم له مهام محددة تجمع نقاط من خلال البناء والأبحاث وتدريب القوات وتطوير الأبطال.' : 'Preparation phase lasts 5 days. Each day has specific tasks gathering points through building, research, troop training, and hero development.'}</p>
+                <ul className="mt-3 space-y-1 text-[13px] leading-6 text-[#B9C4D1] list-disc ps-5">
+                  <li>{svsTips.find(t => t.includes('اليوم 1') || t.includes('بناء المدينة')) || ar ? 'اليوم 1: بناء المدينة وتطوير المباني.' : 'Day 1: City building and development.'}</li>
+                  <li>{svsTips.find(t => t.includes('اليوم 2') || t.includes('البحث')) || ar ? 'اليوم 2: الأبحاث والمهارات الأساسية.' : 'Day 2: Research and basic skills.'}</li>
+                  <li>{svsTips.find(t => t.includes('اليوم 3') || t.includes('قتل الوحوش')) || ar ? 'اليوم 3: قتل الوحوش على الخريطة.' : 'Day 3: Monster hunting on the map.'}</li>
+                  <li>{svsTips.find(t => t.includes('اليوم 4') || t.includes('تطوير الأبطال')) || ar ? 'اليوم 4: تطوير الأبطال والمعدات.' : 'Day 4: Hero and gear development.'}</li>
+                  <li>{svsTips.find(t => t.includes('اليوم 5') || t.includes('تعزيز القوة')) || ar ? 'اليوم 5: تعزيز القوة الإجمالية للحساب.' : 'Day 5: Overall power boosting.'}</li>
+                </ul>
+              </div>
+              <div className={`${cardCls} p-5`}>
+                <h3 className="font-bold text-white text-lg mb-2">{ar ? '2. أيام تجهيز النقاط' : '2. Point Build Days'}</h3>
+                <p className="text-[#B9C4D1] text-sm leading-6">{svsTips.find(t => t.includes('أكبر عدد من النقاط')) || svsTips[2] || 'هدف مرحلة التجهيز هو جمع أكبر عدد من النقاط لكسب المرحلة والدخول إلى المعركة بأفضلية.'}</p>
+                <ul className="mt-3 space-y-1 text-[13px] leading-6 text-[#B9C4D1] list-disc ps-5">
+                  <li>{ar ? 'احفظ بلورات النار، التسريعات، شظايا الأبطال، ميثريل، وعلامات الخبير لمدة 2-3 أسابيع قبل الحدث.' : 'Save Fire Crystals, speedups, hero shards, Mithril, and Expert badges for 2-3 weeks before the event.'}</li>
+                  <li>{ar ? 'الشظايا تسجل فقط في اليوم الذي تسجل فيه. استخدم كل عنصر في اليوم الصحيح.' : 'Shards only count on the day you use them. Use each item on the correct day.'}</li>
+                  <li>{ar ? 'لا تنفق كل مواردك في اليوم 1 أو اليوم 2. قسّم مخزونك عبر كامل الحدث.' : 'Do not spend all resources on day 1 or 2. Split your stockpile across the entire event.'}</li>
+                </ul>
+              </div>
+              <div className={`${cardCls} p-5`}>
+                <h3 className="font-bold text-white text-lg mb-2">{ar ? '3. يوم الحرب' : '3. Battle Day'}</h3>
+                <p className="text-[#B9C4D1] text-sm leading-6">{svsTips.find(t => t.includes('مرحلة المعركة') || t.includes('حرب القلعة')) || svsTips[5] || ar ? 'في مرحلة المعركة، المواجهة الفعلية بين الولايتين على قلعة نار الشمس. كل ولاية تحاول السيطرة على القلعة والاحتفاظ بها.' : 'In the battle phase, the actual confrontation between the two states over the Sunfire Castle. Each state tries to control and hold the castle.'}</p>
+                <ul className="mt-3 space-y-1 text-[13px] leading-6 text-[#B9C4D1] list-disc ps-5">
+                  <li>{ar ? 'في مرحلة المعركة، تحصل على 3 Teleports مجانية للعبور إلى دولة العدو.' : 'During battle phase, you get 3 free Teleports to cross to the enemy state.'}</li>
+                  <li>{ar ? 'الهجوم ينزع درعك ولا يمكنك إعادة تفعيله لمدة 30 دقيقة. حافظ على درعك عندما لا تكون مهاجمًا.' : 'Attacking removes your shield and you cannot reactivate it for 30 minutes. Keep your shield when not attacking.'}</li>
+                  <li>{ar ? 'معركة القلعة: تحالف واحد يسيطر على القلعة لمدة 2.5 ساعة متواصلة، أو أطول فترة إجمالية.' : 'Castle Battle: One alliance controls the castle for 2.5 continuous hours, or the longest total time.'}</li>
+                  <li>{ar ? 'رتب الهجمات الجماعية بحيث تصل الراليات بفارق ثانية أو ثانيتين.' : 'Organize group attacks so rallies arrive within a second or two of each other.'}</li>
+                  <li>{ar ? 'مرحلة التعافي الميداني بعد المعركة تستعيد ما يصل إلى 90% من القوات المفقودة.' : 'Post-battle field recovery restores up to 90% of lost troops.'}</li>
+                </ul>
+              </div>
+              <div className={`${cardCls} p-5`}>
+                <h3 className="font-bold text-white text-lg mb-2">{ar ? '4. نصائح التطوير وتوفير الموارد' : '4. Development Tips & Resource Saving'}</h3>
+                <p className="text-[#B9C4D1] text-sm leading-6">{svsTips.find(t => t.includes('المطلوب مننا') || t.includes('مواردنا')) || svsTips[4] || ar ? 'جهز مواردك وتسريعاتك من بدري، والالتزام بتعليمات قادة الولاية والتحالف، والمشاركة في التجهيز كل واحد حسب قدرته.' : 'Prepare your resources and speedups early, follow state and alliance instructions, and participate in preparation according to your ability.'}</p>
+                <ul className="mt-3 space-y-1 text-[13px] leading-6 text-[#B9C4D1] list-disc ps-5">
+                  <li>{ar ? 'احفظ بلورات النار، الم speedups، شظايا الأبطال، ميثريل، وعلامات الخبير لمدة 2-3 أسابيع قبل الحدث.' : 'Save Fire Crystals, speedups, hero shards, Mithril, and Expert badges 2-3 weeks before the event.'}</li>
+                  <li>{ar ? 'اللاعب المجاني يجب أن يركز على بلوغ milestone كل يوم وليس على المنافسة على الترتيب.' : 'F2P players should focus on reaching daily milestones rather than competing for ranking.'}</li>
+                  <li>{ar ? 'أرسل جهود التجميع قبل اليوم 7 بحيث تعود بعد إعادة التعجيل وتحسب نقاطًا.' : 'Send gathering efforts before day 7 so they return after speedup and count points.'}</li>
+                </ul>
+              </div>
+              <div className={`${cardCls} p-5`}>
+                <h3 className="font-bold text-white text-lg mb-2">{ar ? '5. تكتيكات الحرب والتشكيلات' : '5. War Tactics & Formations'}</h3>
+                <p className="text-[#B9C4D1] text-sm leading-6">{svsTips.find(t => t.includes('التشكيلات') || t.includes('توزيع الأدوار')) || svsTips[6] || ar ? 'وقت الحرب: نلتزم بالتشكيلات وتوزيع الأدوار، وممنوع الاجتهاد الفردي والهجمات العشوائية.' : 'During war: commit to formations and role distribution, no individual improvisation or random attacks.'}</p>
+                <ul className="mt-3 space-y-1 text-[13px] leading-6 text-[#B9C4D1] list-disc ps-5">
+                  <li>{ar ? 'وقت الحرب: التزم بالتشكيلات وتوزيع الأدوار، ممنوع الاجتهاد الفردي والهجمات العشوائية.' : 'During war: commit to formations and role distribution, no individual improvisation or random attacks.'}</li>
+                  <li>{ar ? 'SVS مش منافسة لاعب ضد لاعب، دي ولاية كاملة بتلعب كفريق واحد. كل نقطة وكل مشاركة بتفرق!' : 'SVS is not player vs player, it is the whole state playing as a team. Every point and every participation counts!'}</li>
+                  <li>{ar ? 'SVS هي حرب ومنافسة بين ولايتنا وولاية تانية، وبتتكون من مرحلتين أساسيتين.' : 'SVS is a war and competition between our state and another state, consisting of two main phases.'}</li>
+                </ul>
+              </div>
+              <div className={`${cardCls} p-5`}>
+                <h3 className="font-bold text-white text-lg mb-2">{ar ? '6. معلومات الحشود والدفاع' : '6. Rally & Defense Information'}</h3>
+                <p className="text-[#B9C4D1] text-sm leading-6">{ar ? 'معلومات عن الحشود، الدفاع، والاستراتيجية الجماعية في حرب الولايات.' : 'Information about rallies, defense, and collective strategy in State vs State war.'}</p>
+                <ul className="mt-3 space-y-1 text-[13px] leading-6 text-[#B9C4D1] list-disc ps-5">
+                  <li>{ar ? 'نلتزم بالتشكيلات وتوزيع الأدوار، وممنوع الاجتهاد الفردي والهجمات العشوائية.' : 'Commit to formations and role distribution, no individual improvisation or random attacks.'}</li>
+                  <li>{ar ? 'رتب الهجمات الجماعية بحيث تصل الراليات بفارق ثانية أو ثانيتين.' : 'Organize group attacks so rallies arrive within a second or two of each other.'}</li>
+                  <li>{ar ? 'كل نقطة وكل مشاركة بتفرق!' : 'Every point and every participation counts!'}</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div className="mt-6 flex flex-wrap gap-3 text-sm">
+            <Link to="/sections/formations" className="text-[#7FB0BE] hover:underline">{ar ? 'خطط التشكيلات ←' : 'Formation plans ←'}</Link>
+            <Link to="/events/state-of-power" className="text-[#7FB0BE] hover:underline">{ar ? 'تفاصيل حدث مقاطعة القوة ←' : 'State of Power event details ←'}</Link>
+          </div>
         </Shell>
       );
     }
@@ -601,71 +683,15 @@ export default function SectionHub() {
       </Shell>
     );
 
-    case 'resources': {
-      const filtered = ITEMS_LIB.filter((it) => matchesFilter(filter, it.name, it.arName));
-      const groups = filtered.reduce<Record<string, typeof ITEMS_LIB[number][]>>((acc, it) => {
-        const k = it.category ?? '—';
-        (acc[k] ??= []).push(it);
-        return acc;
-      }, {});
-      return (
-        <Shell topic={topic} note={libNote}>
-          <FilterInput value={filter} onChange={setFilter} ar={ar} />
-          {filtered.length === 0 && <p className="text-[#929EAD] text-sm">{ar ? 'لا نتائج مطابقة للفلتر.' : 'No results match the filter.'}</p>}
-          {Object.entries(groups).map(([cat, items]) => (
-            <details key={cat} className={`${cardCls} mb-3`}>
-              <summary className="cursor-pointer font-bold text-white">{ar ? categoryLabel(cat, true) : dirLtr(cat)} <span className="text-[#929EAD] text-xs">({items.length})</span></summary>
-              <ul className="mt-3 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-1.5 text-[13px] text-[#B9C4D1]">
-                {items.slice(0, 60).map((it) => (
-                  <li key={it.id} className="text-start">
-                    <GameImage src={ITEM_IMAGES[it.id]} alt="" className="inline-block w-6 h-6 object-contain align-middle me-1.5" />
-                    {ar ? (it.arName ?? it.name) : it.name}
-                    {ar && it.arName && <span className="block text-[11px] text-[#68788c]" dir="ltr">{it.name}</span>}
-                  </li>
-                ))}
-              </ul>
-              {items.length > 60 && <p className="mt-2 text-[11px] text-[#68788c]">{ar ? `+${items.length - 60} عنصر آخر — استخدم الفلتر لتضييق النتائج` : `+${items.length - 60} more items — use the filter to narrow down`}</p>}
-            </details>
-          ))}
-          <p className="mt-4 text-sm"><Link to="/economy" className="text-[#7FB0BE] hover:underline">{ar ? 'استراتيجيات الاقتصاد والإنفاق ←' : 'Economy & spending strategies ←'}</Link></p>
-        </Shell>
-      );
-    }
-
     case 'svs': {
-      const ev = EVENTS.find((e) => e.slug === 'state-of-power');
-      const plans = COMBAT_PLANS.filter((p) => /svs|state/i.test(p.name + p.description + p.descriptionAr));
       return (
         <Shell topic={topic} note={libNote}>
-          {ev && (
-            <div className={`${cardCls} mb-6`}>
-              <GameImage src={EVENT_IMAGES[ev.slug]} alt={ev.name} className="w-full h-40 object-cover rounded-xl mb-4" />
-              <Link to={`/events/${ev.slug}`} className="font-heading font-bold text-xl text-white hover:text-[#9CC7D2]">{ev.nameAr}</Link>
-              <p className="text-xs text-[#929EAD]" dir="ltr">{ev.name}</p>
-              <p className="mt-3 text-sm leading-7 text-[#B9C4D1]">{ev.descriptionAr}</p>
-              <p className="mt-2 text-sm leading-7 text-[#B9C4D1]">{ev.strategyAr}</p>
-              {EVENT_LIB[ev.slug]?.schedule && <p className="mt-3 text-[12px] text-[#68788c]" dir="ltr">Schedule (source): {EVENT_LIB[ev.slug].schedule}</p>}
-              {ev.tipsAr.length > 0 && (
-                <ul className="mt-3 list-disc ps-5 space-y-1 text-[13px] leading-6 text-[#B9C4D1]">
-                  {ev.tipsAr.slice(0, 5).map((tip, i) => <li key={i}>{tip}</li>)}
-                </ul>
-              )}
-            </div>
-          )}
-          {plans.length > 0 && (
-            <div className="grid md:grid-cols-2 gap-4">
-              {plans.map((p) => (
-                <div key={p.slug} className={cardCls}>
-                  <h3 className="font-bold text-white">{p.nameAr}</h3>
-                  <p className="mt-2 text-[13px] leading-6 text-[#B9C4D1]">{p.descriptionAr}</p>
-                  <TroopMixBar mix={p.troopMix} />
-                </div>
-              ))}
-            </div>
-          )}
-          <div className="mt-6 flex flex-wrap gap-3 text-sm">
-            <Link to="/sections/formations" className="text-[#7FB0BE] hover:underline">{ar ? 'خطط التشكيلات ←' : 'Formation plans ←'}</Link>
-            <Link to="/sections/events-svs" className="text-[#7FB0BE] hover:underline">{ar ? 'فعاليات SVS ←' : 'SVS events ←'}</Link>
+          <div className={`${cardCls} p-6 text-center`}>
+            <h2 className="font-heading font-bold text-xl text-white mb-4">{ar ? 'حرب الولايات SVS' : 'SVS State vs State'}</h2>
+            <p className="text-[#B9C4D1] text-sm mb-6">{ar ? 'نُقل محتوى حرب الولايات إلى قسم الفعاليات والأحداث. انقر أدناه للانتقال إلى الصفحة.' : 'SVS content has been moved to the Events & Events section. Click below to go to the page.'}</p>
+            <Link to="/sections/events-svs" className="px-6 py-3 bg-[#D6AE63] text-black font-bold rounded-xl hover:bg-[#EAD9A8] transition-colors">
+              {ar ? 'الذهاب إلى فعاليات SVS' : 'Go to SVS Events'}
+            </Link>
           </div>
         </Shell>
       );
