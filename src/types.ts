@@ -20,6 +20,24 @@ export interface Skill {
   description: string;
   descriptionAr: string;
   type: 'active' | 'passive' | 'expedition';
+  levelValues?: string[];
+  unlockCondition?: string;
+  category?: 'exploration' | 'mission' | 'talent' | 'exclusive-gear';
+  role?: 'attack' | 'defense' | 'support' | 'control' | 'heal' | 'other';
+  practicalImportance?: string;
+  source?: string;
+  lastVerified?: string;
+  verificationStatus?: 'verified' | 'estimated' | 'missing';
+}
+
+export interface ExclusiveGearLevel {
+  level: number;
+  effects: string[];
+  effectsAr: string[];
+  stats: Record<string, number>;
+  source?: string;
+  lastVerified?: string;
+  verificationStatus?: 'verified' | 'estimated' | 'missing';
 }
 
 export interface ExclusiveGear {
@@ -28,6 +46,12 @@ export interface ExclusiveGear {
   description: string;
   descriptionAr: string;
   worth: string; // e.g. "ضروري", "اختياري", "فقط مع فائض الموارد"
+  image?: string;
+  levels?: ExclusiveGearLevel[];
+  unlockLevels?: Record<string, number>;
+  source?: string;
+  lastVerified?: string;
+  verificationStatus?: 'verified' | 'estimated' | 'missing';
 }
 
 export interface RatingEntry {
@@ -36,6 +60,10 @@ export interface RatingEntry {
   luckLevel?: 'solid' | 'faded';
   worthBuilding?: boolean;
   usefulUntilGen?: number;
+  source?: string;
+  isEstimated?: boolean;
+  explanation?: string;
+  explanationAr?: string;
 }
 
 export interface Hero {
@@ -43,6 +71,7 @@ export interface Hero {
   slug: string;
   name: string; // English
   nameAr: string; // Arabic
+  nameVerification?: NameVerification; // حالة التحقق من الاسم العربي
   generation: GenerationNumber;
   troopClass: TroopClass;
   rarity: Rarity;
@@ -55,6 +84,11 @@ export interface Hero {
   bestMarches?: string[]; // best 3-hero marches descriptions
   troopMix?: { infantry: number; lancer: number; marksman: number }; // %
   economicTips?: { priority: string; march: string }; // نصائح أبطال الاقتصاد والجمع
+  formations?: MarchFormation[];
+  investment?: HeroInvestment;
+  standsOut?: HeroStandout;
+  notes?: string;
+  notesAr?: string;
 }
 
 export interface Generation {
@@ -105,6 +139,68 @@ export interface Constants {
   troopClasses: Record<TroopClass, { label: string; labelAr: string }>;
   rarities: Record<Rarity, { label: string; labelAr: string; color: string }>;
   generationDays: Record<number, number | string>;
+}
+
+export interface NameVerification {
+  nameEn: string;
+  nameAr: string;
+  nameArCommunity?: string; // الاسم العربي المتداول في مجتمع اللعبة
+  nameArConfirmed?: string; // الاسم المثبت من اللعبة أو مصدر عربي موثوق
+  status: 'confirmed' | 'community' | 'phonetic' | 'unverified';
+  source?: string;
+  lastVerified?: string;
+}
+
+export interface MarchFormation {
+  leader: string;
+  members: string[];
+  troopMix: { infantry: number; lancer: number; marksman: number };
+  troopMixSource?: 'documented' | 'estimated';
+  description: string;
+  descriptionAr: string;
+  battleType: BattleType;
+  score?: number; // اختياري
+  source?: string;
+  reason?: string;
+  reasonAr?: string;
+  verificationStatus?: 'verified' | 'estimated' | 'missing';
+  f2pFriendly: boolean;
+  gearDependent: boolean;
+  starDependent: boolean;
+}
+
+export interface HeroInvestment {
+  worthGetting: boolean;
+  worthStars: boolean;
+  worthShards: boolean;
+  worthGear: boolean;
+  f2pFriendly: boolean;
+  minInvestment: string;
+  timeline: 'long-term' | 'temporary';
+  explanation: string;
+  explanationAr: string;
+  source?: string;
+  lastVerified?: string;
+  verificationStatus?: 'verified' | 'estimated' | 'missing';
+}
+
+export interface HeroStandout {
+  strongestPoint: string;
+  strongestPointAr: string;
+  keySkill: string;
+  keySkillAr: string;
+  excelsIn: BattleType[];
+  notWorthInvesting: string[];
+  comparisonWith: string;
+  comparisonWithAr: string;
+  goodToDevelopWhen: string;
+  goodToDevelopWhenAr: string;
+  replaceWhen: string;
+  replaceWhenAr: string;
+  valueAfterNewGen: boolean;
+  source?: string;
+  lastVerified?: string;
+  verificationStatus?: 'verified' | 'estimated' | 'missing';
 }
 
 export type ExpertSpecialty =
