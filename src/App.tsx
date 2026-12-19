@@ -18,7 +18,6 @@ const SectionHub = lazy(() => import('./pages/SectionHub'));
 const State4701 = lazy(() => import('./pages/State4701'));
 const UpgradeCalculator = lazy(() => import('./pages/UpgradeCalculator'));
 const SmartCalendar = lazy(() => import('./pages/SmartCalendar'));
-const HeroUsageComparison = lazy(() => import('./pages/HeroUsageComparison'));
 const HeroComparer = lazy(() => import('./pages/HeroComparer'));
 const ExpertsIndex = lazy(() => import('./pages/ExpertsIndex'));
 const ExpertPage = lazy(() => import('./pages/ExpertPage'));
@@ -52,7 +51,6 @@ const router = createBrowserRouter([
   { path: '/state-4701', element: <Page><State4701 /></Page> },
   { path: '/calculator', element: <Page><UpgradeCalculator /></Page> },
   { path: '/smart-calendar', element: <Page><SmartCalendar /></Page> },
-  { path: '/usage-comparison', element: <Page><HeroUsageComparison /></Page> },
   { path: '/hero-comparer', element: <Page><HeroComparer /></Page> },
   { path: '/experts', element: <Page><ExpertsIndex /></Page> },
   { path: '/experts/:slug', element: <Page><ExpertPage /></Page> },

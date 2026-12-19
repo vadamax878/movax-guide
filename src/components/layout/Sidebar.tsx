@@ -13,12 +13,8 @@ export const NAV_GROUPS: NavGroup[] = [
     subs: [
       { label: 'جميع الأبطال', labelEn: 'All Heroes', to: '/heroes' },
       { label: 'الأجيال', labelEn: 'Generations', to: '/generations' },
-      { label: 'مهارات الأبطال', labelEn: 'Hero Skills', to: '/sections/hero-skills' },
-      { label: 'إحصائيات الأبطال', labelEn: 'Hero Stats', to: '/sections/hero-stats' },
-      { label: 'استخدامات الأبطال', labelEn: 'Hero Uses', to: '/sections/hero-uses' },
       { label: 'أفضل التشكيلات', labelEn: 'Best Formations', to: '/sections/formations' },
       { label: 'مقارن الأبطال', labelEn: 'Hero Comparer', to: '/hero-comparer' },
-      { label: 'مقارنة الاستخدام', labelEn: 'Usage Comparison', to: '/usage-comparison' },
     ],
   },
   {

@@ -14,9 +14,6 @@ const COMMUNITY_SLOT_AR: Record<string, string> = {
 };
 
 const SECTION_TOPICS: Array<{ to: string; ar: string; en: string }> = [
-  { to: '/sections/hero-skills', ar: 'مهارات الأبطال', en: 'Hero Skills' },
-  { to: '/sections/hero-stats', ar: 'إحصائيات الأبطال', en: 'Hero Stats' },
-  { to: '/sections/hero-uses', ar: 'استخدامات الأبطال', en: 'Hero Uses' },
   { to: '/sections/formations', ar: 'التشكيلات والحشود', en: 'Formations & Rallies' },
   { to: '/sections/events-alliance', ar: 'فعاليات التحالف', en: 'Alliance Events' },
   { to: '/sections/events-solo', ar: 'الفعاليات الفردية', en: 'Solo Events' },

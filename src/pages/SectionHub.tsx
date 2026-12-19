@@ -1,9 +1,8 @@
 import { Link, useParams, Navigate } from 'react-router-dom';
 import { useState } from 'react';
 import Layout from '../components/layout/Layout';
-import HeroCard from '../components/heroes/HeroCard';
 import GameImage from '../components/ui/GameImage';
-import { HERO_PORTRAITS, EVENT_IMAGES, PET_IMAGES, BUILDING_IMAGES } from '../data/imageMap';
+import { EVENT_IMAGES, PET_IMAGES, BUILDING_IMAGES } from '../data/imageMap';
 import { HEROES } from '../data/heroes';
 import { EVENTS } from '../data/events';
 import { COMBAT_PLANS } from '../data/combatPlans';
@@ -12,14 +11,11 @@ import {
   EVENT_LIB, PETS_LIB, TROOPS_LIB, BUILDINGS_LIB, RESEARCH_LIB,
   EXPERTS_LIB,
 } from '../data/sections';
-import { BATTLE_TYPES, TROOP_CLASSES, RARITIES } from '../constants';
+import { BATTLE_TYPES, TROOP_CLASSES } from '../constants';
 import { useLang } from '../i18n';
 import type { ReactNode } from 'react';
 
 const TITLES: Record<string, { ar: string; en: string }> = {
-  'hero-skills': { ar: 'مهارات الأبطال', en: 'Hero Skills' },
-  'hero-stats': { ar: 'إحصائيات الأبطال', en: 'Hero Stats' },
-  'hero-uses': { ar: 'استخدامات الأبطال', en: 'Hero Uses' },
   formations: { ar: 'التشكيلات والحشود', en: 'Formations & Rallies' },
   'events-alliance': { ar: 'فعاليات التحالف', en: 'Alliance Events' },
   'events-solo': { ar: 'الفعاليات الفردية', en: 'Solo Events' },
@@ -63,24 +59,6 @@ const COST_AR: Record<string, string> = { meat: 'لحم', wood: 'خشب', coal: 
 // Practical intro per section: `doc` = what the documented data on this page is;
 // `tips` = community strategy guidance (labelled as such in the UI, never as facts).
 const INTROS: Record<string, { docAr: string; docEn: string; tipsAr: string[]; tipsEn: string[] }> = {
-  'hero-skills': {
-    docAr: 'مهارات كل بطل مقسمة إلى ثلاث مجموعات: الاستكشاف (تُستخدم في طور الاستكشاف)، البعثة/المسيرة (تُستخدم عند إرسال المسيرات)، والموهبة. الاسم الإنجليزي يظهر بجوار العربي حتى يمكنك مطابقة المهارة داخل اللعبة.',
-    docEn: 'Each hero\'s skills split into Exploration, Expedition/March and Talent groups. The English name sits next to the Arabic one so you can match the skill in-game.',
-    tipsAr: ['اقرأ وصف كل مهارة قبل التطوير: المهارة النشطة تغيّر نتيجة المعركة مباشرة، والسلبية تعمل باستمرار.', 'رتّب أولوية تطوير المهارات حسب دور البطل (هجوم جماعي، حامية، استكشاف) لا حسب الاسم.'],
-    tipsEn: ['Read every skill description before upgrading: active skills change battles directly, passive ones work continuously.', 'Prioritize skills by the hero\'s role (rally, garrison, exploration), not by name.'],
-  },
-  'hero-stats': {
-    docAr: 'جدول موثّق بالجيل والندرة وفئة القوات وعدد المهارات وضرر الاستكشاف كما في بيانات الموقع. الإحصائيات القتالية الكاملة لكل بطل تجدها في صفحته الخاصة.',
-    docEn: 'Documented table: generation, rarity, troop class, skill count and exploration damage from site data. Full combat stats live on each hero\'s own page.',
-    tipsAr: ['قارن الأبطال داخل نفس الجيل وفئة القوات — المقارنة عبر الأجيال مضلّلة لأن الأحدث أقوى عادة.'],
-    tipsEn: ['Compare heroes within the same generation and troop class — cross-generation comparisons mislead because newer heroes are usually stronger.'],
-  },
-  'hero-uses': {
-    docAr: 'الأبطال مجمّعون حسب فئة القوات (مشاة، رماح، رماة). افتح بطاقة أي بطل لترى مهاراته وتقييمه وأفضل مسيراته.',
-    docEn: 'Heroes grouped by troop class (infantry, lancer, marksman). Open any hero card for skills, ratings and best marches.',
-    tipsAr: ['ابنِ نواة متوازنة: بطل مشاة قوي في المقدمة، وضرر رماح/رماة خلفه.', 'أبطال الاقتصاد (جمع الخشب والحديد واللحم والفحم والطاقة) وظيفتهم خارج المعارك — لا تهدر تطويرهم القتالي.'],
-    tipsEn: ['Build a balanced core: a strong infantry frontline with lancer/marksman damage behind it.', 'Economic heroes (wood, iron, meat, coal, energy gathering) serve outside battles — don\'t waste combat upgrades on them.'],
-  },
   formations: {
     docAr: 'خطط قتال مجمّعة من بيانات الموقع مع نسبة المشاة/الرماح/الرماة والأبطال الموصى بهم لكل خطة.',
     docEn: 'Combat plans grouped from site data, each with its infantry/lancer/marksman ratio and recommended heroes.',
@@ -299,75 +277,6 @@ export default function SectionHub() {
   }
 
   switch (topic) {
-    case 'hero-skills': return (
-      <Shell topic={topic} note={ar ? 'المهارات كما هي في بيانات الموقع الحالية (عربي/إنجليزي).' : 'Skills from current site data.'}>
-        <div className="grid md:grid-cols-2 gap-4">
-          {HEROES.map((h) => (
-            <div key={h.slug} className={cardCls}>
-              <div className="flex items-center gap-3">
-                <GameImage src={HERO_PORTRAITS[h.slug]} alt={h.name} className="w-12 h-12 shrink-0 rounded-lg object-cover object-top bg-white/5" />
-                <div>
-                  <Link to={`/heroes/${h.slug}`} className="font-bold text-white hover:text-[#9CC7D2]">{ar ? h.nameAr : h.name}</Link>
-                  <span className="block text-xs text-[#929EAD]" dir="ltr">{h.name} · Gen {h.generation}</span>
-                </div>
-              </div>
-              <ul className="mt-3 space-y-2">
-                {h.skills.map((s) => (
-                  <li key={s.name} className="text-[13px] text-[#B9C4D1]">
-                    <span className="text-white/90 font-medium">{ar ? s.nameAr : s.name}</span>{' '}
-                    <span className="text-[#68788c]" dir="ltr">({s.name})</span>{' '}
-                    <span className={chipCls}>{s.type === 'active' ? (ar ? 'نشطة' : 'Active') : s.type === 'passive' ? (ar ? 'سلبية' : 'Passive') : (ar ? 'بعثة' : 'Expedition')}</span>
-                    {(ar ? s.descriptionAr : s.description) && (
-                      <span className="block text-[12px] leading-5 text-[#929EAD] mt-0.5 line-clamp-2">{ar ? s.descriptionAr : s.description}</span>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </Shell>
-    );
-
-    case 'hero-stats': return (
-      <Shell topic={topic} note={ar ? 'ضرر الاستكشاف من بيانات الموقع عند توفره؛ بقية الإحصائيات التفصيلية في صفحة كل بطل.' : 'Exploration damage from site data where available.'}>
-        <div className="overflow-x-auto bg-[#101722] border border-white/5 rounded-2xl">
-          <table className="w-full text-sm">
-            <thead><tr className="text-[#929EAD] text-xs border-b border-white/5">
-              <th className="p-3 text-start">{ar ? 'البطل' : 'Hero'}</th><th className="p-3">{ar ? 'الجيل' : 'Gen'}</th>
-              <th className="p-3">{ar ? 'الندرة' : 'Rarity'}</th><th className="p-3">{ar ? 'الفئة' : 'Class'}</th>
-              <th className="p-3">{ar ? 'المهارات' : 'Skills'}</th><th className="p-3">{ar ? 'ضرر الاستكشاف' : 'Expl. DMG'}</th>
-            </tr></thead>
-            <tbody>
-              {HEROES.map((h) => (
-                <tr key={h.slug} className="border-b border-white/5 hover:bg-white/[0.02]">
-                  <td className="p-3"><GameImage src={HERO_PORTRAITS[h.slug]} alt="" className="inline-block w-8 h-8 rounded-md object-cover object-top align-middle me-2 bg-white/5" /><Link to={`/heroes/${h.slug}`} className="text-white hover:text-[#9CC7D2] font-medium">{ar ? h.nameAr : h.name}</Link> <span className="text-[#68788c] text-xs" dir="ltr">{h.name}</span></td>
-                  <td className="p-3 text-center text-[#B9C4D1]">{h.generation}</td>
-                  <td className="p-3 text-center"><span className={RARITIES[h.rarity]?.color}>{ar ? RARITIES[h.rarity]?.labelAr : RARITIES[h.rarity]?.label}</span></td>
-                  <td className="p-3 text-center text-[#B9C4D1]">{ar ? TROOP_CLASSES[h.troopClass]?.labelAr : TROOP_CLASSES[h.troopClass]?.label}</td>
-                  <td className="p-3 text-center text-[#B9C4D1]">{h.skills.length}</td>
-                  <td className="p-3 text-center text-[#B9C4D1]">{h.explorationDamage ?? '—'}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </Shell>
-    );
-
-    case 'hero-uses': return (
-      <Shell topic={topic}>
-        {(Object.keys(TROOP_CLASSES) as Array<keyof typeof TROOP_CLASSES>).map((tc) => (
-          <section key={tc} className="mb-10">
-            <h2 className="font-heading font-bold text-xl text-white mb-4">{ar ? TROOP_CLASSES[tc].labelAr : TROOP_CLASSES[tc].label} ({HEROES.filter((h) => h.troopClass === tc).length})</h2>
-            <div className="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-5 gap-4">
-              {HEROES.filter((h) => h.troopClass === tc).map((h) => <HeroCard key={h.slug} hero={h} />)}
-            </div>
-          </section>
-        ))}
-      </Shell>
-    );
-
     case 'formations': return (
       <Shell topic={topic} note={ar ? 'خطط قتال من بيانات الموقع الحالية. نسب القوات كما في مصدر الخطة.' : 'Combat plans from current site data.'}>
         <div className="grid md:grid-cols-2 gap-4">

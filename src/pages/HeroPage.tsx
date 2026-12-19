@@ -155,6 +155,41 @@ export default function HeroPage() {
                   <span className="inline-block mt-3 px-2 py-0.5 rounded text-[10px] font-bold text-white/40 border border-white/10">
                     {skill.type === 'active' ? (ar ? 'نشطة' : 'Active') : skill.type === 'passive' ? (ar ? 'سلبية' : 'Passive') : (ar ? 'بعثة' : 'Expedition')}
                   </span>
+                  {skill.levelValues && skill.levelValues.length > 0 && (
+                    <div className="mt-3">
+                      <p className="text-[10px] font-bold text-[#929EAD] mb-1">{ar ? 'قيم المستويات' : 'Level values'}</p>
+                      <ul className="space-y-1 text-[11px] text-[#B9C4D1] font-arabic">
+                        {skill.levelValues.map((lv, j) => (
+                          <li key={j} dir="ltr">{lv}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                  {skill.category && (
+                    <p className="mt-2 text-[10px] text-white/30 font-arabic">
+                      {ar ? 'الفئة:' : 'Category:'} {skill.category}
+                    </p>
+                  )}
+                  {skill.role && (
+                    <p className="mt-1 text-[10px] text-white/30 font-arabic">
+                      {ar ? 'الدور:' : 'Role:'} {skill.role}
+                    </p>
+                  )}
+                  {skill.practicalImportance && (
+                    <p className="mt-1 text-[10px] text-white/30 font-arabic">
+                      {ar ? 'الأهمية العملية:' : 'Practical importance:'} {skill.practicalImportance}
+                    </p>
+                  )}
+                  {skill.source && (
+                    <p className="mt-1 text-[10px] text-white/30 font-arabic">
+                      {ar ? 'المصدر:' : 'Source:'} {skill.source}
+                    </p>
+                  )}
+                  {skill.verificationStatus && (
+                    <p className="mt-1 text-[10px] text-white/30 font-arabic">
+                      {ar ? 'حالة التحقق:' : 'Verification:'} {skill.verificationStatus}
+                    </p>
+                  )}
                 </div>
               ))}
             </div>
