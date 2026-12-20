@@ -14,7 +14,8 @@ export interface CalcPayload {
   version: number;
   plan: PlanItem[];
   settings: PlanSettings;
-  inventory: Record<string, string>;
+  /** Nested inventory: tab → itemId → amount string. Each section has independent stockpile. */
+  inventory: Record<string, Record<string, string>>;
   speedMode: 'simple' | 'detailed';
   simplePercents: Record<SpeedCategory, string>;
   detailed: Record<SpeedCategory, BonusEntry[]>;

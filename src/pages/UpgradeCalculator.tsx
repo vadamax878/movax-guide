@@ -35,7 +35,7 @@ import {
   BUILDING_BY_ID, RESEARCH_BY_ID, TROOP_BY_ID, CORE_RESOURCES,
   PET_BY_ID, EXPERT_BY_ID, P2_HERO_BY_ID, HERO_GEAR_PIECE_BY_KEY,
   calculatePlan, buildingLevelIndex,
-  type PlanItem, type P2Item, type PlanSettings, type PlanResult, type ResourceMap, type SpeedCategory, type SpeedSettings, type HeroGearTrack,
+  type PlanItem, type P2Item, type PlanSettings, type PlanResult, type ResourceMap, type ResourceRow, type SpeedCategory, type SpeedSettings, type HeroGearTrack,
 } from '../calc/engine';
 import {
   P2_CHIEF_GEAR_SLOTS, P2_CHIEF_GEAR_STEPS, P2_CHARM_SLOTS, P2_CHARM_STEPS,
@@ -249,7 +249,7 @@ function defaultPayload(): CalcPayload {
     version: PAYLOAD_VERSION,
     plan: examplePlan(),
     settings: { autoBuildings: true, autoResearch: true, assumedCurrent: 'furnace' },
-    inventory: {},
+    inventory: { buildings: {}, research: {}, troops: {}, crystal: {}, chiefGear: {}, charms: {}, heroGear: {}, pets: {}, experts: {}, heroes: {} },
     speedMode: 'simple',
     simplePercents: { building: '', research: '', training: '' },
     detailed: { building: [], research: [], training: [] },
@@ -313,7 +313,7 @@ export default function UpgradeCalculator() {
   const [initial] = useState<CalcPayload>(loadInitialPayload);
   const [plan, setPlan] = useState<PlanItem[]>(initial.plan);
   const [settings, setSettings] = useState<PlanSettings>(initial.settings);
-  const [inventory, setInventory] = useState<Record<string, string>>(initial.inventory);
+  const [inventory, setInventory] = useState<Record<Tab, Record<string, string>>>(initial.inventory);
   const [speedMode, setSpeedMode] = useState<'simple' | 'detailed'>(initial.speedMode);
   const [simplePercents, setSimplePercents] = useState<Record<SpeedCategory, string>>(initial.simplePercents);
   const [detailed, setDetailed] = useState<Record<SpeedCategory, BonusEntry[]>>(initial.detailed);
@@ -372,6 +372,8 @@ export default function UpgradeCalculator() {
   const [hsCurrent, setHsCurrent] = useState(0);
   const [hsTarget, setHsTarget] = useState(30);
 
+  const TABS: Tab[] = ['buildings', 'research', 'troops', 'crystal', 'chiefGear', 'charms', 'heroGear', 'pets', 'experts', 'heroes'];
+
   const payload = useMemo<CalcPayload>(() => ({ version: PAYLOAD_VERSION, plan, settings, inventory, speedMode, simplePercents, detailed, speedups }), [plan, settings, inventory, speedMode, simplePercents, detailed, speedups]);
 
   useEffect(() => {
@@ -395,20 +397,25 @@ export default function UpgradeCalculator() {
     return { percent, speedupSeconds };
   }, [speedMode, simplePercents, detailed, speedups]);
 
-  const inventoryParsed: ResourceMap = useMemo(() => {
-    const out: ResourceMap = {};
-    for (const [k, v] of Object.entries(inventory)) { const n = parseNonNegativeInt(v); if (n > 0) out[k] = n; }
+  const inventoryParsed: Record<Tab, ResourceMap> = useMemo(() => {
+    const out: Record<Tab, ResourceMap> = {} as Record<Tab, ResourceMap>;
+    for (const tab of TABS) {
+      const parsed: ResourceMap = {};
+      const tabInv = inventory[tab] ?? {};
+      for (const [k, v] of Object.entries(tabInv)) { const n = parseNonNegativeInt(v); if (n > 0) parsed[k] = n; }
+      out[tab] = parsed;
+    }
     return out;
   }, [inventory]);
 
-  const result = useMemo(() => calculatePlan(plan, settings, speeds, inventoryParsed), [plan, settings, speeds, inventoryParsed]);
+  const result = useMemo(() => calculatePlan(plan, settings, speeds, {}), [plan, settings, speeds]);
 
   const crystalResult = useMemo(() => {
     if (!furnaceB) return null;
     return calculatePlan(
       [{ kind: 'building', buildingId: 'furnace', current: fcCurrent, target: fcTarget }],
       { autoBuildings: false, autoResearch: false, assumedCurrent: 'first' },
-      speeds, inventoryParsed,
+      speeds, {},
     );
   }, [furnaceB, fcCurrent, fcTarget, speeds, inventoryParsed]);
 
@@ -521,12 +528,26 @@ export default function UpgradeCalculator() {
   };
 
   const autoItems = result.items.filter((i) => (i as { autoAdded?: boolean }).autoAdded || (i as { raisedByPrereq?: boolean }).raisedByPrereq);
-  const coreOrder = [...CORE_RESOURCES];
-  const orderedRows = [...result.resourceRows].sort((a, b) => {
-    const ia = coreOrder.indexOf(a.itemId as (typeof CORE_RESOURCES)[number]);
-    const ib = coreOrder.indexOf(b.itemId as (typeof CORE_RESOURCES)[number]);
-    return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
-  });
+  const tabResourceRows = useMemo(() => {
+    const kindResources = result.resourcesByKind[tab] ?? {};
+    const inv = inventoryParsed[tab] ?? {};
+    const rows: ResourceRow[] = [];
+    for (const [itemId, need] of Object.entries(kindResources)) {
+      const have = Math.max(0, inv[itemId] ?? 0);
+      rows.push({
+        itemId, need, have,
+        missing: Math.max(0, need - have),
+        sufficient: have >= need,
+        progress: need > 0 ? Math.min(have, need) / need : 1,
+      });
+    }
+    const coreOrder = [...CORE_RESOURCES];
+    return rows.sort((a, b) => {
+      const ia = coreOrder.findIndex((x) => x === a.itemId);
+      const ib = coreOrder.findIndex((x) => x === b.itemId);
+      return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+    });
+  }, [result.resourcesByKind, tab, inventoryParsed]);
 
   const sharePlan = async () => {
     const url = `${window.location.origin}${window.location.pathname}#plan=${encodePayload(payload)}`;
@@ -1155,15 +1176,19 @@ export default function UpgradeCalculator() {
           <h2 className="font-heading font-bold text-lg text-white mb-1">{c.inventory}</h2>
           <p className="text-[11px] text-[#68788c] leading-5 mb-4">{c.inventoryNote}</p>
           <div className="grid grid-cols-2 gap-3">
-            {[...CORE_RESOURCES, ...orderedRows.map((r) => r.itemId).filter((id) => !(CORE_RESOURCES as readonly string[]).includes(id))].map((id) => (
-              <label key={id} className="block">
-                <span className={`${labelCls} flex items-center gap-1.5`}>
-                  <GameImage src={ITEM_IMAGES[id]} alt="" className="w-5 h-5 object-contain" />
-                  {resName(id, ar)}
-                </span>
-                <input className={inputCls} value={inventory[id] ?? ''} onChange={(e) => setInventory((prev) => ({ ...prev, [id]: e.target.value }))} inputMode="numeric" dir="ltr" aria-label={resName(id, ar)} placeholder="0" />
-              </label>
-            ))}
+            {tabResourceRows.length > 0 ? (
+              tabResourceRows.map((row) => (
+                <label key={row.itemId} className="block">
+                  <span className={`${labelCls} flex items-center gap-1.5`}>
+                    <GameImage src={ITEM_IMAGES[row.itemId]} alt="" className="w-5 h-5 object-contain" />
+                    {resName(row.itemId, ar)}
+                  </span>
+                  <input className={inputCls} value={inventory[tab]?.[row.itemId] ?? ''} onChange={(e) => setInventory((prev) => ({ ...prev, [tab]: { ...prev[tab], [row.itemId]: e.target.value } }))} inputMode="numeric" dir="ltr" aria-label={resName(row.itemId, ar)} placeholder="0" />
+                </label>
+              ))
+            ) : (
+              <p className="text-xs text-[#68788c]">{ar ? 'لا توجد موارد لهذا القسم في الخطة الحالية' : 'No resources for this section in the current plan'}</p>
+            )}
           </div>
         </section>
       </div>
@@ -1203,9 +1228,9 @@ export default function UpgradeCalculator() {
           ))}
         </div>
 
-        {orderedRows.length > 0 && (
+        {tabResourceRows.length > 0 && (
           <div className="space-y-2.5 mb-6">
-            {orderedRows.map((row) => (
+            {tabResourceRows.map((row) => (
               <div key={row.itemId} className="flex flex-col sm:flex-row sm:items-center gap-2 bg-[#0D1420] border border-white/5 rounded-xl px-4 py-3">
                 <span className="flex items-center gap-2 sm:w-48 shrink-0">
                   <GameImage src={ITEM_IMAGES[row.itemId]} alt="" className="w-7 h-7 object-contain" />

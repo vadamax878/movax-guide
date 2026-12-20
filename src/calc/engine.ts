@@ -110,6 +110,8 @@ export interface PlanResult {
   steps: CalcStep[];
   resources: ResourceMap;
   resourceRows: ResourceRow[];
+  /** Per-section resource needs, keyed by plan item kind (e.g. 'building', 'chiefGear'). Independent of inventory. */
+  resourcesByKind: Record<string, ResourceMap>;
   power: number;
   time: Record<SpeedCategory, CategoryTime>;
   totalBaseSeconds: number;
@@ -394,8 +396,18 @@ export function computePlan(
 
   const steps: CalcStep[] = [];
   const resources: ResourceMap = {};
+  const resourcesByKind: Record<string, ResourceMap> = {};
   let power = 0;
   const bonusGains: Record<string, { stat: string; delta: number }> = {};
+
+  const addToKind = (kind: string, cost: ReadonlyArray<{ itemId: string; amount: number }>, multiplier = 1) => {
+    let map = resourcesByKind[kind];
+    if (!map) { map = {}; resourcesByKind[kind] = map; }
+    for (const c of cost) {
+      if (!c.itemId || !c.amount) continue;
+      map[c.itemId] = (map[c.itemId] ?? 0) + c.amount * multiplier;
+    }
+  };
 
   const buildingItems = resolved.items.filter((i) => i.kind === 'building');
   const researchItems = resolved.items.filter((i) => i.kind === 'research');
@@ -458,6 +470,7 @@ export function computePlan(
       const cost: ResourceMap = {};
       addCost(cost, lv.cost);
       addCost(resources, lv.cost);
+      addToKind('building', lv.cost);
       power += gain;
       steps.push({
         kind: 'building', itemKey: itemKeyOf(item), refId: item.buildingId,
@@ -477,6 +490,7 @@ export function computePlan(
       const cost: ResourceMap = {};
       addCost(cost, entry.cost);
       addCost(resources, entry.cost);
+      addToKind('research', entry.cost);
       power += entry.power;
       steps.push({
         kind: 'research', itemKey: itemKeyOf(item), refId: item.researchId,
@@ -511,6 +525,7 @@ export function computePlan(
     if (item.mode === 'train') {
       addCost(cost, tier.cost, count);
       addCost(resources, tier.cost, count);
+      addToKind('troop', tier.cost, count);
       power += tier.power * count;
       steps.push({
         kind: 'troop', itemKey: itemKeyOf(item), refId: item.troopId,
@@ -520,7 +535,7 @@ export function computePlan(
     } else {
       const source = t.tiers.find((x) => x.tier === item.sourceTier) ?? tier;
       const gainPer = Math.max(0, tier.power - source.power);
-      if (tier.promotionCost) { addCost(cost, tier.promotionCost, count); addCost(resources, tier.promotionCost, count); }
+      if (tier.promotionCost) { addCost(cost, tier.promotionCost, count); addCost(resources, tier.promotionCost, count); addToKind('troop', tier.promotionCost, count); }
       else warn('promotion-cost-missing', itemKeyOf(item));
       warn('promotion-time-missing', item.troopId); // dataset has no promotion time field
       power += gainPer * count;
@@ -546,6 +561,7 @@ export function computePlan(
       const cost: ResourceMap = {};
       addCost(cost, e.cost);
       addCost(resources, e.cost);
+      addToKind(item.kind, e.cost);
       const gain = Math.max(0, e.powerTotal - prevPower);
       prevPower = e.powerTotal;
       power += gain;
@@ -575,6 +591,7 @@ export function computePlan(
           const cost: ResourceMap = {};
           addCost(cost, e.cost);
           addCost(resources, e.cost);
+          addToKind('heroGear', e.cost);
           steps.push({ kind: 'heroGear', itemKey: itemKeyOf(item), refId: item.heroId, label: `Lv ${e.level} · Stage ${e.stage}`, cost, baseSeconds: null, power: 0, category: 'other' });
           addBonus('hg-mastery', 'Hero Gear Mastery', Math.max(0, e.statsUp - prevUp));
           prevUp = e.statsUp;
@@ -603,9 +620,10 @@ export function computePlan(
       for (let i = from - 1; i <= to - 1; i++) {
         const e = pet.levels[i];
         const cost: ResourceMap = {};
-        if (e.food > 0) { cost['pet-food'] = (cost['pet-food'] ?? 0) + e.food; resources['pet-food'] = (resources['pet-food'] ?? 0) + e.food; }
+        if (e.food > 0) { cost['pet-food'] = (cost['pet-food'] ?? 0) + e.food; resources['pet-food'] = (resources['pet-food'] ?? 0) + e.food; addToKind('pet', [{ itemId: 'pet-food', amount: e.food }]); }
         addCost(cost, e.cost);
         addCost(resources, e.cost);
+        addToKind('pet', e.cost);
         const gain = Math.max(0, e.power - prevPower);
         prevPower = e.power;
         power += gain;
@@ -632,6 +650,7 @@ export function computePlan(
         if (e.advancement != null && e.advancement > 0) stepCost.push({ itemId: 'expert-advancement', amount: e.advancement });
         addCost(cost, stepCost);
         addCost(resources, stepCost);
+        addToKind('expert', stepCost);
         // power is null when upstream lacks levelPower (Justus) — contribute 0, never invent.
         const gain = e.power != null && prevPower != null ? Math.max(0, e.power - prevPower) : 0;
         prevPower = e.power;
@@ -652,6 +671,7 @@ export function computePlan(
         const e = hero.steps[i];
         const cost: ResourceMap = { [`hero-shard:${item.heroId}`]: e.shards };
         resources[`hero-shard:${item.heroId}`] = (resources[`hero-shard:${item.heroId}`] ?? 0) + e.shards;
+        addToKind('heroStar', [{ itemId: `hero-shard:${item.heroId}`, amount: e.shards }]);
         // power is null when upstream lacks tierPower (36 heroes) — contribute 0, never invent.
         const gain = e.power != null && prevPower != null ? Math.max(0, e.power - prevPower) : 0;
         prevPower = e.power;
@@ -694,6 +714,7 @@ export function computePlan(
     steps,
     resources,
     resourceRows,
+    resourcesByKind,
     power,
     time,
     totalBaseSeconds: categories.reduce((a, c) => a + time[c].baseSeconds, 0),

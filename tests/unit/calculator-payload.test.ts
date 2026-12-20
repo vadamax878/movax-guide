@@ -23,7 +23,7 @@ const v1Payload = {
     { kind: 'troop', troopId: 'infantry', mode: 'train', tier: 10, count: 250 },
   ],
   settings: { autoBuildings: false, autoResearch: true, assumedCurrent: 'first' },
-  inventory: { meat: '12345', 'hardened-alloy': '777' },
+  inventory: { buildings: { meat: '12345', 'hardened-alloy': '777' } },
   speedMode: 'detailed',
   simplePercents: { building: '10', research: '', training: '' },
   detailed: { building: [{ id: 1, name: 'VIP', pct: '5' }], research: [], training: [] },
@@ -73,7 +73,7 @@ describe('payload share roundtrip with phase-2 items', () => {
         { kind: 'heroStar', heroId: 'smith', current: 24, target: 30 },
         { kind: 'troop', troopId: 'marksman', mode: 'promote', tier: 12, sourceTier: 11, count: 500 },
       ],
-      inventory: { 'hardened-alloy': '999', 'hero-shard:smith': '600', 'expert-affinity': '123456' },
+      inventory: { buildings: { 'hardened-alloy': '999' }, heroes: { 'hero-shard:smith': '600' }, experts: { 'expert-affinity': '123456' } },
     };
     const decoded = decodePayload(encodePayload(payload), defaults);
     expect(decoded).toEqual(payload);
@@ -87,6 +87,6 @@ describe('payload share roundtrip with phase-2 items', () => {
     const decoded = decodePayload(encoded, defaults);
     expect(decoded!.version).toBe(PAYLOAD_VERSION);
     expect(decoded!.plan).toHaveLength(2);
-    expect(decoded!.inventory.meat).toBe('12345');
+    expect(decoded!.inventory.buildings?.meat).toBe('12345');
   });
 });
