@@ -116,8 +116,8 @@ export const HERO_INDEX: HeroIndexEntry[] = [
     "generation": 1,
     "troopClass": "infantry",
     "rarity": "rare",
-    "hasInvestment": false,
-    "hasStandout": false,
+    "hasInvestment": true,
+    "hasStandout": true,
     "hasFormations": false,
     "hasNameVerification": true
   },
@@ -287,7 +287,7 @@ export const HERO_INDEX: HeroIndexEntry[] = [
     "rarity": "mythic",
     "hasInvestment": true,
     "hasStandout": true,
-    "hasFormations": false,
+    "hasFormations": true,
     "hasNameVerification": true
   },
   {
@@ -300,7 +300,7 @@ export const HERO_INDEX: HeroIndexEntry[] = [
     "rarity": "mythic",
     "hasInvestment": true,
     "hasStandout": true,
-    "hasFormations": false,
+    "hasFormations": true,
     "hasNameVerification": true
   },
   {
@@ -313,7 +313,7 @@ export const HERO_INDEX: HeroIndexEntry[] = [
     "rarity": "mythic",
     "hasInvestment": true,
     "hasStandout": true,
-    "hasFormations": false,
+    "hasFormations": true,
     "hasNameVerification": true
   },
   {
@@ -326,7 +326,7 @@ export const HERO_INDEX: HeroIndexEntry[] = [
     "rarity": "mythic",
     "hasInvestment": true,
     "hasStandout": true,
-    "hasFormations": false,
+    "hasFormations": true,
     "hasNameVerification": true
   },
   {
@@ -339,7 +339,7 @@ export const HERO_INDEX: HeroIndexEntry[] = [
     "rarity": "mythic",
     "hasInvestment": true,
     "hasStandout": true,
-    "hasFormations": false,
+    "hasFormations": true,
     "hasNameVerification": true
   },
   {
@@ -352,7 +352,7 @@ export const HERO_INDEX: HeroIndexEntry[] = [
     "rarity": "mythic",
     "hasInvestment": true,
     "hasStandout": true,
-    "hasFormations": false,
+    "hasFormations": true,
     "hasNameVerification": true
   },
   {
@@ -365,7 +365,7 @@ export const HERO_INDEX: HeroIndexEntry[] = [
     "rarity": "mythic",
     "hasInvestment": true,
     "hasStandout": true,
-    "hasFormations": false,
+    "hasFormations": true,
     "hasNameVerification": true
   },
   {
@@ -378,7 +378,7 @@ export const HERO_INDEX: HeroIndexEntry[] = [
     "rarity": "mythic",
     "hasInvestment": true,
     "hasStandout": true,
-    "hasFormations": false,
+    "hasFormations": true,
     "hasNameVerification": true
   },
   {
@@ -391,7 +391,7 @@ export const HERO_INDEX: HeroIndexEntry[] = [
     "rarity": "mythic",
     "hasInvestment": true,
     "hasStandout": true,
-    "hasFormations": false,
+    "hasFormations": true,
     "hasNameVerification": true
   },
   {
@@ -404,7 +404,7 @@ export const HERO_INDEX: HeroIndexEntry[] = [
     "rarity": "mythic",
     "hasInvestment": true,
     "hasStandout": true,
-    "hasFormations": false,
+    "hasFormations": true,
     "hasNameVerification": true
   },
   {
@@ -417,7 +417,7 @@ export const HERO_INDEX: HeroIndexEntry[] = [
     "rarity": "mythic",
     "hasInvestment": true,
     "hasStandout": true,
-    "hasFormations": false,
+    "hasFormations": true,
     "hasNameVerification": true
   },
   {
@@ -430,7 +430,7 @@ export const HERO_INDEX: HeroIndexEntry[] = [
     "rarity": "mythic",
     "hasInvestment": true,
     "hasStandout": true,
-    "hasFormations": false,
+    "hasFormations": true,
     "hasNameVerification": true
   },
   {
@@ -502,7 +502,7 @@ export const HERO_INDEX: HeroIndexEntry[] = [
     "id": "hendrik",
     "slug": "hendrik",
     "name": "Hendrik",
-    "nameAr": "هيندريك",
+    "nameAr": "هندريك",
     "generation": 8,
     "troopClass": "marksman",
     "rarity": "mythic",
