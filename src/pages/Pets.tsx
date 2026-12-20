@@ -1,14 +1,39 @@
+import { Link } from 'react-router-dom';
+import {
+  ChevronLeft,
+  ChevronRight,
+  Crosshair,
+  Database,
+  Hammer,
+  Info,
+  Lightbulb,
+  PawPrint,
+  Swords,
+} from 'lucide-react';
 import Layout from '../components/layout/Layout';
 import GameImage from '../components/ui/GameImage';
+import ArcticCard from '../components/ui/ArcticCard';
+import ActionBadge from '../components/ui/ActionBadge';
+import StatTile from '../components/ui/StatTile';
+import SectionHeading from '../components/ui/SectionHeading';
 import { PET_IMAGES } from '../data/imageMap';
 import { useLang } from '../i18n';
 
 const COPY = {
   ar: {
+    breadcrumbHome: 'الرئيسية',
+    breadcrumb: 'الحيوانات الأليفة',
     kicker: 'دليل الحيوانات الأليفة',
+    badge: 'إرشاد مجتمعي',
     title: 'الحيوانات الأليفة – وايت أوت سيرفايفل',
     intro: 'دليل شامل للحيوانات الأليفة، مهاراتها، ومتى يستخدم كل حيوان للاستفادة القصوى. النصائح التالية إرشاد لعب مجتمعي؛ أرقام الحيوانات ومهاراتها الموثقة في قسم «الحيوانات الأليفة — المهارات والتطوير».',
-    supportH: '🏗️ حيوانات التطوير والموارد',
+    statsCta: 'عرض الأرقام الموثقة للحيوانات',
+    statSupport: 'حيوانات التطوير والموارد',
+    statCombat: 'حيوانات القتال والحروب',
+    statEvents: 'تشكيلات الأحداث',
+    statTips: 'نصائح استخدام',
+    supportH: 'حيوانات التطوير والموارد',
+    supportKicker: 'الدعم الاقتصادي',
     support: [
       { id: 'cave-hyena', name: 'ضبع الكهف', skill: 'يقلل وقت البناء', usage: 'استخدمه قبل تطوير المباني الكبيرة' },
       { id: 'arctic-wolf', name: 'ذئب القطب الشمالي', skill: 'يرجع جزء من طاقة الحاكم', usage: 'استخدمه قبل صيد الوحوش أو تنفيذ المهام المستهلكة للطاقة' },
@@ -16,7 +41,8 @@ const COPY = {
       { id: 'giant-tapir', name: 'التابير العملاق', skill: 'يعطيك طعام للحيوانات الأليفة', usage: 'استخدمه باستمرار لتطوير باقي الحيوانات' },
       { id: 'giant-elk', name: 'الأيل العملاق', skill: 'يعطيك مكافآت من خلال البحث عن الأغراض المفقودة', usage: 'استخدمه باستمرار لجمع موارد ومكافآت إضافية' },
     ],
-    combatH: '⚔️ حيوانات القتال والحروب',
+    combatH: 'حيوانات القتال والحروب',
+    combatKicker: 'العمليات العسكرية',
     combat: [
       { id: 'titan-roc', name: 'الرخ الضخم', skill: 'يقلل صحة قوات العدو', usage: 'استخدمه في الحروب والمعارك الكبيرة' },
       { id: 'snow-leopard', name: 'نمر الثلج', skill: 'يزيد سرعة المسيرة ويقلل فتك قوات العدو', usage: 'مفيد جدًا في حرب القلعة والمسبك والتنقل بين المنشآت' },
@@ -25,8 +51,11 @@ const COPY = {
       { id: 'iron-rhino', name: 'وحيد القرن الحديدي', skill: 'يزيد سعة الحشد', usage: 'مهم جدًا لقائد الحشد، فعّله قبل فتح الحشد' },
       { id: 'saber-tooth-tiger', name: 'نمر شاحذ الأسنان', skill: 'يزيد فتك القوات (الضرر للعدو)', usage: 'استخدمه في المعارك المهمة لزيادة قوة هجومك' },
       { id: 'mammoth', name: 'الماموث', skill: 'يزيد دفاع القوات', usage: 'استخدمه في الدفاع عن المدن والمنشآت والمعارك الكبيرة' },
+      { id: 'frost-gorilla', name: 'غوريلا الصقيع', skill: 'يزيد صحة القوات', usage: 'استخدمه لزيادة قدرة القوات على الصمود في المعارك' },
+      { id: 'frostscale-chameleon', name: 'الحرباء ذات الحراشف الجليدية', skill: 'يقلل دفاع القوات المعادية', usage: 'استخدمه لتضعيف دفاعات العدو في المعارك المهمة' },
     ],
-    eventsH: '🎯 الحيوانات المناسبة لكل حدث',
+    eventsH: 'الحيوانات المناسبة لكل حدث',
+    eventsKicker: 'توصيات سريعة',
     events: [
       { event: 'دب الصيد', pets: 'الأسد + النمر شاحذ الأسنان + الرخ' },
       { event: 'حرب القلعة', pets: 'الأسد + النمر شاحذ الأسنان + قرد الثلج' },
@@ -34,7 +63,7 @@ const COPY = {
       { event: 'قيادة الحشد', pets: 'وحيد القرن + حيوانات زيادة القوة' },
       { event: 'الدفاع عن المنشآت', pets: 'الماموث + الرخ + الأسد' },
     ],
-    tipsH: '💡 نصائح مهمة',
+    tipsH: 'نصائح مهمة',
     tips: [
       'لا تستخدم مهارات الحيوانات بشكل عشوائي، وفّرها للأحداث والمعارك المهمة',
       'طوّر التابير باستمرار لأنه يساعدك على جمع طعام أكثر',
@@ -45,10 +74,19 @@ const COPY = {
     ],
   },
   en: {
+    breadcrumbHome: 'Home',
+    breadcrumb: 'Pets',
     kicker: 'Pets Guide',
+    badge: 'Community Guidance',
     title: 'Pets – Whiteout Survival',
     intro: 'A complete pets guide: their skills and when to use each one. The tips below are community gameplay guidance; documented pet stats and skills are under "Pets — Skills & Growth".',
-    supportH: '🏗️ Development & Resource Pets',
+    statsCta: 'View documented pet stats',
+    statSupport: 'Development & Resource Pets',
+    statCombat: 'Combat & War Pets',
+    statEvents: 'Event Loadouts',
+    statTips: 'Usage Tips',
+    supportH: 'Development & Resource Pets',
+    supportKicker: 'Economy Support',
     support: [
       { id: 'cave-hyena', name: 'Cave Hyena', skill: 'Reduces construction time', usage: 'Use it before upgrading large buildings' },
       { id: 'arctic-wolf', name: 'Arctic Wolf', skill: 'Refunds part of chief energy', usage: 'Use it before beast hunts or energy-costing tasks' },
@@ -56,7 +94,8 @@ const COPY = {
       { id: 'giant-tapir', name: 'Giant Tapir', skill: 'Grants pet food', usage: 'Use it constantly to raise your other pets' },
       { id: 'giant-elk', name: 'Giant Elk', skill: 'Rewards from searching for lost items', usage: 'Use it constantly for extra resources and rewards' },
     ],
-    combatH: '⚔️ Combat & War Pets',
+    combatH: 'Combat & War Pets',
+    combatKicker: 'Military Operations',
     combat: [
       { id: 'titan-roc', name: 'Titan Roc', skill: 'Reduces enemy troop health', usage: 'Use it in wars and large battles' },
       { id: 'snow-leopard', name: 'Snow Leopard', skill: 'Raises march speed, reduces enemy lethality', usage: 'Very useful in castle/foundry wars and moving between facilities' },
@@ -65,8 +104,11 @@ const COPY = {
       { id: 'iron-rhino', name: 'Iron Rhino', skill: 'Raises rally capacity', usage: 'Essential for rally leaders — activate before opening a rally' },
       { id: 'saber-tooth-tiger', name: 'Saber-tooth Tiger', skill: 'Raises troop lethality (damage to enemies)', usage: 'Use it in key battles to boost your attack power' },
       { id: 'mammoth', name: 'Mammoth', skill: 'Raises troop defense', usage: 'Use it defending cities and facilities and in large battles' },
+      { id: 'frost-gorilla', name: 'Frost Gorilla', skill: 'Raises troop health', usage: 'Use it to boost troop survivability in battles' },
+      { id: 'frostscale-chameleon', name: 'Frostscale Chameleon', skill: 'Reduces enemy troop defense', usage: 'Use it to weaken enemy defenses in key battles' },
     ],
-    eventsH: '🎯 Best Pets per Event',
+    eventsH: 'Best Pets per Event',
+    eventsKicker: 'Quick Loadouts',
     events: [
       { event: 'Bear Hunt', pets: 'Lion + Saber-tooth Tiger + Roc' },
       { event: 'Castle War', pets: 'Lion + Saber-tooth Tiger + Snow Ape' },
@@ -74,7 +116,7 @@ const COPY = {
       { event: 'Rally Leader', pets: 'Iron Rhino + power pets' },
       { event: 'Facility Defense', pets: 'Mammoth + Roc + Lion' },
     ],
-    tipsH: '💡 Important Tips',
+    tipsH: 'Important Tips',
     tips: [
       'Don\'t burn pet skills randomly — save them for important events and battles',
       'Keep raising the Tapir: it helps you gather more pet food',
@@ -86,16 +128,35 @@ const COPY = {
   },
 } as const;
 
-function PetGrid({ items, accent }: { items: ReadonlyArray<{ id: string; name: string; skill: string; usage: string }>; accent: string }) {
+function PetGrid({
+  items,
+  tone,
+}: {
+  items: ReadonlyArray<{ id: string; name: string; skill: string; usage: string }>;
+  tone: 'gold' | 'emerald';
+}) {
+  const skillText = tone === 'gold' ? 'text-[#EED9A3]' : 'text-emerald-300';
+  const imgRing = tone === 'gold' ? 'border-[#D6AE63]/20' : 'border-emerald-400/20';
+
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
       {items.map((pet) => (
-        <div key={pet.id} className="p-4 rounded-xl bg-white/5 border border-white/10">
-          <GameImage src={PET_IMAGES[pet.id]} alt={pet.name} className="h-28 w-full object-contain mb-3" />
-          <h4 className="font-bold text-white mb-1">{pet.name}</h4>
-          <p className={`${accent} text-xs font-bold mb-2`}>{pet.skill}</p>
-          <p className="text-white/60 text-sm font-arabic">{pet.usage}</p>
-        </div>
+        <ArcticCard key={pet.id} interactive className="p-4 flex flex-col gap-3">
+          <div className="flex items-center gap-3.5">
+            <div className={`w-16 h-16 rounded-2xl bg-[#070C16]/90 border ${imgRing} overflow-hidden shrink-0`}>
+              <GameImage
+                src={PET_IMAGES[pet.id]}
+                alt={pet.name}
+                className="h-full w-full object-cover"
+              />
+            </div>
+            <div className="min-w-0 flex-1">
+              <h4 className="font-heading font-bold text-base text-[#F2F6FB] leading-snug">{pet.name}</h4>
+              <p className={`${skillText} text-xs font-semibold mt-1 leading-snug`}>{pet.skill}</p>
+            </div>
+          </div>
+          <p className="text-[13px] text-[#B6C5D8] leading-relaxed pt-2 border-t border-white/[0.06] flex-1">{pet.usage}</p>
+        </ArcticCard>
       ))}
     </div>
   );
@@ -103,47 +164,124 @@ function PetGrid({ items, accent }: { items: ReadonlyArray<{ id: string; name: s
 
 export default function Pets() {
   const { lang } = useLang();
+  const ar = lang === 'ar';
   const c = COPY[lang];
+  const Crumb = ar ? ChevronLeft : ChevronRight;
+
   return (
     <Layout>
-      <section className="glass-3d p-8 md:p-16 rounded-[30px] mb-16 md:mb-24">
-        <div className="mb-10">
-          <span className="text-amber-500 text-xs font-bold uppercase tracking-wider mb-2 block">{c.kicker}</span>
-          <h1 className="font-heading font-bold text-4xl md:text-5xl gold-text mb-4 tracking-tight">{c.title}</h1>
-          <p className="text-white/60 text-sm md:text-base font-arabic leading-relaxed">{c.intro}</p>
-        </div>
+      <div className="space-y-6 md:space-y-8 arctic-rise">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-[#7A8FA9]">
+          <Link to="/" className="hover:text-[#9AE6F2] transition-colors">{c.breadcrumbHome}</Link>
+          <Crumb className="w-3.5 h-3.5 text-[#4A5D75]" />
+          <span className="text-[#9AE6F2] font-semibold">{c.breadcrumb}</span>
+        </nav>
 
-        <div className="glass-3d p-8 rounded-[24px] border border-white/5 mb-10 md:mb-16">
-          <h3 className="font-bold text-xl text-white mb-6">{c.supportH}</h3>
-          <PetGrid items={c.support} accent="text-amber-400" />
-        </div>
-
-        <div className="glass-3d p-8 rounded-[24px] border border-white/5 mb-10 md:mb-16">
-          <h3 className="font-bold text-xl text-white mb-6">{c.combatH}</h3>
-          <PetGrid items={c.combat} accent="text-emerald-400" />
-        </div>
-
-        <div className="glass-3d p-8 rounded-[24px] border border-white/5 mb-10 md:mb-16">
-          <h3 className="font-bold text-xl text-white mb-6">{c.eventsH}</h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
-            {c.events.map((item, i) => (
-              <div key={i} className="p-4 rounded-xl bg-white/5 border border-white/10">
-                <h4 className="font-bold text-amber-400 mb-2">{item.event}</h4>
-                <p className="text-white text-sm font-arabic">{item.pets}</p>
+        <ArcticCard variant="cyan" hudCorners className="p-6 md:p-8 lg:p-10">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="flex flex-col md:flex-row md:items-start gap-5 max-w-3xl">
+              <div className="w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-[#55C8D9]/12 border border-[#55C8D9]/30 flex items-center justify-center shrink-0 text-[#55C8D9]">
+                <PawPrint className="w-6 h-6 md:w-7 md:h-7" strokeWidth={1.8} />
               </div>
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2 mb-2.5">
+                  <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#55C8D9]">{c.kicker}</span>
+                  <ActionBadge tone="amber">
+                    <Info className="w-3 h-3" />
+                    <span>{c.badge}</span>
+                  </ActionBadge>
+                </div>
+                <h1 className="font-heading font-bold text-2xl sm:text-3xl md:text-4xl text-[#F2F6FB] tracking-tight leading-tight">
+                  {c.title}
+                </h1>
+                <p className="mt-3 text-sm md:text-[15px] text-[#B6C5D8] leading-relaxed">
+                  {c.intro}
+                </p>
+              </div>
+            </div>
+            <Link
+              to="/sections/pets"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#55C8D9]/12 border border-[#55C8D9]/35 hover:bg-[#55C8D9]/20 text-[#9AE6F2] text-xs font-bold px-4 py-2.5 transition-colors shrink-0"
+            >
+              <Database className="w-4 h-4" />
+              <span>{c.statsCta}</span>
+            </Link>
+          </div>
+        </ArcticCard>
+
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
+          <StatTile icon={Hammer} label={c.statSupport} value={c.support.length} accent="gold" />
+          <StatTile icon={Swords} label={c.statCombat} value={c.combat.length} accent="emerald" />
+          <StatTile icon={Crosshair} label={c.statEvents} value={c.events.length} accent="cyan" />
+          <StatTile icon={Lightbulb} label={c.statTips} value={c.tips.length} accent="amber" />
+        </div>
+
+        <section>
+          <SectionHeading
+            kicker={c.supportKicker}
+            title={c.supportH}
+            trailing={
+              <ActionBadge tone="gold">
+                <Hammer className="w-3 h-3" />
+                <span className="tabular-nums">{c.support.length}</span>
+              </ActionBadge>
+            }
+          />
+          <PetGrid items={c.support} tone="gold" />
+        </section>
+
+        <section>
+          <SectionHeading
+            kicker={c.combatKicker}
+            title={c.combatH}
+            trailing={
+              <ActionBadge tone="emerald">
+                <Swords className="w-3 h-3" />
+                <span className="tabular-nums">{c.combat.length}</span>
+              </ActionBadge>
+            }
+          />
+          <PetGrid items={c.combat} tone="emerald" />
+        </section>
+
+        <section>
+          <SectionHeading kicker={c.eventsKicker} title={c.eventsH} />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {c.events.map((item, i) => (
+              <ArcticCard key={item.event} variant="subtle" className="p-5 flex flex-col gap-2">
+                <div className="flex items-center justify-between gap-2">
+                  <h4 className="font-heading font-bold text-base text-[#EED9A3] flex items-center gap-2">
+                    <Crosshair className="w-4 h-4 text-[#D6AE63] shrink-0" />
+                    <span>{item.event}</span>
+                  </h4>
+                  <ActionBadge tone="slate"><span className="tabular-nums">0{i + 1}</span></ActionBadge>
+                </div>
+                <p className="text-sm text-[#DCE8F5] leading-relaxed">{item.pets}</p>
+              </ArcticCard>
             ))}
           </div>
-        </div>
+        </section>
 
-        <div className="glass-3d p-8 rounded-[24px] border border-white/5">
-          <h3 className="font-bold text-xl text-white mb-6">{c.tipsH}</h3>
-          <ul className="space-y-3 text-white/60 text-sm font-arabic leading-relaxed">
+        <ArcticCard variant="subtle" className="p-5 md:p-6">
+          <div className="flex items-center gap-2.5 mb-4">
+            <span className="w-9 h-9 rounded-xl bg-amber-500/12 border border-amber-400/25 text-amber-300 flex items-center justify-center shrink-0">
+              <Lightbulb className="w-4 h-4" />
+            </span>
+            <h3 className="font-heading font-bold text-lg text-[#F2F6FB]">{c.tipsH}</h3>
+          </div>
+          <ul className="grid grid-cols-1 md:grid-cols-2 gap-3 text-[13px] md:text-sm text-[#C8D5E6] leading-relaxed">
             {c.tips.map((tip, i) => (
-              <li key={i} className="flex items-start gap-2"><span aria-hidden>▹</span><span>{tip}</span></li>
+              <li
+                key={i}
+                className="flex items-start gap-2.5 rounded-xl bg-[#070C16]/70 border border-white/[0.06] px-3.5 py-3"
+              >
+                <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0" aria-hidden />
+                <span>{tip}</span>
+              </li>
             ))}
           </ul>
-        </div>
-      </section>
+        </ArcticCard>
+      </div>
     </Layout>
   );
 }

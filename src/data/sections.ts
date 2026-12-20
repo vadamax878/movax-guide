@@ -592,7 +592,7 @@ export const PETS_LIB = [
   "rarity": "Legendary",
   "maxLevel": 100,
   "skillName": "Earthbound Vigor",
-  "skillDesc": "Channeling a symbiotic bond with the earth, Troops Health is increased by2.50%/3%/3.50%/4%/5%/6%/7%/8%/9%/10%for 2 hours. Cooldown：20:00:00",
+  "skillDesc": "Channeling a symbiotic bond with the earth, Troops Health is increased by 2.50% / 3% / 3.50% / 4% / 5% / 6% / 7% / 8% / 9% / 10% for 2 hours. Cooldown: 20:00:00",
   "unlock": {
    "daysRequired": 280,
    "prerequisitePet": {
