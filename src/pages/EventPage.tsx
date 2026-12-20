@@ -183,12 +183,12 @@ export default function EventPage() {
                 <Clock className="w-3.5 h-3.5 text-[#55C8D9]" />
                 <span>{ar ? 'الجدول (من المصدر):' : 'Schedule (source):'}</span>
               </span>
-              <code
+              <span
                 dir="ltr"
-                className="text-[11px] font-mono text-[#9AE6F2] bg-[#070C16]/80 border border-white/[0.07] rounded-lg px-3 py-1.5 break-all"
+                className="text-[11px] text-[#9AE6F2] bg-[#070C16]/80 border border-white/[0.07] rounded-lg px-3 py-1.5 break-all"
               >
                 {lib.schedule}
-              </code>
+              </span>
             </div>
           )}
         </ArcticCard>

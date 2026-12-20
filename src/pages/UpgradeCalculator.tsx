@@ -1132,8 +1132,8 @@ export default function UpgradeCalculator() {
         )}
       </section>
 
-      {/* Settings + Inventory + Speeds */}
-      <div className="grid lg:grid-cols-3 gap-6 mb-6">
+      {/* Settings + Inventory */}
+      <div className="grid lg:grid-cols-2 gap-6 mb-6">
         <section className={cardCls} aria-label={c.settings}>
           <h2 className="font-heading font-bold text-lg text-white mb-4">{c.settings}</h2>
           <label className="flex items-start gap-2.5 mb-3 text-sm text-[#B9C4D1] cursor-pointer">
@@ -1167,50 +1167,6 @@ export default function UpgradeCalculator() {
               </label>
             ))}
           </div>
-        </section>
-
-        <section className={cardCls} aria-label={c.speeds}>
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="font-heading font-bold text-lg text-white">{c.speeds}</h2>
-            <div className="flex rounded-lg overflow-hidden border border-white/10 text-xs font-bold">
-              <button type="button" aria-pressed={speedMode === 'simple'} onClick={() => setSpeedMode('simple')} className={`px-3 py-2 ${speedMode === 'simple' ? 'bg-[#7FB0BE] text-black' : 'text-[#B9C4D1]'}`}>{c.simple}</button>
-              <button type="button" aria-pressed={speedMode === 'detailed'} onClick={() => setSpeedMode('detailed')} className={`px-3 py-2 ${speedMode === 'detailed' ? 'bg-[#7FB0BE] text-black' : 'text-[#B9C4D1]'}`}>{c.detailed}</button>
-            </div>
-          </div>
-          <div className="space-y-5">
-            {CATS.map((cat) => (
-              <div key={cat} className="border-t border-white/5 pt-3">
-                <p className="text-sm font-bold text-white mb-2">
-                  {c.catNames[cat]} <span className="text-[#D6AE63] text-xs">· {c.totalPercent}: {speeds.percent[cat]}%</span>
-                </p>
-                {speedMode === 'simple' ? (
-                  <input className={inputCls} value={simplePercents[cat]} onChange={(e) => setSimplePercents((prev) => ({ ...prev, [cat]: e.target.value }))} inputMode="decimal" dir="ltr" placeholder="0%" aria-label={`${c.catNames[cat]} %`} />
-                ) : (
-                  <div className="space-y-2">
-                    {detailed[cat].map((e) => (
-                      <div key={e.id} className="flex gap-2">
-                        <input className={`${inputCls} flex-1`} value={e.name} placeholder={c.bonusName} aria-label={c.bonusName}
-                          onChange={(ev) => setDetailed((prev) => ({ ...prev, [cat]: prev[cat].map((x) => x.id === e.id ? { ...x, name: ev.target.value } : x) }))} />
-                        <input className="w-24 px-3 py-2.5 bg-[#0D1420] border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-[#D6AE63]/70" value={e.pct} inputMode="decimal" dir="ltr" placeholder={c.bonusPct} aria-label={c.bonusPct}
-                          onChange={(ev) => setDetailed((prev) => ({ ...prev, [cat]: prev[cat].map((x) => x.id === e.id ? { ...x, pct: ev.target.value } : x) }))} />
-                        <button type="button" className="text-red-300 text-xs px-1 shrink-0" aria-label={c.remove}
-                          onClick={() => setDetailed((prev) => ({ ...prev, [cat]: prev[cat].filter((x) => x.id !== e.id) }))}>✕</button>
-                      </div>
-                    ))}
-                    <button type="button" className="text-xs text-[#7FB0BE] hover:underline" onClick={() => setDetailed((prev) => ({ ...prev, [cat]: [...prev[cat], { id: Date.now() + Math.random(), name: '', pct: '' }] }))}>+ {c.addBonus}</button>
-                  </div>
-                )}
-                <p className="text-[11px] font-bold text-[#929EAD] mt-3 mb-1.5">{c.speedupTitle} — {c.catNames[cat]}</p>
-                <div className="grid grid-cols-3 gap-2">
-                  <input className={inputCls} value={speedups[cat].d} onChange={(e) => setSpeedups((prev) => ({ ...prev, [cat]: { ...prev[cat], d: e.target.value } }))} inputMode="numeric" dir="ltr" placeholder={c.days} aria-label={`${c.catNames[cat]} ${c.days}`} />
-                  <input className={inputCls} value={speedups[cat].h} onChange={(e) => setSpeedups((prev) => ({ ...prev, [cat]: { ...prev[cat], h: e.target.value } }))} inputMode="numeric" dir="ltr" placeholder={c.hours} aria-label={`${c.catNames[cat]} ${c.hours}`} />
-                  <input className={inputCls} value={speedups[cat].m} onChange={(e) => setSpeedups((prev) => ({ ...prev, [cat]: { ...prev[cat], m: e.target.value } }))} inputMode="numeric" dir="ltr" placeholder={c.minutes} aria-label={`${c.catNames[cat]} ${c.minutes}`} />
-                </div>
-                <p className="text-[11px] text-[#68788c] mt-1">{c.totalMinutes}: {num(speeds.speedupSeconds[cat] / 60)} {ar ? 'دقيقة' : 'min'}</p>
-              </div>
-            ))}
-          </div>
-          <p className="mt-4 text-[11px] leading-5 text-[#68788c]">{c.speedNote}</p>
         </section>
       </div>
 

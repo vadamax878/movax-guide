@@ -996,7 +996,7 @@ export default function SmartCalendar() {
       {/* Ended View */}
       {view === 'ended' && (
         <section className="mb-7 space-y-3">
-          <SectionHeading kicker={ar ? 'أرشيف الجدول' : 'Archive'} title={c.ended} />
+          <SectionHeading kicker={ar ? 'الأحداث المنتهية' : 'Ended Events'} title={c.ended} />
           {endedEvents.length === 0 ? (
             <ArcticCard variant="subtle" className="p-8 text-center text-sm text-[#8195B0]">{c.noEvents}</ArcticCard>
           ) : (

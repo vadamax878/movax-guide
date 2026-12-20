@@ -152,7 +152,7 @@ export default function State4701() {
 
           <div className="relative pt-4 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="text-[#7A8FA9]">{c.urlLabel}</span>
-            <span className="font-mono text-[#9AE6F2] bg-[#070C16]/80 border border-white/[0.07] rounded-lg px-3 py-1" dir="ltr">
+            <span className="text-[#9AE6F2] bg-[#070C16]/80 border border-white/[0.07] rounded-lg px-3 py-1" dir="ltr">
               state-4701.wos-community.workers.dev
             </span>
           </div>

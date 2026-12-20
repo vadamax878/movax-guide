@@ -1,12 +1,12 @@
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import {
-  Archive,
   BookOpen,
   Calculator,
   CalendarClock,
   CalendarDays,
   ChevronDown,
+  Coins,
   GraduationCap,
   Home,
   Landmark,
@@ -40,8 +40,8 @@ export const NAV_GROUPS: NavGroup[] = [
     labelKey: 'home',
     to: '/',
     category: 'command',
-    descAr: 'مركز القيادة والتحليلات',
-    descEn: 'Command center & analytics',
+    descAr: 'الدليل الرئيسي والتحليلات',
+    descEn: 'Main guide & analytics',
     subs: [],
   },
   {
@@ -90,21 +90,29 @@ export const NAV_GROUPS: NavGroup[] = [
     subs: [],
   },
   {
-    key: 'development',
+    key: 'gear',
     icon: Wrench,
-    labelKey: 'development',
+    labelKey: 'chief',
     to: '/development',
     category: 'encyclopedia',
-    descAr: 'المباني والأبحاث والقوات وعتاد الحاكم والأبطال',
-    descEn: 'Buildings, research, troops, gear & charms',
+    descAr: 'عتاد الحاكم، التمائم، وعتاد الأبطال',
+    descEn: 'Chief gear, charms & hero gear',
     subs: [
-      { label: 'تطوير المباني', labelEn: 'Buildings', to: '/sections/buildings' },
-      { label: 'تطوير الأبحاث', labelEn: 'Research', to: '/sections/research' },
-      { label: 'تطوير القوات', labelEn: 'Troops', to: '/sections/troops' },
       { label: 'تطوير الحاكم', labelEn: 'Chief Development', to: '/development' },
       { label: 'عتاد الحاكم', labelEn: 'Chief Gear', to: '/development' },
       { label: 'تمائم الحاكم', labelEn: 'Chief Charms', to: '/development' },
       { label: 'عتاد الأبطال', labelEn: 'Hero Gear', to: '/development' },
+    ],
+  },
+  {
+    key: 'economy',
+    icon: Coins,
+    labelKey: 'resources',
+    to: '/economy',
+    category: 'encyclopedia',
+    descAr: 'الموارد والاقتصاد في اللعبة',
+    descEn: 'Resources & economy',
+    subs: [
       { label: 'الاقتصاد والموارد', labelEn: 'Economy', to: '/economy' },
     ],
   },
@@ -131,16 +139,6 @@ export const NAV_GROUPS: NavGroup[] = [
     category: 'encyclopedia',
     descAr: 'استراتيجيات ونصائح شاملة للاعبين',
     descEn: 'Curated gameplay guides & strategies',
-    subs: [],
-  },
-  {
-    key: 'archive',
-    icon: Archive,
-    labelKey: 'archive',
-    to: '/archive',
-    category: 'encyclopedia',
-    descAr: 'المرجع الثابت للبيانات الأساسية والعناصر',
-    descEn: 'Static reference library of core game data',
     subs: [],
   },
   {
@@ -377,9 +375,6 @@ export default function Sidebar({ collapsed, mobileOpen, onCloseMobile }: Sideba
             <span className="min-w-0 leading-tight">
               <span dir="ltr" className="block font-heading font-extrabold text-[17px] tracking-tight text-white">
                 <span className="gold-premium-text">MOVAX</span> GUIDE
-              </span>
-              <span className="block text-[9.5px] font-semibold uppercase tracking-[0.16em] text-[#55C8D9]/80">
-                {ar ? 'مركز القيادة' : 'Arctic Command'}
               </span>
             </span>
           )}

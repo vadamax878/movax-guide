@@ -214,8 +214,6 @@ function Shell({ topic, children, note }: { topic: string; children: ReactNode; 
         <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs text-[#7A8FA9]">
           <Link to="/" className="hover:text-[#9AE6F2] transition-colors">{arMode ? 'الرئيسية' : 'Home'}</Link>
           <Crumb className="w-3.5 h-3.5 text-[#4A5D75]" />
-          <Link to="/archive" className="hover:text-[#9AE6F2] transition-colors">{arMode ? 'الأرشيف' : 'Archive'}</Link>
-          <Crumb className="w-3.5 h-3.5 text-[#4A5D75]" />
           <span className="text-[#9AE6F2] font-semibold">{title ? (arMode ? title.ar : title.en) : topic}</span>
         </nav>
 
@@ -467,7 +465,7 @@ export default function SectionHub() {
                 </div>
               </div>
               {EVENT_LIB[ev.slug]?.schedule && (
-                <p className="mt-4 text-[11px] font-mono text-[#7A8FA9] bg-[#070C16]/70 border border-white/[0.06] rounded-lg px-3 py-2 break-all" dir="ltr">
+                <p className="mt-4 text-[11px] text-[#7A8FA9] bg-[#070C16]/70 border border-white/[0.06] rounded-lg px-3 py-2 break-all" dir="ltr">
                   Schedule (source): {EVENT_LIB[ev.slug].schedule}
                 </p>
               )}

@@ -36,7 +36,6 @@ const SECTION_TOPICS: Array<{ to: string; ar: string; en: string }> = [
   { to: '/sections/buildings', ar: 'المباني ومتطلبات التطوير', en: 'Buildings & Requirements' },
   { to: '/sections/research', ar: 'الأبحاث والتقنيات', en: 'Research & Technologies' },
   { to: '/sections/troops', ar: 'الجيش — الأنواع والمستويات', en: 'Army — Types & Levels' },
-  { to: '/archive', ar: 'الأرشيف المرجعي', en: 'Reference Archive' },
   { to: '/sections/guides', ar: 'الأدلة والنصائح الشائعة', en: 'Guides & Common Tips' },
   { to: '/state-4701', ar: 'مركز المقاطعة 4701', en: 'State 4701 Center' },
   { to: '/calculator', ar: 'حاسبة التطوير', en: 'Upgrade Calculator' },

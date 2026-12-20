@@ -185,7 +185,7 @@ export default function Home() {
             <div className="flex flex-wrap items-center gap-2 mb-4">
               <ActionBadge tone="cyan">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#55C8D9]" aria-hidden />
-                {ar ? 'مركز القيادة القطبي' : 'Arctic Command Center'}
+                {ar ? 'الدليل التكتيكي' : 'Tactical Guide'}
               </ActionBadge>
               <ActionBadge tone="gold">
                 {ar ? `تغطية حتى الجيل ${latestGen.number}` : `Gen 1–${latestGen.number} Ready`}
@@ -739,11 +739,11 @@ export default function Home() {
           subtitle={ar ? 'وصول مباشر لجميع أقسام الموسوعة والأدلة' : 'Direct access to every encyclopedia module and guide'}
           trailing={
             <Link
-              to="/archive"
+              to="/sections/guides"
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#93A5BD] hover:text-white transition-colors"
             >
               <Compass className="w-3.5 h-3.5 text-[#55C8D9]" />
-              {ar ? 'الأرشيف الكامل' : 'Full Archive'}
+              {ar ? 'الأدلة والنصائح' : 'Guides & Tips'}
             </Link>
           }
         />

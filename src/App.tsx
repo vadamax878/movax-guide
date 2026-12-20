@@ -23,7 +23,6 @@ const HeroComparer = lazy(() => import('./pages/HeroComparer'));
 const ExpertsIndex = lazy(() => import('./pages/ExpertsIndex'));
 const ExpertPage = lazy(() => import('./pages/ExpertPage'));
 const NotFound = lazy(() => import('./pages/NotFound'));
-const Archive = lazy(() => import('./pages/Archive'));
 
 function PageFallback() {
   const { lang } = useLang();
@@ -55,7 +54,6 @@ const router = createBrowserRouter([
   { path: '/hero-comparer', element: <Page><HeroComparer /></Page> },
   { path: '/experts', element: <Page><ExpertsIndex /></Page> },
   { path: '/experts/:slug', element: <Page><ExpertPage /></Page> },
-  { path: '/archive', element: <Page><Archive /></Page> },
   { path: '/events/:slug', element: <Page><EventPage /></Page> },
   { path: '/sections/:topic', element: <Page><SectionHub /></Page> },
   { path: '*', element: <Page><NotFound /></Page> },
