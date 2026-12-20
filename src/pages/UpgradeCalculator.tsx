@@ -44,7 +44,7 @@ import {
 } from '../data/calculatorData2';
 import { HERO_INDEX, HERO_INDEX_BY_ID } from '../data/heroIndex';
 import { encodePayload, decodePayload, migratePayload, PAYLOAD_VERSION, type CalcPayload, type SavedPlan, type BonusEntry, type SpeedupDHM } from '../calc/payload';
-import { formatCalcNumber, formatDuration, parseNonNegativeInt, parsePercent } from '../calc/format';
+import { formatCalcNumber, formatDuration, formatDurationSimpleAr, parseNonNegativeInt, parsePercent } from '../calc/format';
 import { useLang } from '../i18n';
 
 type Lang = 'ar' | 'en';
@@ -527,7 +527,6 @@ export default function UpgradeCalculator() {
     const ib = coreOrder.indexOf(b.itemId as (typeof CORE_RESOURCES)[number]);
     return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
   });
-  const grantedPercent = Math.round((orderedRows.filter((r) => r.sufficient).length / Math.max(1, orderedRows.length)) * 100);
 
   const sharePlan = async () => {
     const url = `${window.location.origin}${window.location.pathname}#plan=${encodePayload(payload)}`;
@@ -700,8 +699,7 @@ export default function UpgradeCalculator() {
         <StatTile
           icon={Clock}
           label={c.finalTime}
-          value={dur(result.totalAfterSpeedupSeconds)}
-          sublabel={ar ? `كفاية الموارد: ${grantedPercent}%` : `Covered: ${grantedPercent}%`}
+          value={ar ? formatDurationSimpleAr(result.totalAfterSpeedupSeconds) : dur(result.totalAfterSpeedupSeconds)}
           accent="emerald"
         />
       </div>
@@ -1193,34 +1191,14 @@ export default function UpgradeCalculator() {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 mb-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
           {[
             { label: c.powerGain, value: num(result.power), cls: 'text-[#F5E6BE]' },
-            { label: c.baseTime, value: dur(result.totalBaseSeconds), cls: 'text-[#DCE8F5]' },
-            { label: c.boostedTime, value: dur(result.totalBoostedSeconds), cls: 'text-[#9AE6F2]' },
-            { label: c.finalTime, value: dur(result.totalAfterSpeedupSeconds), cls: 'text-[#EED9A3]' },
-            { label: ar ? 'موارد كافية' : 'Resources covered', value: `${grantedPercent}%`, cls: grantedPercent === 100 ? 'text-emerald-300' : 'text-[#EED9A3]' },
+            { label: c.finalTime, value: ar ? formatDurationSimpleAr(result.totalAfterSpeedupSeconds) : dur(result.totalAfterSpeedupSeconds), cls: 'text-[#EED9A3]' },
           ].map((s) => (
             <div key={s.label} className="bg-[#070C16]/80 border border-white/[0.07] rounded-2xl px-4 py-3.5 text-center">
               <p className={`text-lg md:text-xl font-heading font-extrabold leading-tight tabular-nums ${s.cls}`}>{s.value}</p>
               <p className="mt-1 text-[11px] text-[#8195B0]">{s.label}</p>
-            </div>
-          ))}
-        </div>
-
-        <div className="grid md:grid-cols-3 gap-3 mb-6">
-          {CATS.map((cat) => (
-            <div key={cat} className="bg-[#0D1420] border border-white/5 rounded-xl p-4">
-              <p className="text-sm font-bold text-white mb-2">{c.catNames[cat]} <span className="text-[11px] text-[#D6AE63]" dir="ltr">({speeds.percent[cat]}%)</span></p>
-              <ul className="space-y-1 text-xs text-[#B9C4D1]">
-                <li className="flex justify-between"><span>{c.baseTime}</span><span dir="ltr">{dur(result.time[cat].baseSeconds)}</span></li>
-                <li className="flex justify-between"><span>{c.boostedTime}</span><span dir="ltr">{dur(result.time[cat].boostedSeconds)}</span></li>
-                <li className="flex justify-between"><span>{c.finalTime}</span><span className="text-[#EAD9A8]" dir="ltr">{dur(result.time[cat].afterSpeedupSeconds)}</span></li>
-                <li className="flex justify-between text-[#68788c]"><span>{c.speedupUsed}</span><span dir="ltr">{dur(result.time[cat].speedupUsedSeconds)}</span></li>
-                {result.time[cat].speedupExcessSeconds > 0 && (
-                  <li className="flex justify-between text-[#68788c]"><span>{c.speedupExcess}</span><span dir="ltr">{dur(result.time[cat].speedupExcessSeconds)}</span></li>
-                )}
-              </ul>
             </div>
           ))}
         </div>

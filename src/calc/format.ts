@@ -27,6 +27,25 @@ export function formatDuration(totalSeconds: number, lang: 'ar' | 'en'): string 
   return parts.join(' ');
 }
 
+/** Simple Arabic duration: days/hours/minutes only, no seconds, proper Arabic grammar, joined with "و". */
+export function formatDurationSimpleAr(totalSeconds: number): string {
+  let s = Math.max(0, Math.floor(totalSeconds || 0));
+  const d = Math.floor(s / 86400); s -= d * 86400;
+  const h = Math.floor(s / 3600); s -= h * 3600;
+  const m = Math.floor(s / 60);
+  const parts: string[] = [];
+  if (d > 0) parts.push(arUnit(d, 'يوم واحد', 'يومين', 'أيام'));
+  if (h > 0) parts.push(arUnit(h, 'ساعة واحدة', 'ساعتين', 'ساعات'));
+  if (m > 0) parts.push(arUnit(m, 'دقيقة واحدة', 'دقيقتين', 'دقائق'));
+  return parts.join(' و ') || '0 دقائق';
+}
+
+function arUnit(n: number, one: string, two: string, many: string): string {
+  if (n === 1) return one;
+  if (n === 2) return two;
+  return `${n} ${many}`;
+}
+
 /** Parse a non-negative integer from input text; returns 0 for invalid text. */
 export function parseNonNegativeInt(text: string): number {
   const n = Number(String(text).replace(/[^\d]/g, ''));
