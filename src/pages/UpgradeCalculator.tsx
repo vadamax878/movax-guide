@@ -374,6 +374,22 @@ export default function UpgradeCalculator() {
 
   const TABS: Tab[] = ['buildings', 'research', 'troops', 'crystal', 'chiefGear', 'charms', 'heroGear', 'pets', 'experts', 'heroes'];
 
+  // UI tab keys must map to the resourcesByKind keys the engine emits
+  // ('building'/'research'/'troop'/phase-2 singular kinds). Crystal is costed
+  // as a building (Furnace), so it shares the 'building' kind key.
+  const TAB_TO_KIND: Record<Tab, string> = {
+    buildings: 'building',
+    research: 'research',
+    troops: 'troop',
+    crystal: 'building',
+    chiefGear: 'chiefGear',
+    charms: 'charm',
+    heroGear: 'heroGear',
+    pets: 'pet',
+    experts: 'expert',
+    heroes: 'heroStar',
+  };
+
   const payload = useMemo<CalcPayload>(() => ({ version: PAYLOAD_VERSION, plan, settings, inventory, speedMode, simplePercents, detailed, speedups }), [plan, settings, inventory, speedMode, simplePercents, detailed, speedups]);
 
   useEffect(() => {
@@ -408,7 +424,20 @@ export default function UpgradeCalculator() {
     return out;
   }, [inventory]);
 
-  const result = useMemo(() => calculatePlan(plan, settings, speeds, {}), [plan, settings, speeds]);
+  // Merge every tab's independent stockpile into one map so the overall
+  // result (and CSV export) reports real availability per resource. Per-tab
+  // independence is preserved by tabResourceRows, which reads inventoryParsed[tab].
+  const mergedInventory: ResourceMap = useMemo(() => {
+    const out: ResourceMap = {};
+    for (const t of TABS) {
+      for (const [k, v] of Object.entries(inventoryParsed[t] ?? {})) {
+        out[k] = (out[k] ?? 0) + v;
+      }
+    }
+    return out;
+  }, [inventoryParsed, TABS]);
+
+  const result = useMemo(() => calculatePlan(plan, settings, speeds, mergedInventory), [plan, settings, speeds, mergedInventory]);
 
   const crystalResult = useMemo(() => {
     if (!furnaceB) return null;
@@ -529,7 +558,8 @@ export default function UpgradeCalculator() {
 
   const autoItems = result.items.filter((i) => (i as { autoAdded?: boolean }).autoAdded || (i as { raisedByPrereq?: boolean }).raisedByPrereq);
   const tabResourceRows = useMemo(() => {
-    const kindResources = result.resourcesByKind[tab] ?? {};
+    const kind = TAB_TO_KIND[tab];
+    const kindResources = result.resourcesByKind[kind] ?? {};
     const inv = inventoryParsed[tab] ?? {};
     const rows: ResourceRow[] = [];
     for (const [itemId, need] of Object.entries(kindResources)) {
