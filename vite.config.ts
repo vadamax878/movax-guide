@@ -1,33 +1,38 @@
 import path from 'path';
-import { defineConfig, loadEnv } from 'vite';
+import { defineConfig, configDefaults } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 
-export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, '.', '');
-  return {
-    server: {
-      port: 3001,
-      host: '0.0.0.0',
+export default defineConfig({
+  server: {
+    port: 3001,
+    host: '0.0.0.0',
+  },
+  preview: {
+    port: 3001,
+    host: '0.0.0.0',
+  },
+  plugins: [react()],
+  resolve: {
+    alias: {
+      '@': path.resolve(__dirname, './src'),
     },
-    preview: {
-      port: 3001,
-      host: '0.0.0.0',
-    },
-    plugins: [react()],
-    define: {
-      'process.env.API_KEY': JSON.stringify(env.GEMINI_API_KEY),
-      'process.env.GEMINI_API_KEY': JSON.stringify(env.GEMINI_API_KEY)
-    },
-    resolve: {
-      alias: {
-        '@': path.resolve(__dirname, './src'),
+  },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          vendor: ['react', 'react-dom', 'react-router-dom'],
+          icons: ['lucide-react'],
+          'calc-data': ['./src/data/calculatorData.ts'],
+          'calc-data-p2': ['./src/data/calculatorData2.ts'],
+        },
       },
     },
-    test: {
-      environment: 'jsdom',
-      globals: true,
-      setupFiles: ['./tests/unit/setup.ts'],
-      exclude: ['tests/e2e/**'],
-    },
-  };
+  },
+  test: {
+    environment: 'jsdom',
+    globals: true,
+    setupFiles: ['./tests/unit/setup.ts'],
+    exclude: [...configDefaults.exclude, 'tests/e2e/**'],
+  },
 });

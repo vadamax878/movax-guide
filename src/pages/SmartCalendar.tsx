@@ -1,11 +1,34 @@
 // MOVAX GUIDE — Smart Calendar page.
 // Fully free calendar system. No Frosty or paid API required.
 // Uses local events (community-known + user-editable) persisted in localStorage.
-// Tries free Whiteout Stats endpoints (state, SVS) but degrades gracefully.
+// Tries free Whiteout Stats endpoints (state, SVS) and degrades gracefully.
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
+import {
+  Calculator,
+  Calendar as CalendarIcon,
+  CalendarClock,
+  CalendarDays,
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  Clock,
+  Info,
+  Pencil,
+  Plus,
+  RefreshCw,
+  Search,
+  Shield,
+  Sparkles,
+  Trash2,
+  X,
+} from 'lucide-react';
 import Layout from '../components/layout/Layout';
+import ArcticCard from '../components/ui/ArcticCard';
+import StatTile from '../components/ui/StatTile';
+import ActionBadge from '../components/ui/ActionBadge';
+import SectionHeading from '../components/ui/SectionHeading';
 import { useLang } from '../i18n';
 import {
   useStateData,
@@ -120,68 +143,68 @@ export function saveUserEvents(events: UserEvent[]) {
 const COPY = {
   ar: {
     title: 'التقويم الذكي', titleEn: 'Smart Calendar',
-    kicker: 'الفعاليات والمقاطعة', subtitle: 'تقويم الفعاليات وحرب الولايات — نظام مجاني بالكامل، لا يحتاج مفتاحاً أو اشتراكاً.',
-    stateSelector: 'المقاطعة', statePlaceholder: 'رقم المقاطعة (مثال: 4701)',
+    kicker: 'الفعاليات والمقاطعة', subtitle: 'تقويم الفعاليات وحرب الولايات — نظام مجاني بالكامل مع حفظ محلي لأحداث تحالفك.',
+    statePlaceholder: 'رقم المقاطعة (مثال: 4701)',
     refreshBtn: 'تحديث', refreshing: 'جارٍ التحديث…',
-    noEvents: 'لا توجد فعاليات مجدولة.', noSvS: 'لا توجد بيانات SVS متاحة.',
-    monthlyView: 'عرض شهري', weeklyView: 'عرض أسبوعي', upcomingView: 'القادم',
-    today: 'اليوم', upcoming: 'القادم', ongoing: 'جاري', ended: 'انتهت',
+    noEvents: 'لا توجد فعاليات مطابقة.', noSvS: 'لا توجد بيانات SVS متاحة حاليًا لهذا المصدر.',
+    monthlyView: 'شهري', weeklyView: 'أسبوعي', upcomingView: 'القادم',
+    upcoming: 'القادم', ongoing: 'جاري الآن', ended: 'المنتهي',
     timeRemaining: 'الوقت المتبقي', startsIn: 'تبدأ بعد', endedAgo: 'انتهت منذ',
-    eventDetails: 'تفاصيل الحدث', category: 'الفئة', startTime: 'وقت البداية', endTime: 'وقت النهاية',
-    preparationTips: 'نصائح الاستعداد', prepare: 'ما ينبغي توفيره', avoid: 'ما لا ينبغي صرفه قبل الحدث',
-    calculatorLink: 'اربط بحاسبة التطوير', calculatorNote: 'خطط لترقياتك قبل الفعالية.',
-    infoCertain: 'معلومة مؤكدة', infoCommunity: 'نصيحة مجتمعية', infoMovax: 'اقتراح MOVAX',
+    category: 'الفئة', startTime: 'البداية', endTime: 'النهاية',
+    preparationTips: 'نصائح الاستعداد',
+    calculatorLink: 'فتح حاسبة التطوير', calculatorNote: 'خطّط لترقياتك قبل بداية الفعاليات الكبرى.',
     svsTitle: 'حرب الولايات (SVS)', svsMatchup: 'المباراة الحالية', svsSeason: 'الموسم', svsStage: 'المرحلة',
     svsState: 'دولتنا', svsOpponent: 'الخصم', svsScore: 'النقاط', svsHistory: 'سجل SVS',
-    svsNoMatchup: 'لا توجد مباراة SVS حالية.', svsNoHistory: 'لا يوجد سجل SVS متاح.',
-    loading: 'جارٍ التحميل…', error: 'خطأ في جلب البيانات.', networkError: 'تعذر الاتصال بالخادم.',
-    timezone: 'التوقيت', timezoneEgypt: 'توقيت مصر (UTC+2)',
-    calendarFreeNote: 'التقويم مجاني بالكامل — لا يحتاج مفتاحاً أو اشتراكاً.',
-    calendarEstimatedNote: 'بعض المواعيد تقديرية بناءً على جداول مجتمع اللعبة، وليست مواعيد رسمية من API.',
+    calendarFreeNote: 'مجاني بالكامل — بدون اشتراك أو مفتاح API.',
+    calendarEstimatedNote: 'المواعيد المجتمعية تقديرية وليست إعلانًا رسميًا.',
     addEventBtn: 'إضافة حدث',
+    closeFormBtn: 'إغلاق النموذج',
     editEvent: 'تعديل',
     deleteEvent: 'حذف',
-    saveEvent: 'حفظ',
+    saveEvent: 'حفظ الحدث',
+    updateEventBtn: 'حفظ التعديل',
     cancelEvent: 'إلغاء',
     eventName: 'اسم الحدث',
     eventCategory: 'الفئة',
     eventStart: 'وقت البداية',
     eventEnd: 'وقت النهاية',
     eventEstimated: 'الموعد تقديري (غير مؤكد)',
-    eventSourceCommunity: 'مجتمع اللعبة',
-    eventSourceLocal: 'مخصص محلياً',
-    eventSourceApi: 'واجهة برمجة (مجاني)',
+    eventSourceCommunity: 'مجتمعي',
+    eventSourceLocal: 'محلي',
+    eventSourceApi: 'API مجاني',
     sourceConfirmed: 'مؤكد',
     sourceEstimated: 'تقديري',
-    eventAdded: 'تم إضافة الحدث.',
+    eventAdded: 'تم إضافة الحدث محليًا.',
     eventUpdated: 'تم تحديث الحدث.',
     eventDeleted: 'تم حذف الحدث.',
-    localStorageNote: 'الأحداث المضافة محلياً تُحفظ في متصفحك فقط.',
+    localStorageNote: 'الأحداث المضافة تُحفظ بأمان داخل متصفحك فقط.',
+    searchPh: 'ابحث في الأحداث…',
+    allCats: 'الكل',
+    localModeTitle: 'وضع العمل المحلي نشط',
+    localModeDesc: 'المصدر الخارجي غير متصل حاليًا؛ تُعرض الأحداث المجتمعية وأحداثك المحفوظة محليًا بشكل طبيعي.',
   },
   en: {
     title: 'Smart Calendar', titleEn: 'التقويم الذكي',
-    kicker: 'Events & State', subtitle: 'Calendar of events and SVS — completely free, no key or subscription required.',
-    stateSelector: 'State', statePlaceholder: 'State ID (e.g. 4701)',
+    kicker: 'Events & State', subtitle: 'Events and SVS calendar — completely free with local storage for your alliance schedule.',
+    statePlaceholder: 'State ID (e.g. 4701)',
     refreshBtn: 'Refresh', refreshing: 'Refreshing…',
-    noEvents: 'No events scheduled.', noSvS: 'No SVS data available.',
-    monthlyView: 'Monthly View', weeklyView: 'Weekly View', upcomingView: 'Upcoming',
-    today: 'Today', upcoming: 'Upcoming', ongoing: 'Ongoing', ended: 'Ended',
+    noEvents: 'No matching events found.', noSvS: 'No SVS data available from the external source right now.',
+    monthlyView: 'Monthly', weeklyView: 'Weekly', upcomingView: 'Upcoming',
+    upcoming: 'Upcoming', ongoing: 'Ongoing', ended: 'Ended',
     timeRemaining: 'Time Remaining', startsIn: 'Starts in', endedAgo: 'Ended',
-    eventDetails: 'Event Details', category: 'Category', startTime: 'Start Time', endTime: 'End Time',
-    preparationTips: 'Preparation Tips', prepare: 'What to Prepare', avoid: 'What Not to Spend Before Event',
-    calculatorLink: 'Link to Upgrade Calculator', calculatorNote: 'Plan your upgrades before the event.',
-    infoCertain: 'Confirmed Info', infoCommunity: 'Community Tip', infoMovax: 'MOVAX Suggestion',
+    category: 'Category', startTime: 'Start', endTime: 'End',
+    preparationTips: 'Preparation Tips',
+    calculatorLink: 'Open Upgrade Calculator', calculatorNote: 'Plan upgrades before major events begin.',
     svsTitle: 'State vs State (SVS)', svsMatchup: 'Current Matchup', svsSeason: 'Season', svsStage: 'Stage',
     svsState: 'Our State', svsOpponent: 'Opponent', svsScore: 'Score', svsHistory: 'SVS History',
-    svsNoMatchup: 'No current SVS matchup.', svsNoHistory: 'No SVS history available.',
-    loading: 'Loading…', error: 'Error loading data.', networkError: 'Cannot connect to server.',
-    timezone: 'Timezone', timezoneEgypt: 'Egypt Time (UTC+2)',
-    calendarFreeNote: 'The calendar is completely free — no key or subscription required.',
-    calendarEstimatedNote: 'Some dates are estimated based on community schedules, not official API data.',
+    calendarFreeNote: 'Completely free — no subscription or API key needed.',
+    calendarEstimatedNote: 'Community dates are estimated, not official API schedules.',
     addEventBtn: 'Add Event',
+    closeFormBtn: 'Close form',
     editEvent: 'Edit',
     deleteEvent: 'Delete',
-    saveEvent: 'Save',
+    saveEvent: 'Save event',
+    updateEventBtn: 'Save changes',
     cancelEvent: 'Cancel',
     eventName: 'Event name',
     eventCategory: 'Category',
@@ -193,10 +216,14 @@ const COPY = {
     eventSourceApi: 'API (free)',
     sourceConfirmed: 'Confirmed',
     sourceEstimated: 'Estimated',
-    eventAdded: 'Event added.',
+    eventAdded: 'Event added locally.',
     eventUpdated: 'Event updated.',
     eventDeleted: 'Event deleted.',
-    localStorageNote: 'Locally added events are saved in your browser only.',
+    localStorageNote: 'Custom events are safely saved in your browser only.',
+    searchPh: 'Search events…',
+    allCats: 'All',
+    localModeTitle: 'Local schedule mode active',
+    localModeDesc: 'External live stats source is currently unavailable; community schedules and your local events continue working normally.',
   },
 };
 
@@ -206,10 +233,10 @@ function getTipsForEvent(name: string, lang: Lang) {
 
   if (lower.includes('rally') || lower.includes('hero rally')) {
     tips.push({ type: 'community', text: lang === 'ar' ? 'احفظ التسريعات لاستخدامها في جمع النقاط أثناء rally الأبطال.' : 'Save speedups for hero rally point collection.' });
-    tips.push({ type: 'movax', text: lang === 'ar' ? 'رابط: استخدم حاسبة التطوير لتحديد مدة تحسين المباني قبل الحدث.' : 'Link: Use Upgrade Calculator to plan building improvements before the event.' });
+    tips.push({ type: 'movax', text: lang === 'ar' ? 'استخدم حاسبة التطوير لتحديد مدة تحسين المباني قبل الحدث.' : 'Use Upgrade Calculator to plan building improvements before the event.' });
   }
   if (lower.includes('bear') || lower.includes('dragon') || lower.includes('monster')) {
-    tips.push({ type: 'community', text: lang === 'ar' ? 'جهز القوات والتسريعات لصيد الوحوش.' : 'Prepare troops and speedups for monster hunting.' });
+    tips.push({ type: 'community', text: lang === 'ar' ? 'جهّز القوات والتسريعات لصيد الوحوش.' : 'Prepare troops and speedups for monster hunting.' });
   }
   if (lower.includes('svs') || lower.includes('كسر') || lower.includes('war')) {
     tips.push({ type: 'community', text: lang === 'ar' ? 'تجنب إنفاق الموارد قبل SVS؛ احفظها ليوم المعركة.' : 'Avoid spending resources before SVS; save them for battle day.' });
@@ -223,11 +250,9 @@ function getTipsForEvent(name: string, lang: Lang) {
   if (lower.includes('migration') || lower.includes('هجرة')) {
     tips.push({ type: 'certain', text: lang === 'ar' ? 'الهجرة تتطلب شروطًا محددة من القوة والمستوى.' : 'Migration requires specific power and level conditions.' });
   }
-
   if (tips.length === 0) {
     tips.push({ type: 'community', text: lang === 'ar' ? 'لا توجد نصائح محددة لهذا النوع من الفعاليات.' : 'No specific tips for this event type.' });
   }
-
   return tips;
 }
 
@@ -240,20 +265,19 @@ export function formatTimeRemaining(beginTs: number, endTs: number, lang: Lang):
     const days = Math.floor(diff / 86400);
     const hours = Math.floor((diff % 86400) / 3600);
     const minutes = Math.floor((diff % 3600) / 60);
-    if (days > 0) return `${c.startsIn} ${days}${lang === 'ar' ? ' يوم' : ' days'} ${hours}${lang === 'ar' ? ' ساعة' : ' hours'}`;
-    if (hours > 0) return `${c.startsIn} ${hours}${lang === 'ar' ? ' ساعة' : ' hours'} ${minutes}${lang === 'ar' ? ' دقيقة' : ' minutes'}`;
-    return `${c.startsIn} ${minutes}${lang === 'ar' ? ' دقيقة' : ' minutes'}`;
+    if (days > 0) return `${c.startsIn} ${days}${lang === 'ar' ? ' يوم' : 'd'} ${hours}${lang === 'ar' ? ' ساعة' : 'h'}`;
+    if (hours > 0) return `${c.startsIn} ${hours}${lang === 'ar' ? ' ساعة' : 'h'} ${minutes}${lang === 'ar' ? ' دقيقة' : 'm'}`;
+    return `${c.startsIn} ${minutes}${lang === 'ar' ? ' دقيقة' : 'm'}`;
   } else if (now < endTs) {
     const diff = endTs - now;
     const days = Math.floor(diff / 86400);
     const hours = Math.floor((diff % 86400) / 3600);
     const minutes = Math.floor((diff % 3600) / 60);
-    if (days > 0) return `${c.timeRemaining} ${days}${lang === 'ar' ? ' يوم' : ' days'} ${hours}${lang === 'ar' ? ' ساعة' : ' hours'}`;
-    if (hours > 0) return `${c.timeRemaining} ${hours}${lang === 'ar' ? ' ساعة' : ' hours'} ${minutes}${lang === 'ar' ? ' دقيقة' : ' minutes'}`;
-    return `${c.timeRemaining} ${minutes}${lang === 'ar' ? ' دقيقة' : ' minutes'}`;
-  } else {
-    return c.endedAgo;
+    if (days > 0) return `${c.timeRemaining} ${days}${lang === 'ar' ? ' يوم' : 'd'} ${hours}${lang === 'ar' ? ' ساعة' : 'h'}`;
+    if (hours > 0) return `${c.timeRemaining} ${hours}${lang === 'ar' ? ' ساعة' : 'h'} ${minutes}${lang === 'ar' ? ' دقيقة' : 'm'}`;
+    return `${c.timeRemaining} ${minutes}${lang === 'ar' ? ' دقيقة' : 'm'}`;
   }
+  return c.endedAgo;
 }
 
 export function formatEventTime(ts: number, lang: Lang): string {
@@ -261,10 +285,14 @@ export function formatEventTime(ts: number, lang: Lang): string {
   try {
     const egyptTs = ts * 1000 + EGYPT_OFFSET * 3600 * 1000;
     const d = new Date(egyptTs);
-    if (lang === 'ar') {
-      return d.toLocaleString('ar-EG', { year: 'numeric', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false });
-    }
-    return d.toLocaleString('en-US', { year: 'numeric', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false });
+    return d.toLocaleString(lang === 'ar' ? 'ar-EG' : 'en-US', {
+      year: 'numeric',
+      month: 'numeric',
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    });
   } catch {
     return '—';
   }
@@ -277,39 +305,63 @@ export function formatNumber(n: number | null | undefined): string {
 
 export default function SmartCalendar() {
   const { lang, t } = useLang();
+  const ar = lang === 'ar';
   const c = COPY[lang];
-  const [searchParams] = useSearchParams();
+  const Crumb = ar ? ChevronLeft : ChevronRight;
+  const PrevIcon = ar ? ChevronRight : ChevronLeft;
+  const NextIcon = ar ? ChevronLeft : ChevronRight;
+
+  const [searchParams, setSearchParams] = useSearchParams();
   const stateIdFromUrl = searchParams.get('state');
-  const stateId = stateIdFromUrl ? Number(stateIdFromUrl) : DEFAULT_STATE_ID;
+  const parsedUrlState = stateIdFromUrl ? Number(stateIdFromUrl) : NaN;
+  const stateId = Number.isFinite(parsedUrlState) && parsedUrlState > 0 ? parsedUrlState : DEFAULT_STATE_ID;
+
+  const [stateInput, setStateInput] = useState(String(stateId));
   const [view, setView] = useState<'monthly' | 'weekly' | 'upcoming' | 'ended'>('upcoming');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [categoryFilter, setCategoryFilter] = useState<string>('all');
   const [showAddForm, setShowAddForm] = useState(false);
   const [editId, setEditId] = useState<string | null>(null);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
+  const [formError, setFormError] = useState<string | null>(null);
 
   const [userEvents, setUserEvents] = useState<UserEvent[]>(() => loadUserEvents());
 
-  // Persist user events to localStorage whenever they change.
   useEffect(() => {
     saveUserEvents(userEvents);
   }, [userEvents]);
 
-  const { data: stateData, loading: stateLoading, error: stateError } = useStateData(
-    stateId,
-    { cacheTtlMs: 300_000 }
-  );
-  const { data: svsData, loading: svsLoading, error: svsError } = useSvS(stateId, { cacheTtlMs: 300_000 });
-  const { data: svsScoresData } = useSvSScores(stateId, { cacheTtlMs: 300_000 });
-  const { data: svsHistoryData } = useSvSHistory(stateId, { cacheTtlMs: 300_000 });
+  useEffect(() => {
+    setStateInput(String(stateId));
+  }, [stateId]);
+
+  const { data: stateData, loading: stateLoading, error: stateError, refetch: refetchState } = useStateData(stateId, { cacheTtlMs: 300_000 });
+  const { data: svsData, loading: svsLoading, error: svsError, refetch: refetchSvs } = useSvS(stateId, { cacheTtlMs: 300_000 });
+  const { data: svsScoresData, refetch: refetchScores } = useSvSScores(stateId, { cacheTtlMs: 300_000 });
+  const { data: svsHistoryData, refetch: refetchHistory } = useSvSHistory(stateId, { cacheTtlMs: 300_000 });
 
   const apiFailed = Boolean(stateError || svsError);
-  const apiSource = apiFailed ? 'محلي (المصدر الخارجي غير متاح)' : 'واجهة برمجة (مجاني)';
-  const apiSourceEn = apiFailed ? 'Local (external source unavailable)' : 'API (free)';
+
+  const handleStateRefresh = () => {
+    const next = Number(stateInput.trim());
+    if (Number.isFinite(next) && next > 0 && next !== stateId) {
+      setSearchParams({ state: String(next) });
+    } else {
+      void refetchState({ skipCache: true });
+      void refetchSvs({ skipCache: true });
+      void refetchScores({ skipCache: true });
+      void refetchHistory({ skipCache: true });
+    }
+  };
 
   const svsMatchup = svsData as { season: number; stage: string; state: { kid: number; name?: string | null }; opponent: { kid: number; name?: string | null } } | null;
   const svsScores = svsScoresData as { season: number; stage: string; state: number; opponent: number; score: number; opponent_score: number; days: Array<{ day: number; name: string; status: string; begin_ts: number; end_ts: number; state_score: number; opponent_score: number }> } | null;
   const svsHistory = svsHistoryData as { svs?: Array<{ season: number; date: string; ts: number; opponent: number; prep: string; castle: string | null; result: string; pending: boolean; prep_score: number | null; opponent_prep_score: number | null; prep_days: Array<{ day: number; name: string; status: string; begin_ts: number; end_ts: number }> }> } | null;
 
-  // --- Event management ---
+  const flashStatus = useCallback((msg: string) => {
+    setStatusMsg(msg);
+    window.setTimeout(() => setStatusMsg(null), 2600);
+  }, []);
 
   const addEvent = useCallback((ev: Omit<UserEvent, 'id' | 'createdAt'>) => {
     const newEvent: UserEvent = {
@@ -322,9 +374,9 @@ export default function SmartCalendar() {
       saveUserEvents(next);
       return next;
     });
-    setStatusMsg(c.eventAdded);
+    flashStatus(c.eventAdded);
     setShowAddForm(false);
-  }, [c.eventAdded]);
+  }, [c.eventAdded, flashStatus]);
 
   const updateEvent = useCallback((id: string, changes: Partial<Pick<UserEvent, 'name' | 'category' | 'beginTs' | 'endTs' | 'isEstimated'>>) => {
     setUserEvents((prev) => {
@@ -332,9 +384,10 @@ export default function SmartCalendar() {
       saveUserEvents(next);
       return next;
     });
-    setStatusMsg(c.eventUpdated);
+    flashStatus(c.eventUpdated);
     setEditId(null);
-  }, [c.eventUpdated]);
+    setShowAddForm(false);
+  }, [c.eventUpdated, flashStatus]);
 
   const deleteEvent = useCallback((id: string) => {
     setUserEvents((prev) => {
@@ -342,11 +395,10 @@ export default function SmartCalendar() {
       saveUserEvents(next);
       return next;
     });
-    setStatusMsg(c.eventDeleted);
+    flashStatus(c.eventDeleted);
     if (editId === id) setEditId(null);
-  }, [c.eventDeleted, editId]);
+  }, [c.eventDeleted, editId, flashStatus]);
 
-  // Combine community defaults + user events + API SVS days into one calendar list.
   const communityEvents: CalendarEvent[] = useMemo(() => {
     return buildCommunityEvents().map((ev) => ({
       ...ev,
@@ -354,50 +406,63 @@ export default function SmartCalendar() {
     }));
   }, []);
 
-  const userCalendarEvents: CalendarEvent[] = useMemo(() => {
-    return userEvents.map((ev) => ({
-      id: ev.id,
-      name: ev.name,
-      category: ev.category,
-      beginTs: ev.beginTs,
-      endTs: ev.endTs,
-      source: 'local' as const,
-      isEstimated: ev.isEstimated,
-    }));
-  }, [userEvents]);
+  const userCalendarEvents: CalendarEvent[] = useMemo(
+    () =>
+      userEvents.map((ev) => ({
+        id: ev.id,
+        name: ev.name,
+        category: ev.category,
+        beginTs: ev.beginTs,
+        endTs: ev.endTs,
+        source: 'local' as const,
+        isEstimated: ev.isEstimated,
+      })),
+    [userEvents]
+  );
 
   const svsEvents: CalendarEvent[] = useMemo(() => {
-    const events: CalendarEvent[] = [];
-    if (svsScores?.days) {
-      for (const day of svsScores.days) {
-        events.push({
-          id: `svs-${svsScores.season}-day-${day.day}`,
-          name: `SVS ${c.svsState} Day ${day.name}`,
-          category: 'SVS',
-          beginTs: day.begin_ts,
-          endTs: day.end_ts,
-          source: 'api',
-          isEstimated: false,
-        });
-      }
-    }
-    return events;
+    if (!svsScores?.days) return [];
+    return svsScores.days.map((day) => ({
+      id: `svs-${svsScores.season}-day-${day.day}`,
+      name: `SVS ${c.svsState} Day ${day.name}`,
+      category: 'SVS',
+      beginTs: day.begin_ts,
+      endTs: day.end_ts,
+      source: 'api' as const,
+      isEstimated: false,
+    }));
   }, [svsScores, c.svsState]);
 
-  const allEvents = useMemo(() => {
-    return [...communityEvents, ...userCalendarEvents, ...svsEvents].sort((a, b) => a.beginTs - b.beginTs);
-  }, [communityEvents, userCalendarEvents, svsEvents]);
+  const allEvents = useMemo(
+    () => [...communityEvents, ...userCalendarEvents, ...svsEvents].sort((a, b) => a.beginTs - b.beginTs),
+    [communityEvents, userCalendarEvents, svsEvents]
+  );
+
+  const categories = useMemo(
+    () => Array.from(new Set(allEvents.map((e) => e.category).filter(Boolean))),
+    [allEvents]
+  );
+
+  const filteredEvents = useMemo(() => {
+    const q = searchQuery.trim().toLocaleLowerCase('ar');
+    return allEvents.filter((e) => {
+      if (categoryFilter !== 'all' && e.category !== categoryFilter) return false;
+      if (q && !e.name.toLocaleLowerCase('ar').includes(q) && !e.category.toLocaleLowerCase('ar').includes(q)) return false;
+      return true;
+    });
+  }, [allEvents, categoryFilter, searchQuery]);
 
   const now = Date.now() / 1000;
-  const upcomingEvents = allEvents.filter((e) => e.beginTs > now);
-  const ongoingEvents = allEvents.filter((e) => e.beginTs <= now && e.endTs > now);
-  const endedEvents = allEvents.filter((e) => e.endTs <= now);
+  const upcomingEvents = filteredEvents.filter((e) => e.beginTs > now);
+  const ongoingEvents = filteredEvents.filter((e) => e.beginTs <= now && e.endTs > now);
+  const endedEvents = filteredEvents.filter((e) => e.endTs <= now);
 
   const [currentMonth, setCurrentMonth] = useState(new Date());
   const [currentWeek, setCurrentWeek] = useState(new Date());
 
-  const weekdayNames = lang === 'ar'
-    ? ['السبت', 'الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة']
+  // Aligned strictly with Date.getDay() === 0 (Sunday)
+  const weekdayNames = ar
+    ? ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت']
     : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
   function eventsOnDay(events: CalendarEvent[], dayTs: number): CalendarEvent[] {
@@ -418,7 +483,7 @@ export default function SmartCalendar() {
     const start = new Date(first);
     start.setDate(start.getDate() - first.getDay());
     const days: Date[] = [];
-    let d = new Date(start);
+    const d = new Date(start);
     while (d <= last || d.getDay() !== 0) {
       days.push(new Date(d));
       d.setDate(d.getDate() + 1);
@@ -429,8 +494,7 @@ export default function SmartCalendar() {
 
   function getWeekDays(date: Date): Date[] {
     const day = new Date(date);
-    const offset = day.getDay();
-    day.setDate(day.getDate() - offset);
+    day.setDate(day.getDate() - day.getDay());
     const days: Date[] = [];
     for (let i = 0; i < 7; i++) {
       days.push(new Date(day));
@@ -439,15 +503,10 @@ export default function SmartCalendar() {
     return days;
   }
 
-  function formatDay(date: Date, lang: Lang): string {
-    return date.toLocaleDateString(lang === 'ar' ? 'ar-EG' : 'en-US', { day: 'numeric' });
-  }
+  const formatDay = (date: Date) => date.toLocaleDateString(ar ? 'ar-EG' : 'en-US', { day: 'numeric' });
+  const formatMonthYear = (date: Date) => date.toLocaleDateString(ar ? 'ar-EG' : 'en-US', { month: 'long', year: 'numeric' });
 
-  function formatMonthYear(date: Date, lang: Lang): string {
-    return date.toLocaleDateString(lang === 'ar' ? 'ar-EG' : 'en-US', { month: 'long', year: 'numeric' });
-  }
-
-  // --- Add / edit form state ---
+  // Form state
   const [formName, setFormName] = useState('');
   const [formCategory, setFormCategory] = useState('');
   const [formBegin, setFormBegin] = useState('');
@@ -458,12 +517,15 @@ export default function SmartCalendar() {
     e.preventDefault();
     const beginTs = Math.floor(new Date(formBegin).getTime() / 1000);
     const endTs = Math.floor(new Date(formEnd).getTime() / 1000);
-    if (!formName || !formCategory || !formBegin || !formEnd || endTs <= beginTs) return;
-
+    if (!formName.trim() || !formCategory.trim() || !formBegin || !formEnd || !Number.isFinite(beginTs) || !Number.isFinite(endTs) || endTs <= beginTs) {
+      setFormError(ar ? 'يرجى تعبئة جميع الحقول والتأكد أن وقت النهاية بعد البداية.' : 'Fill all fields and ensure end time is after start time.');
+      return;
+    }
+    setFormError(null);
     if (editId) {
-      updateEvent(editId, { name: formName, category: formCategory, beginTs, endTs, isEstimated: formEstimated });
+      updateEvent(editId, { name: formName.trim(), category: formCategory.trim(), beginTs, endTs, isEstimated: formEstimated });
     } else {
-      addEvent({ name: formName, category: formCategory, beginTs, endTs, isEstimated: formEstimated });
+      addEvent({ name: formName.trim(), category: formCategory.trim(), beginTs, endTs, isEstimated: formEstimated });
     }
     setFormName('');
     setFormCategory('');
@@ -475,6 +537,7 @@ export default function SmartCalendar() {
   const handleEdit = (ev: UserEvent) => {
     setEditId(ev.id);
     setShowAddForm(true);
+    setFormError(null);
     setFormName(ev.name);
     setFormCategory(ev.category);
     setFormBegin(new Date(ev.beginTs * 1000).toISOString().slice(0, 16));
@@ -482,396 +545,381 @@ export default function SmartCalendar() {
     setFormEstimated(ev.isEstimated);
   };
 
-  const viewItems: Array<{ key: 'monthly' | 'weekly' | 'upcoming' | 'ended'; label: string }> = [
+  const viewItems: Array<{ key: 'upcoming' | 'monthly' | 'weekly' | 'ended'; label: string }> = [
+    { key: 'upcoming', label: c.upcomingView },
     { key: 'monthly', label: c.monthlyView },
     { key: 'weekly', label: c.weeklyView },
-    { key: 'upcoming', label: c.upcomingView },
     { key: 'ended', label: c.ended },
   ];
 
+  const todayIso = new Date().toDateString();
+
   return (
     <Layout>
-      <nav className="container mx-auto px-4 md:px-8 mb-4 flex items-center gap-1 text-white/40 text-xs sm:text-sm">
-        <Link to="/" className="hover:text-white transition-colors">{t('home')}</Link>
-        <span aria-hidden>/</span>
-        <span className="text-amber-500 font-medium">{c.title}</span>
+      {/* Breadcrumb */}
+      <nav className="mb-4 flex items-center gap-1.5 text-xs text-[#7A8FA9]" aria-label={ar ? 'مسار التصفح' : 'Breadcrumb'}>
+        <Link to="/" className="hover:text-[#F2F6FB] transition-colors">{t('home')}</Link>
+        <Crumb className="w-3.5 h-3.5 text-[#5D718C]" />
+        <span className="text-emerald-300 font-semibold">{c.title}</span>
       </nav>
 
-      <section className="glass-3d p-6 md:p-10 rounded-[24px] mb-8">
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-6">
-          <div>
-            <span className="text-[#7FB0BE] text-xs font-bold uppercase tracking-wider mb-1 block">{c.kicker}</span>
-            <h1 className="font-heading font-bold text-2xl md:text-3xl text-white">{c.title}</h1>
-            <p className="text-[#929EAD] text-sm mt-1">{c.subtitle}</p>
-            <p className="text-[#929EAD] text-xs mt-1">{c.calendarFreeNote}</p>
-            <p className="text-[#929EAD] text-xs mt-1">{c.calendarEstimatedNote}</p>
-            <p className="text-[#929EAD] text-xs mt-1">{c.localStorageNote}</p>
+      {/* Command Header */}
+      <ArcticCard variant="cyan" hudCorners className="p-6 md:p-8 mb-6 relative overflow-hidden">
+        <div
+          className="absolute -top-24 -end-16 w-72 h-72 rounded-full pointer-events-none"
+          style={{ background: 'radial-gradient(circle, rgba(52,211,153,0.14) 0%, transparent 70%)' }}
+          aria-hidden
+        />
+        <div className="relative flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+          <div className="space-y-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <ActionBadge tone="emerald">
+                <CalendarClock className="w-3 h-3" />
+                {c.kicker}
+              </ActionBadge>
+              <ActionBadge tone="slate" className="tabular-nums">
+                #{stateId}
+              </ActionBadge>
+            </div>
+            <h1 className="font-heading font-extrabold text-3xl md:text-4xl text-white tracking-tight">
+              {c.title}
+            </h1>
+            <p className="text-xs md:text-sm text-[#93A5BD] max-w-2xl leading-6">{c.subtitle}</p>
+            <p className="text-[11px] text-[#7A8FA9]">
+              {c.calendarFreeNote} · {c.localStorageNote}
+            </p>
           </div>
-          <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
+
+          <div className="flex items-center gap-2 w-full sm:w-auto shrink-0">
             <input
               type="number"
-              defaultValue={stateIdFromUrl ?? ''}
+              value={stateInput}
+              onChange={(e) => setStateInput(e.target.value)}
+              onKeyDown={(e) => { if (e.key === 'Enter') handleStateRefresh(); }}
               placeholder={c.statePlaceholder}
-              className="w-full ps-3 pe-3 py-2.5 bg-[#101722] border border-white/10 rounded-xl text-sm text-white placeholder:text-[#68788c] focus:outline-none focus:border-[#D6AE63]/70"
+              aria-label={c.statePlaceholder}
+              className="w-full sm:w-44 px-3 py-2.5 bg-[#070C16] border border-white/[0.1] rounded-xl text-sm text-white tabular-nums placeholder:text-[#5D718C] focus:outline-none focus:border-[#55C8D9]/60"
             />
             <button
               type="button"
+              onClick={handleStateRefresh}
               disabled={stateLoading || svsLoading}
-              className="px-4 py-2.5 bg-[#D6AE63] text-black font-bold rounded-xl hover:bg-[#EAD9A8] transition-colors disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-gradient-to-l from-[#B8934A] to-[#D6AE63] text-[#080E18] font-bold text-xs md:text-sm hover:brightness-105 transition-all disabled:opacity-50 shrink-0"
             >
+              <RefreshCw className={`w-3.5 h-3.5 ${stateLoading || svsLoading ? 'animate-spin' : ''}`} />
               {stateLoading || svsLoading ? c.refreshing : c.refreshBtn}
             </button>
           </div>
         </div>
+      </ArcticCard>
 
-        {stateData && (
-          <div className="mb-4 p-3 rounded-xl bg-[#151F2D]/50 border border-white/5 text-sm">
-            <span className="font-bold text-white">#{stateData.kid}</span>
-            <span className="text-[#929EAD] ml-2">{stateData.name}</span>
-            <span className="text-[#929EAD] ml-2">· {formatNumber(stateData.player_count ?? 0)} players</span>
-            {stateData.age_days != null && (
-              <span className="text-[#929EAD] ml-2">· {stateData.age_days} day{stateData.age_days !== 1 ? 's' : ''} old</span>
-            )}
-          </div>
-        )}
+      {/* KPI Strip */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 mb-6">
+        <StatTile icon={CalendarDays} label={c.upcoming} value={upcomingEvents.length} accent="cyan" />
+        <StatTile icon={Clock} label={c.ongoing} value={ongoingEvents.length} accent="emerald" />
+        <StatTile icon={Sparkles} label={ar ? 'أحداثك المحلية' : 'Local Events'} value={userEvents.length} accent="gold" />
+        <StatTile icon={Shield} label={ar ? 'المقاطعة' : 'State'} value={`#${stateId}`} accent="amber" />
+      </div>
 
-        {/* Data source indicator */}
-        <div className={`mb-4 p-3 rounded-xl text-sm border ${apiFailed
-          ? 'bg-[#4A4A2A]/30 border-[#D6AE63]/50 text-[#D6AE63]'
-          : 'bg-[#1A3B1A]/30 border-[#4ADE80]/50 text-[#4ADE80]'}`}>
-          <span className="font-bold">{lang === 'ar' ? 'مصدر البيانات:' : 'Data source:'}</span>
-          <span className="ml-2">{lang === 'ar' ? apiSource : apiSourceEn}</span>
-          {apiFailed && (
-            <span className="ml-2 text-[10px] opacity-80">{lang === 'ar' ? 'يتم استخدام أحداث محلية مجتمعية.' : 'Using local community events.'}</span>
+      {/* Live State Summary OR Calm Local Mode Notice (no scary red error banners) */}
+      {stateData ? (
+        <ArcticCard className="p-4 mb-5 flex flex-wrap items-center gap-3 text-xs md:text-sm">
+          <ActionBadge tone="emerald">#{stateData.kid}</ActionBadge>
+          <span className="font-bold text-white">{stateData.name}</span>
+          <span className="text-[#93A5BD] tabular-nums">· {formatNumber(stateData.player_count ?? 0)} {ar ? 'لاعب' : 'players'}</span>
+          {stateData.age_days != null && (
+            <span className="text-[#93A5BD] tabular-nums">· {ar ? `${stateData.age_days} يوم` : `${stateData.age_days} days`}</span>
           )}
-        </div>
-
-        {(stateError || svsError) && (
-          <div className="mb-4 p-3 rounded-xl bg-[#5B2A2A]/30 border border-[#8B3A3A]/50 text-[#F4A3A3] text-sm">
-            <div className="font-bold">{lang === 'ar' ? 'فشل جلب البيانات الخارجية:' : 'External data fetch failed:'}</div>
-            <div className="text-[11px] mt-1">{stateError || svsError || c.error}</div>
-            <span className="text-[10px] text-[#F4A3A3]/70 block mt-1">{c.networkError}</span>
+        </ArcticCard>
+      ) : apiFailed ? (
+        <ArcticCard variant="subtle" className="p-4 mb-5 flex items-start gap-3 border-[#55C8D9]/20">
+          <Info className="w-4 h-4 text-[#55C8D9] shrink-0 mt-0.5" />
+          <div className="text-xs leading-5">
+            <p className="font-bold text-[#DCE8F5]">{c.localModeTitle}</p>
+            <p className="text-[#8195B0] mt-0.5">{c.localModeDesc}</p>
           </div>
-        )}
+        </ArcticCard>
+      ) : null}
 
-        {/* Add / Edit event form */}
-        <div className="mb-6">
+      {statusMsg && (
+        <div className="mb-4 rounded-xl bg-emerald-500/12 border border-emerald-400/30 px-4 py-2.5 text-xs font-semibold text-emerald-200 inline-flex items-center gap-2">
+          <Check className="w-4 h-4 text-emerald-400" />
+          {statusMsg}
+        </div>
+      )}
+
+      {/* Controls: Add Event + View Switch + Search + Category Filter */}
+      <ArcticCard className="p-4 md:p-5 mb-6 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="inline-flex flex-wrap rounded-xl bg-[#070C16] border border-white/[0.08] p-1 gap-1">
+            {viewItems.map((item) => (
+              <button
+                key={item.key}
+                type="button"
+                onClick={() => setView(item.key)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ${
+                  view === item.key
+                    ? 'bg-[#55C8D9]/18 text-[#9AE6F2] border border-[#55C8D9]/35'
+                    : 'text-[#8195B0] hover:text-white border border-transparent'
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+
           <button
             type="button"
             onClick={() => {
-              setShowAddForm(!showAddForm);
-              if (!showAddForm) { setEditId(null); setFormName(''); setFormCategory(''); setFormBegin(''); setFormEnd(''); setFormEstimated(true); }
+              const next = !showAddForm;
+              setShowAddForm(next);
+              setFormError(null);
+              if (next) {
+                setEditId(null);
+                setFormName('');
+                setFormCategory('');
+                setFormBegin('');
+                setFormEnd('');
+                setFormEstimated(true);
+              }
             }}
-            className="px-4 py-2.5 bg-[#D6AE63]/20 text-[#D6AE63] border border-[#D6AE63]/30 rounded-xl text-sm hover:bg-[#D6AE63]/40 transition-colors"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#D6AE63]/14 text-[#EED9A3] border border-[#D6AE63]/35 text-xs font-bold hover:bg-[#D6AE63]/22 transition-colors"
           >
-            {showAddForm ? 'إغلاق النموذج' : `+ ${c.addEventBtn}`}
+            {showAddForm ? <X className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
+            {showAddForm ? c.closeFormBtn : c.addEventBtn}
           </button>
-
-          {showAddForm && (
-            <div className="mt-4 p-4 bg-[#151F2D]/40 border border-white/10 rounded-xl space-y-3">
-              <form onSubmit={handleSubmit} className="space-y-3">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div>
-                    <label className="block text-xs text-[#929EAD] mb-1">{c.eventName}</label>
-                    <input
-                      type="text"
-                      value={formName}
-                      onChange={(e) => setFormName(e.target.value)}
-                      placeholder="مثل: Hero Rally"
-                      className="w-full ps-3 pe-3 py-2 bg-[#101722] border border-white/10 rounded-lg text-sm text-white focus:outline-none focus:border-[#D6AE63]/70"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs text-[#929EAD] mb-1">{c.eventCategory}</label>
-                    <input
-                      type="text"
-                      value={formCategory}
-                      onChange={(e) => setFormCategory(e.target.value)}
-                      placeholder="مثل: Rally / Monster / SVS"
-                      className="w-full ps-3 pe-3 py-2 bg-[#101722] border border-white/10 rounded-lg text-sm text-white focus:outline-none focus:border-[#D6AE63]/70"
-                    />
-                  </div>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div>
-                    <label className="block text-xs text-[#929EAD] mb-1">{c.eventStart}</label>
-                    <input
-                      type="datetime-local"
-                      value={formBegin}
-                      onChange={(e) => setFormBegin(e.target.value)}
-                      className="w-full ps-3 pe-3 py-2 bg-[#101722] border border-white/10 rounded-lg text-sm text-white focus:outline-none focus:border-[#D6AE63]/70"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs text-[#929EAD] mb-1">{c.eventEnd}</label>
-                    <input
-                      type="datetime-local"
-                      value={formEnd}
-                      onChange={(e) => setFormEnd(e.target.value)}
-                      className="w-full ps-3 pe-3 py-2 bg-[#101722] border border-white/10 rounded-lg text-sm text-white focus:outline-none focus:border-[#D6AE63]/70"
-                    />
-                  </div>
-                </div>
-                <div className="flex items-center gap-2">
-                  <input
-                    type="checkbox"
-                    checked={formEstimated}
-                    onChange={(e) => setFormEstimated(e.target.checked)}
-                    className="rounded bg-[#101722] border-white/10 text-[#D6AE63] focus:ring-[#D6AE63]"
-                  />
-                  <label className="text-xs text-[#B9C4D1] cursor-pointer">{c.eventEstimated}</label>
-                </div>
-                <div className="flex gap-2">
-                  <button
-                    type="submit"
-                    className="px-4 py-2 bg-[#D6AE63] text-black font-bold rounded-lg hover:bg-[#EAD9A8] transition-colors"
-                  >
-                    {editId ? 'تعديل' : c.saveEvent}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setShowAddForm(false);
-                      setEditId(null);
-                      setFormName(''); setFormCategory(''); setFormBegin(''); setFormEnd(''); setFormEstimated(true);
-                    }}
-                    className="px-4 py-2 bg-white/10 text-[#B9C4D1] rounded-lg hover:bg-white/20 transition-colors"
-                  >
-                    {c.cancelEvent}
-                  </button>
-                </div>
-              </form>
-            </div>
-          )}
         </div>
 
-        {statusMsg && (
-          <div className="mb-4 p-3 rounded-xl bg-[#1A3B1A]/30 border border-[#4A7C4A]/50 text-[#A3F4A3] text-sm">
-            {statusMsg}
-          </div>
-        )}
-
-        <div className="flex gap-1 mb-4">
-          {viewItems.map((item) => (
-            <button
-              key={item.key}
-              type="button"
-              onClick={() => setView(item.key)}
-              className={`px-3 py-1.5 rounded-lg text-sm text-[#B9C4D1] hover:text-white transition-colors ${view === item.key ? 'bg-[#D6AE63] text-black font-bold' : ''}`}
-            >
-              {item.label}
-            </button>
-          ))}
-        </div>
-
-        {view === 'upcoming' && (
-          <div className="space-y-3">
-            <h3 className="font-bold text-white text-lg">{c.upcoming}</h3>
-            {upcomingEvents.length === 0 ? (
-              <p className="text-[#929EAD] text-sm py-4">{c.noEvents}</p>
-            ) : (
-              <div className="space-y-2">
-                {upcomingEvents.map((ev) => (
-                  <div key={ev.id} className="bg-[#151F2D]/50 border border-white/5 rounded-xl p-3">
-                    <div className="flex items-center justify-between mb-2">
-                      <div className="font-bold text-white">{ev.name}</div>
-                      <div className="flex items-center gap-1">
-                        <span className={`text-[10px] px-2 py-0.5 rounded ${ev.isEstimated ? 'bg-[#4A4A2A]/30 text-[#D6AE63]' : 'bg-[#1A3B1A]/30 text-[#4ADE80]'}`}>
-                          {ev.isEstimated ? c.sourceEstimated : c.sourceConfirmed}
-                        </span>
-                        <span className={`text-[10px] px-2 py-0.5 rounded bg-white/10 text-[#7FB0BE]`}>
-                          {ev.source === 'community' ? c.eventSourceCommunity : ev.source === 'local' ? c.eventSourceLocal : c.eventSourceApi}
-                        </span>
-                        {ev.source === 'local' && (
-                          <div className="flex gap-1">
-                            <button
-                              type="button"
-                              onClick={() => {
-                                const ue = userEvents.find((e) => e.id === ev.id);
-                                if (ue) handleEdit(ue);
-                              }}
-                              className="text-[10px] text-[#7FB0BE] hover:text-white"
-                            >
-                              {c.editEvent}
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => {
-                                const ue = userEvents.find((e) => e.id === ev.id);
-                                if (ue) deleteEvent(ue.id);
-                              }}
-                              className="text-[10px] text-[#F4A3A3] hover:text-white"
-                            >
-                              {c.deleteEvent}
-                            </button>
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                    <div className="text-sm text-[#929EAD] space-y-1">
-                      <div className="flex justify-between">
-                        <span>{c.category}</span>
-                        <span>{ev.category}</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span>{c.startTime}</span>
-                        <span>{formatEventTime(ev.beginTs, lang)}</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span>{c.endTime}</span>
-                        <span>{formatEventTime(ev.endTs, lang)}</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span>{c.startsIn}</span>
-                        <span className="text-[#7FB0BE]">{formatTimeRemaining(ev.beginTs, ev.endTs, lang)}</span>
-                      </div>
-                    </div>
-                    <div className="mt-3 pt-2 border-t border-white/5">
-                      <div className="text-[10px] text-[#7FB0BE] uppercase tracking-wider mb-1">{c.preparationTips}</div>
-                      {getTipsForEvent(ev.name, lang).map((tip, i) => (
-                        <div key={i} className="flex items-start gap-2 text-xs text-[#B9C4D1]">
-                          <span className="shrink-0 text-[10px]">
-                            {tip.type === 'certain' ? '✓' : tip.type === 'community' ? '?' : '▸'}
-                          </span>
-                          <span>{tip.text}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
+        {/* Search & Category Chips */}
+        <div className="flex flex-col md:flex-row gap-3 md:items-center pt-3 border-t border-white/[0.06]">
+          <div className="relative md:w-72">
+            <Search className="w-4 h-4 absolute top-1/2 -translate-y-1/2 start-3 text-[#6D829E] pointer-events-none" />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder={c.searchPh}
+              className="w-full ps-9 pe-8 py-2 rounded-xl bg-[#070C16] border border-white/[0.08] text-xs text-white placeholder:text-[#5D718C] focus:outline-none focus:border-[#55C8D9]/60"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                aria-label={ar ? 'مسح' : 'Clear'}
+                className="absolute top-1/2 -translate-y-1/2 end-2.5 text-[#7A8FA9] hover:text-white"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
             )}
           </div>
-        )}
+          <div className="flex flex-wrap gap-1.5">
+            <button
+              type="button"
+              onClick={() => setCategoryFilter('all')}
+              className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-colors ${
+                categoryFilter === 'all' ? 'bg-[#D6AE63] text-[#05080F] border-[#D6AE63]' : 'bg-[#070C16] text-[#93A5BD] border-white/[0.06] hover:text-white'
+              }`}
+            >
+              {c.allCats}
+            </button>
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setCategoryFilter(cat)}
+                className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-colors ${
+                  categoryFilter === cat ? 'bg-[#D6AE63] text-[#05080F] border-[#D6AE63]' : 'bg-[#070C16] text-[#93A5BD] border-white/[0.06] hover:text-white'
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+        </div>
 
-        {view === 'monthly' && (
-          <div className="space-y-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <h3 className="font-bold text-white text-lg">{c.monthlyView}</h3>
-                <p className="text-[#929EAD] text-sm">{formatMonthYear(currentMonth, lang)}</p>
-              </div>
-              <div className="flex gap-2">
-                <button
-                  type="button"
-                  onClick={() => setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth() - 1, 1))}
-                  className="text-[#7FB0BE] hover:text-white"
-                  aria-label="previous month"
-                >
-                  ‹
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth() + 1, 1))}
-                  className="text-[#7FB0BE] hover:text-white"
-                  aria-label="next month"
-                >
-                  ›
-                </button>
+        {/* Add / Edit Form */}
+        {showAddForm && (
+          <form onSubmit={handleSubmit} className="pt-4 border-t border-white/[0.07] space-y-3">
+            {formError && (
+              <p className="text-xs text-rose-300 bg-rose-500/10 border border-rose-400/25 rounded-lg px-3 py-2">{formError}</p>
+            )}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label className="block">
+                <span className="block text-[11px] font-semibold text-[#93A5BD] mb-1">{c.eventName}</span>
+                <input
+                  type="text"
+                  value={formName}
+                  onChange={(e) => setFormName(e.target.value)}
+                  placeholder="Hero Rally"
+                  className="w-full px-3 py-2 bg-[#070C16] border border-white/[0.1] rounded-xl text-sm text-white focus:outline-none focus:border-[#55C8D9]/60"
+                />
+              </label>
+              <label className="block">
+                <span className="block text-[11px] font-semibold text-[#93A5BD] mb-1">{c.eventCategory}</span>
+                <input
+                  type="text"
+                  value={formCategory}
+                  onChange={(e) => setFormCategory(e.target.value)}
+                  placeholder="Rally / Monster / SVS"
+                  className="w-full px-3 py-2 bg-[#070C16] border border-white/[0.1] rounded-xl text-sm text-white focus:outline-none focus:border-[#55C8D9]/60"
+                />
+              </label>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label className="block">
+                <span className="block text-[11px] font-semibold text-[#93A5BD] mb-1">{c.eventStart}</span>
+                <input
+                  type="datetime-local"
+                  value={formBegin}
+                  onChange={(e) => setFormBegin(e.target.value)}
+                  className="w-full px-3 py-2 bg-[#070C16] border border-white/[0.1] rounded-xl text-sm text-white focus:outline-none focus:border-[#55C8D9]/60"
+                />
+              </label>
+              <label className="block">
+                <span className="block text-[11px] font-semibold text-[#93A5BD] mb-1">{c.eventEnd}</span>
+                <input
+                  type="datetime-local"
+                  value={formEnd}
+                  onChange={(e) => setFormEnd(e.target.value)}
+                  className="w-full px-3 py-2 bg-[#070C16] border border-white/[0.1] rounded-xl text-sm text-white focus:outline-none focus:border-[#55C8D9]/60"
+                />
+              </label>
+            </div>
+            <label className="inline-flex items-center gap-2 text-xs text-[#C8D5E6] cursor-pointer">
+              <input
+                type="checkbox"
+                checked={formEstimated}
+                onChange={(e) => setFormEstimated(e.target.checked)}
+                className="w-4 h-4 accent-[#D6AE63]"
+              />
+              {c.eventEstimated}
+            </label>
+            <div className="flex gap-2">
+              <button
+                type="submit"
+                className="px-5 py-2 rounded-xl bg-gradient-to-l from-[#B8934A] to-[#D6AE63] text-[#080E18] font-bold text-xs hover:brightness-105"
+              >
+                {editId ? c.updateEventBtn : c.saveEvent}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setShowAddForm(false);
+                  setEditId(null);
+                  setFormError(null);
+                }}
+                className="px-4 py-2 rounded-xl bg-white/[0.06] text-[#C8D5E6] text-xs font-semibold hover:bg-white/10"
+              >
+                {c.cancelEvent}
+              </button>
+            </div>
+          </form>
+        )}
+      </ArcticCard>
+
+      {/* Upcoming View */}
+      {view === 'upcoming' && (
+        <section className="mb-7 space-y-4">
+          {ongoingEvents.length > 0 && (
+            <div className="space-y-3">
+              <SectionHeading kicker={ar ? 'نشط الآن' : 'Active Now'} title={c.ongoing} />
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {ongoingEvents.map((ev) => (
+                  <EventCard key={ev.id} ev={ev} c={c} lang={lang} ongoing userEvents={userEvents} onEdit={handleEdit} onDelete={deleteEvent} />
+                ))}
               </div>
             </div>
-            <div className="bg-[#101722] border border-white/5 rounded-xl overflow-hidden">
-              <div className="grid grid-cols-7 text-[10px] font-bold text-[#929EAD] uppercase border-b border-white/5">
+          )}
+
+          <SectionHeading
+            kicker={ar ? 'الجدول القادم' : 'Schedule'}
+            title={`${c.upcoming} (${upcomingEvents.length})`}
+            subtitle={c.calendarEstimatedNote}
+          />
+          {upcomingEvents.length === 0 ? (
+            <ArcticCard variant="subtle" className="p-10 text-center text-sm text-[#8195B0]">{c.noEvents}</ArcticCard>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {upcomingEvents.map((ev) => (
+                <EventCard key={ev.id} ev={ev} c={c} lang={lang} userEvents={userEvents} onEdit={handleEdit} onDelete={deleteEvent} />
+              ))}
+            </div>
+          )}
+        </section>
+      )}
+
+      {/* Monthly View */}
+      {view === 'monthly' && (
+        <ArcticCard className="p-4 md:p-6 mb-7 space-y-4">
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <h2 className="font-heading font-bold text-lg text-white flex items-center gap-2">
+                <CalendarIcon className="w-4 h-4 text-[#55C8D9]" />
+                {formatMonthYear(currentMonth)}
+              </h2>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth() - 1, 1))}
+                aria-label="previous month"
+                className="p-2 rounded-lg bg-[#070C16] border border-white/[0.08] text-[#93A5BD] hover:text-white"
+              >
+                <PrevIcon className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth() + 1, 1))}
+                aria-label="next month"
+                className="p-2 rounded-lg bg-[#070C16] border border-white/[0.08] text-[#93A5BD] hover:text-white"
+              >
+                <NextIcon className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+
+          <div className="overflow-x-auto rounded-xl border border-white/[0.07]">
+            <div className="min-w-[600px]">
+              <div className="grid grid-cols-7 bg-[#070C16] text-[10.5px] font-bold text-[#93A5BD] border-b border-white/[0.07]">
                 {weekdayNames.map((w, i) => (
-                  <div key={i} className="py-2 text-center">{w}</div>
+                  <div key={i} className="py-2.5 text-center">{w}</div>
                 ))}
               </div>
               <div className="grid grid-cols-7">
                 {getMonthDays(currentMonth.getFullYear(), currentMonth.getMonth()).map((day) => {
                   const dayTs = Math.floor(day.getTime() / 1000);
-                  const dayEvents = eventsOnDay(allEvents, dayTs);
-                  const isToday = day.toDateString() === new Date().toDateString();
-                  const isPast = day < new Date(new Date().setHours(0, 0, 0, 0));
+                  const dayEvents = eventsOnDay(filteredEvents, dayTs);
+                  const isToday = day.toDateString() === todayIso;
                   const isCurrentMonth = day.getMonth() === currentMonth.getMonth();
                   return (
                     <div
                       key={day.getTime()}
-                      className={`aspect-square border-b border-r border-white/5 p-1 text-[10px] ${isCurrentMonth ? '' : 'text-[#4A5568]'}${isToday ? 'bg-[#D6AE63]/20' : ''}${isPast && isCurrentMonth ? 'text-[#4A5568]' : ''}`}
+                      className={`min-h-[82px] border-b border-e border-white/[0.05] p-1.5 text-[10px] ${
+                        isToday ? 'bg-[#D6AE63]/14' : isCurrentMonth ? 'bg-transparent' : 'bg-[#060A13]/60 opacity-50'
+                      }`}
                     >
-                      <div className={`flex items-center justify-between mb-1 ${isToday ? 'font-bold text-black' : 'text-white/60'}`}>
-                        <span>{formatDay(day, lang)}</span>
-                        {isToday && <span className="text-[9px]">●</span>}
+                      <div className={`flex items-center justify-between mb-1 tabular-nums ${isToday ? 'font-extrabold text-[#EED9A3]' : 'text-[#93A5BD]'}`}>
+                        <span>{formatDay(day)}</span>
+                        {isToday && <span className="w-1.5 h-1.5 rounded-full bg-[#D6AE63]" aria-hidden />}
                       </div>
                       <div className="space-y-0.5">
-                        {dayEvents.slice(0, 3).map((ev) => (
+                        {dayEvents.slice(0, 2).map((ev) => (
                           <div
                             key={ev.id}
-                            className={`text-[9px] px-1 py-0.5 rounded ${ev.isEstimated ? 'bg-[#4A4A2A]/30 text-[#D6AE63]' : 'bg-[#1A3B1A]/30 text-[#4ADE80]'}`}
+                            title={ev.name}
+                            className={`text-[9.5px] px-1.5 py-0.5 rounded truncate font-semibold ${
+                              ev.source === 'local'
+                                ? 'bg-emerald-500/20 text-emerald-200'
+                                : ev.isEstimated
+                                  ? 'bg-[#D6AE63]/18 text-[#EED9A3]'
+                                  : 'bg-[#55C8D9]/20 text-[#9AE6F2]'
+                            }`}
                           >
-                            {ev.name.length > 10 ? ev.name.slice(0, 10) + '…' : ev.name}
+                            {ev.name}
                           </div>
                         ))}
-                        {dayEvents.length > 3 && (
-                          <div className="text-[9px] text-[#929EAD]">+{dayEvents.length - 3}</div>
-                        )}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-            {allEvents.length === 0 && <p className="text-[#929EAD] text-sm py-4">{c.noEvents}</p>}
-          </div>
-        )}
-
-        {view === 'weekly' && (
-          <div className="space-y-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <h3 className="font-bold text-white text-lg">{c.weeklyView}</h3>
-                <p className="text-[#929EAD] text-sm">
-                  {formatDay(getWeekDays(currentWeek)[0], lang)} – {formatDay(getWeekDays(currentWeek)[6], lang)}
-                </p>
-              </div>
-              <div className="flex gap-2">
-                <button
-                  type="button"
-                  onClick={() => setCurrentWeek(new Date(currentWeek.getTime() - 7 * 86400 * 1000))}
-                  className="text-[#7FB0BE] hover:text-white"
-                  aria-label="previous week"
-                >
-                  ‹
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setCurrentWeek(new Date(currentWeek.getTime() + 7 * 86400 * 1000))}
-                  className="text-[#7FB0BE] hover:text-white"
-                  aria-label="next week"
-                >
-                  ›
-                </button>
-              </div>
-            </div>
-            <div className="bg-[#101722] border border-white/5 rounded-xl overflow-hidden">
-              <div className="grid grid-cols-7">
-                {getWeekDays(currentWeek).map((day) => {
-                  const dayTs = Math.floor(day.getTime() / 1000);
-                  const dayEvents = eventsOnDay([...ongoingEvents, ...upcomingEvents], dayTs);
-                  const isToday = day.toDateString() === new Date().toDateString();
-                  return (
-                    <div key={day.getTime()} className="border-r border-white/5 p-2">
-                      <div className={`text-[10px] font-bold text-center mb-2 ${isToday ? 'text-[#D6AE63]' : 'text-white/60'}`}>
-                        {formatDay(day, lang)}
-                        {isToday && <span className="text-[9px] ml-1">●</span>}
-                      </div>
-                      <div className="space-y-1">
-                        {dayEvents.length === 0 ? (
-                          <p className="text-[10px] text-[#4A5568] text-center">{c.noEvents}</p>
-                        ) : (
-                          dayEvents.map((ev) => (
-                            <div
-                              key={ev.id}
-                              className={`bg-[#151F2D]/40 border border-white/5 rounded-lg p-2 text-[10px] ${ev.beginTs <= now && ev.endTs > now ? 'border-[#4ADE80]/50' : ''}`}
-                            >
-                              <div className="font-bold text-white mb-0.5">{ev.name}</div>
-                              <div className={`text-[9px] ${ev.beginTs <= now && ev.endTs > now ? 'text-[#4ADE80]' : 'text-[#D6AE63]'}`}>
-                                {ev.beginTs <= now && ev.endTs > now ? c.ongoing : c.upcoming}
-                              </div>
-                              <div className="text-[#929EAD] text-[9px] mt-0.5">
-                                {formatEventTime(ev.beginTs, lang)} – {formatEventTime(ev.endTs, lang)}
-                              </div>
-                            </div>
-                          ))
+                        {dayEvents.length > 2 && (
+                          <div className="text-[9px] text-[#7A8FA9] px-1 tabular-nums">+{dayEvents.length - 2}</div>
                         )}
                       </div>
                     </div>
@@ -880,126 +928,249 @@ export default function SmartCalendar() {
               </div>
             </div>
           </div>
-        )}
+        </ArcticCard>
+      )}
 
-        {view === 'ended' && (
-          <div className="space-y-3">
-            <h3 className="font-bold text-white text-lg">{c.ended}</h3>
-            {endedEvents.length === 0 ? (
-              <p className="text-[#929EAD] text-sm py-4">{c.noEvents}</p>
-            ) : (
-              <div className="space-y-2">
-                {endedEvents.map((ev) => (
-                  <div key={ev.id} className="bg-[#151F2D]/50 border border-white/5 rounded-xl p-3">
-                    <div className="flex items-center justify-between mb-2">
-                      <div className="font-bold text-white text-sm">{ev.name}</div>
-                      <span className="text-[10px] text-[#929EAD] bg-white/10 px-2 py-0.5 rounded">{c.ended}</span>
-                    </div>
-                    <div className="text-sm text-[#929EAD] space-y-1">
-                      <div className="flex justify-between">
-                        <span>{c.startTime}</span>
-                        <span>{formatEventTime(ev.beginTs, lang)}</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span>{c.endTime}</span>
-                        <span>{formatEventTime(ev.endTs, lang)}</span>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
+      {/* Weekly View */}
+      {view === 'weekly' && (
+        <ArcticCard className="p-4 md:p-6 mb-7 space-y-4">
+          <div className="flex items-center justify-between gap-3">
+            <h2 className="font-heading font-bold text-lg text-white tabular-nums">
+              {formatDay(getWeekDays(currentWeek)[0]!)} – {formatDay(getWeekDays(currentWeek)[6]!)}
+            </h2>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setCurrentWeek(new Date(currentWeek.getTime() - 7 * 86400 * 1000))}
+                aria-label="previous week"
+                className="p-2 rounded-lg bg-[#070C16] border border-white/[0.08] text-[#93A5BD] hover:text-white"
+              >
+                <PrevIcon className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setCurrentWeek(new Date(currentWeek.getTime() + 7 * 86400 * 1000))}
+                aria-label="next week"
+                className="p-2 rounded-lg bg-[#070C16] border border-white/[0.08] text-[#93A5BD] hover:text-white"
+              >
+                <NextIcon className="w-4 h-4" />
+              </button>
+            </div>
           </div>
-        )}
 
-        <div className="mt-8 pt-6 border-t border-white/10">
-          <h3 className="font-bold text-white text-lg mb-3">{c.svsTitle}</h3>
-
-          {svsMatchup && (
-            <div className="bg-[#151F2D]/50 border border-white/5 rounded-xl p-4 mb-4">
-              <div className="font-bold text-white text-sm mb-2">{c.svsMatchup}</div>
-              <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-                <div>
-                  <div className="text-[10px] text-[#7FB0BE] uppercase tracking-wider">{c.svsState}</div>
-                  <div className="font-bold text-white">#{svsMatchup.state.kid}</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-[10px] text-[#7FB0BE] uppercase tracking-wider">{c.svsSeason}</div>
-                  <div className="font-bold text-white">#{svsMatchup.season}</div>
-                </div>
-                <div>
-                  <div className="text-[10px] text-[#7FB0BE] uppercase tracking-wider">{c.svsOpponent}</div>
-                  <div className="font-bold text-white">#{svsMatchup.opponent.kid}</div>
-                </div>
-              </div>
-              <div className="mt-3 pt-2 border-t border-white/5">
-                <div className="text-[10px] text-[#7FB0BE] uppercase tracking-wider">{c.svsStage}</div>
-                <div className="text-sm text-[#B9C4D1]">{svsMatchup.stage}</div>
-              </div>
-            </div>
-          )}
-
-          {svsScores && (
-            <div className="bg-[#151F2D]/50 border border-white/5 rounded-xl p-4 mb-4">
-              <div className="font-bold text-white text-sm mb-2">{c.svsScore}</div>
-              <div className="grid grid-cols-2 gap-4 mb-3">
-                <div className="bg-[#151F2D]/30 rounded-xl p-3">
-                  <div className="text-[10px] text-[#7FB0BE]">{c.svsState}</div>
-                  <div className="font-bold text-white text-xl">{formatNumber(svsScores.score)}</div>
-                </div>
-                <div className="bg-[#151F2D]/30 rounded-xl p-3">
-                  <div className="text-[10px] text-[#7FB0BE]">{c.svsOpponent}</div>
-                  <div className="font-bold text-white text-xl">{formatNumber(svsScores.opponent_score)}</div>
-                </div>
-              </div>
-              <div className="space-y-1">
-                {svsScores.days.map((day) => (
-                  <div key={day.day} className="flex items-center justify-between text-sm text-[#B9C4D1]">
-                    <span>Day {day.name}</span>
-                    <span className="text-right">
-                      {formatNumber(day.state_score)} - {formatNumber(day.opponent_score)}
-                    </span>
-                    <span className="text-xs">{day.status}</span>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-2.5">
+            {getWeekDays(currentWeek).map((day) => {
+              const dayTs = Math.floor(day.getTime() / 1000);
+              const dayEvents = eventsOnDay([...ongoingEvents, ...upcomingEvents], dayTs);
+              const isToday = day.toDateString() === todayIso;
+              return (
+                <div
+                  key={day.getTime()}
+                  className={`rounded-xl border p-3 space-y-2 ${
+                    isToday ? 'bg-[#D6AE63]/10 border-[#D6AE63]/40' : 'bg-[#070C16]/75 border-white/[0.06]'
+                  }`}
+                >
+                  <div className={`text-xs font-bold tabular-nums flex items-center justify-between ${isToday ? 'text-[#EED9A3]' : 'text-[#93A5BD]'}`}>
+                    <span>{weekdayNames[day.getDay()]}</span>
+                    <span>{formatDay(day)}</span>
                   </div>
-                ))}
-              </div>
+                  {dayEvents.length === 0 ? (
+                    <p className="text-[10.5px] text-[#5D718C]">{c.noEvents}</p>
+                  ) : (
+                    <div className="space-y-1.5">
+                      {dayEvents.map((ev) => (
+                        <div key={ev.id} className="rounded-lg bg-[#0D1626] border border-white/[0.07] p-2 text-[11px]">
+                          <p className="font-bold text-white truncate">{ev.name}</p>
+                          <p className="text-[10px] text-[#55C8D9] mt-0.5 tabular-nums">{ev.category}</p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </ArcticCard>
+      )}
+
+      {/* Ended View */}
+      {view === 'ended' && (
+        <section className="mb-7 space-y-3">
+          <SectionHeading kicker={ar ? 'أرشيف الجدول' : 'Archive'} title={c.ended} />
+          {endedEvents.length === 0 ? (
+            <ArcticCard variant="subtle" className="p-8 text-center text-sm text-[#8195B0]">{c.noEvents}</ArcticCard>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {endedEvents.map((ev) => (
+                <EventCard key={ev.id} ev={ev} c={c} lang={lang} userEvents={userEvents} onEdit={handleEdit} onDelete={deleteEvent} />
+              ))}
             </div>
           )}
+        </section>
+      )}
 
-          {svsHistory?.svs && svsHistory.svs.length > 0 && (
-            <div className="bg-[#151F2D]/50 border border-white/5 rounded-xl p-4">
-              <div className="font-bold text-white text-sm mb-2">{c.svsHistory}</div>
-              <div className="space-y-1">
-                {svsHistory.svs.slice(0, 5).map((s) => (
-                  <div key={s.ts} className="flex items-center justify-between text-sm text-[#B9C4D1]">
-                    <span>{s.date}</span>
-                    <span className="text-right">{s.prep} · {s.castle ?? '—'}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
+      {/* SvS Section */}
+      <ArcticCard className="p-5 md:p-6 mb-6 space-y-4">
+        <SectionHeading kicker="SvS Telemetry" title={c.svsTitle} />
 
-          {!svsMatchup && !svsScores && !svsHistory?.svs?.length && (
-            <p className="text-[#929EAD] text-sm">{c.noSvS}</p>
-          )}
-        </div>
-
-        <div className="mt-6 bg-[#151F2D]/50 border border-white/5 rounded-2xl p-4">
-          <div className="flex items-center gap-3">
-            <span className="text-2xl">🧮</span>
+        {svsMatchup && (
+          <div className="grid grid-cols-3 gap-3 rounded-xl bg-[#070C16]/75 border border-white/[0.07] p-4 text-center">
             <div>
-              <div className="font-bold text-white">{c.calculatorLink}</div>
-              <div className="text-[11px] text-[#929EAD]">{c.calculatorNote}</div>
+              <p className="text-[10.5px] text-[#55C8D9]">{c.svsState}</p>
+              <p className="font-heading font-bold text-lg text-white tabular-nums">#{svsMatchup.state.kid}</p>
             </div>
-            <div className="ml-auto">
-              <a href="/calculator" className="px-4 py-2 bg-[#D6AE63] text-black font-bold rounded-xl hover:bg-[#EAD9A8] transition-colors">
-                {c.calculatorLink}
-              </a>
+            <div>
+              <p className="text-[10.5px] text-[#D6AE63]">{c.svsSeason}</p>
+              <p className="font-heading font-bold text-lg text-[#EED9A3] tabular-nums">#{svsMatchup.season}</p>
+              <p className="text-[10.5px] text-[#8195B0]">{svsMatchup.stage}</p>
+            </div>
+            <div>
+              <p className="text-[10.5px] text-[#55C8D9]">{c.svsOpponent}</p>
+              <p className="font-heading font-bold text-lg text-white tabular-nums">#{svsMatchup.opponent.kid}</p>
             </div>
           </div>
+        )}
+
+        {svsScores && (
+          <div className="rounded-xl bg-[#070C16]/75 border border-white/[0.07] p-4 space-y-3">
+            <div className="grid grid-cols-2 gap-3">
+              <div className="rounded-lg bg-[#0D1626] p-3">
+                <p className="text-[10.5px] text-[#55C8D9]">{c.svsState}</p>
+                <p className="font-heading font-bold text-xl text-white tabular-nums">{formatNumber(svsScores.score)}</p>
+              </div>
+              <div className="rounded-lg bg-[#0D1626] p-3">
+                <p className="text-[10.5px] text-[#D6AE63]">{c.svsOpponent}</p>
+                <p className="font-heading font-bold text-xl text-white tabular-nums">{formatNumber(svsScores.opponent_score)}</p>
+              </div>
+            </div>
+            <div className="divide-y divide-white/[0.05] text-xs">
+              {svsScores.days.map((day) => (
+                <div key={day.day} className="py-2 flex items-center justify-between gap-2 text-[#C8D5E6]">
+                  <span>Day {day.name}</span>
+                  <span className="tabular-nums" dir="ltr">{formatNumber(day.state_score)} - {formatNumber(day.opponent_score)}</span>
+                  <ActionBadge tone="slate" className="text-[10px]">{day.status}</ActionBadge>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {svsHistory?.svs && svsHistory.svs.length > 0 && (
+          <div className="rounded-xl bg-[#070C16]/75 border border-white/[0.07] p-4 divide-y divide-white/[0.05] text-xs">
+            {svsHistory.svs.slice(0, 5).map((s) => (
+              <div key={s.ts} className="py-2 flex items-center justify-between gap-2 text-[#C8D5E6]">
+                <span className="tabular-nums">{s.date}</span>
+                <span>{s.prep} · {s.castle ?? '—'}</span>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {!svsMatchup && !svsScores && !svsHistory?.svs?.length && (
+          <p className="text-xs text-[#8195B0]">{c.noSvS}</p>
+        )}
+      </ArcticCard>
+
+      {/* Calculator Link Callout (React Router Link, no reload) */}
+      <ArcticCard variant="gold" className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex items-center gap-3.5">
+          <span className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-[#D6AE63]/15 border border-[#D6AE63]/35 text-[#EED9A3] shrink-0">
+            <Calculator className="w-5 h-5" />
+          </span>
+          <div>
+            <p className="font-heading font-bold text-base text-white">{c.calculatorLink}</p>
+            <p className="text-xs text-[#93A5BD]">{c.calculatorNote}</p>
+          </div>
         </div>
-      </section>
+        <Link
+          to="/calculator"
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-[#B8934A] to-[#D6AE63] px-5 py-2.5 text-xs md:text-sm font-bold text-[#080E18] hover:brightness-105 shrink-0"
+        >
+          {c.calculatorLink}
+        </Link>
+      </ArcticCard>
     </Layout>
+  );
+}
+
+interface EventCardProps {
+  ev: CalendarEvent;
+  c: (typeof COPY)[Lang];
+  lang: Lang;
+  ongoing?: boolean;
+  userEvents: UserEvent[];
+  onEdit: (ev: UserEvent) => void;
+  onDelete: (id: string) => void;
+}
+
+function EventCard({ ev, c, lang, ongoing, userEvents, onEdit, onDelete }: EventCardProps) {
+  return (
+    <ArcticCard className={`p-4 md:p-5 space-y-3 ${ongoing ? 'border-emerald-400/40' : ''}`}>
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <div className="min-w-0">
+          <h3 className="font-heading font-bold text-base text-white truncate">{ev.name}</h3>
+          <p className="text-[11px] text-[#55C8D9] mt-0.5">{ev.category}</p>
+        </div>
+        <div className="flex flex-wrap items-center gap-1.5">
+          <ActionBadge tone={ev.isEstimated ? 'amber' : 'emerald'} className="text-[10px] px-2 py-0">
+            {ev.isEstimated ? c.sourceEstimated : c.sourceConfirmed}
+          </ActionBadge>
+          <ActionBadge tone={ev.source === 'local' ? 'emerald' : 'cyan'} className="text-[10px] px-2 py-0">
+            {ev.source === 'community' ? c.eventSourceCommunity : ev.source === 'local' ? c.eventSourceLocal : c.eventSourceApi}
+          </ActionBadge>
+          {ev.source === 'local' && (
+            <span className="inline-flex items-center gap-1 ms-1">
+              <button
+                type="button"
+                aria-label={c.editEvent}
+                onClick={() => {
+                  const ue = userEvents.find((e) => e.id === ev.id);
+                  if (ue) onEdit(ue);
+                }}
+                className="p-1 rounded-lg text-[#9AE6F2] hover:bg-[#55C8D9]/15"
+              >
+                <Pencil className="w-3.5 h-3.5" />
+              </button>
+              <button
+                type="button"
+                aria-label={c.deleteEvent}
+                onClick={() => onDelete(ev.id)}
+                className="p-1 rounded-lg text-rose-300 hover:bg-rose-500/15"
+              >
+                <Trash2 className="w-3.5 h-3.5" />
+              </button>
+            </span>
+          )}
+        </div>
+      </div>
+
+      <dl className="grid grid-cols-2 gap-2 text-[11.5px] bg-[#070C16]/75 border border-white/[0.05] rounded-xl p-3">
+        <div>
+          <dt className="text-[#7A8FA9]">{c.startTime}</dt>
+          <dd className="text-[#DCE8F5] font-semibold tabular-nums mt-0.5">{formatEventTime(ev.beginTs, lang)}</dd>
+        </div>
+        <div>
+          <dt className="text-[#7A8FA9]">{c.endTime}</dt>
+          <dd className="text-[#DCE8F5] font-semibold tabular-nums mt-0.5">{formatEventTime(ev.endTs, lang)}</dd>
+        </div>
+      </dl>
+
+      <div className="flex items-center justify-between gap-2 text-xs">
+        <span className="text-[#8195B0] inline-flex items-center gap-1">
+          <Clock className="w-3.5 h-3.5 text-[#55C8D9]" />
+          {c.startsIn}
+        </span>
+        <span className="font-bold text-[#9AE6F2] tabular-nums">{formatTimeRemaining(ev.beginTs, ev.endTs, lang)}</span>
+      </div>
+
+      <div className="pt-2.5 border-t border-white/[0.06] space-y-1">
+        <p className="text-[10px] font-bold uppercase tracking-wider text-[#D6AE63]">{c.preparationTips}</p>
+        {getTipsForEvent(ev.name, lang).map((tip, i) => (
+          <p key={i} className="text-[11.5px] leading-5 text-[#B6C5D8]">
+            • {tip.text}
+          </p>
+        ))}
+      </div>
+    </ArcticCard>
   );
 }

@@ -1,6 +1,34 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import {
+  Building2,
+  Calculator,
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  Clock,
+  Crown,
+  Download,
+  Flame,
+  FlaskConical,
+  Gem,
+  GraduationCap,
+  Layers,
+  PawPrint,
+  Printer,
+  Share2,
+  Shield,
+  Sparkles,
+  Swords,
+  Trash2,
+  Users,
+  Zap,
+} from 'lucide-react';
+import { Link } from 'react-router-dom';
 import Layout from '../components/layout/Layout';
 import GameImage from '../components/ui/GameImage';
+import ArcticCard from '../components/ui/ArcticCard';
+import StatTile from '../components/ui/StatTile';
+import ActionBadge from '../components/ui/ActionBadge';
 import { BUILDING_IMAGES, ITEM_IMAGES } from '../data/imageMap';
 import { CALC_BUILDINGS, CALC_RESEARCH, CALC_TROOPS, CALC_ITEM_NAMES, CALC_SOURCE_META, type CalcBuilding, type CalcResearch, type CalcTroop } from '../data/calculatorData';
 import {
@@ -14,8 +42,7 @@ import {
   P2_HERO_GEAR_SLOTS, P2_HG_MASTERY, P2_PETS, P2_EXPERTS, P2_HEROES,
   P2_ITEM_NAMES,
 } from '../data/calculatorData2';
-import { HEROES } from '../data/heroes';
-import { PETS_LIB, EXPERTS_LIB } from '../data/sections';
+import { HERO_INDEX, HERO_INDEX_BY_ID } from '../data/heroIndex';
 import { encodePayload, decodePayload, migratePayload, PAYLOAD_VERSION, type CalcPayload, type SavedPlan, type BonusEntry, type SpeedupDHM } from '../calc/payload';
 import { formatCalcNumber, formatDuration, parseNonNegativeInt, parsePercent } from '../calc/format';
 import { useLang } from '../i18n';
@@ -157,12 +184,9 @@ const RES_AR: Record<string, string> = {
 const CG_SLOT_AR: Record<string, string> = { cap: 'القبعة', watch: 'الساعة', coat: 'المعطف', pants: 'البنطال', ring: 'الخاتم', weapon: 'السلاح' };
 const HG_SLOT_AR: Record<string, string> = { goggles: 'النظارات', gloves: 'القفازات', belt: 'الحزام', boots: 'الأحذية' };
 const TROOP_TYPE_AR: Record<string, string> = { infantry: 'المشاة', lancer: 'الرماح', marksman: 'الرماة' };
-const ENC_HERO_BY_ID = new Map(HEROES.map((h) => [h.id, h]));
-const PET_LIB_BY_ID = new Map<string, (typeof PETS_LIB)[number]>(PETS_LIB.map((p) => [p.id, p]));
-const EXPERT_LIB_BY_ID = new Map<string, (typeof EXPERTS_LIB)[number]>(EXPERTS_LIB.map((e) => [e.id, e]));
-function encHeroName(id: string, ar: boolean): string { const h = ENC_HERO_BY_ID.get(id); return h ? (ar ? (h.nameAr ?? h.name) : h.name) : id; }
-function petDisplayName(id: string, ar: boolean): string { const p = PET_LIB_BY_ID.get(id) ?? PET_BY_ID.get(id); return p ? (ar ? (p.arName ?? p.name) : p.name) : id; }
-function expertDisplayName(id: string, ar: boolean): string { const e = EXPERT_LIB_BY_ID.get(id) ?? EXPERT_BY_ID.get(id); return e ? (ar ? (e.arName ?? e.name) : e.name) : id; }
+function encHeroName(id: string, ar: boolean): string { const h = HERO_INDEX_BY_ID.get(id); return h ? (ar ? (h.nameAr ?? h.name) : h.name) : id; }
+function petDisplayName(id: string, ar: boolean): string { const p = PET_BY_ID.get(id); return p ? (ar ? (p.arName ?? p.name) : p.name) : id; }
+function expertDisplayName(id: string, ar: boolean): string { const e = EXPERT_BY_ID.get(id); return e ? (ar ? (e.arName ?? e.name) : e.name) : id; }
 function cgSlotName(id: string, ar: boolean): string { return ar ? (CG_SLOT_AR[id] ?? P2_CHIEF_GEAR_SLOTS.find((s) => s.id === id)?.name ?? id) : (P2_CHIEF_GEAR_SLOTS.find((s) => s.id === id)?.name ?? id); }
 function hgSlotName(id: string, ar: boolean): string { return ar ? (HG_SLOT_AR[id] ?? P2_HERO_GEAR_SLOTS.find((s) => s.id === id)?.name ?? id) : (P2_HERO_GEAR_SLOTS.find((s) => s.id === id)?.name ?? id); }
 function charmSlotName(id: string, ar: boolean): string { return ar ? (TROOP_TYPE_AR[id] ?? P2_CHARM_SLOTS.find((s) => s.id === id)?.name ?? id) : (P2_CHARM_SLOTS.find((s) => s.id === id)?.name ?? id); }
@@ -192,11 +216,24 @@ function statName(key: string, fallback: string, ar: boolean): string {
   return fallback;
 }
 
-const inputCls = 'w-full px-3 py-2.5 bg-[#0D1420] border border-white/10 rounded-xl text-sm text-white placeholder:text-[#68788c] focus:outline-none focus:border-[#D6AE63]/70';
-const labelCls = 'block text-xs font-bold text-[#929EAD] mb-1.5';
-const cardCls = 'bg-[#101722] border border-white/5 rounded-2xl p-5 md:p-6';
-const goldBtnCls = 'inline-flex items-center gap-2 rounded-full bg-gradient-to-l from-[#B8934A] to-[#D6AE63] text-black font-bold text-sm px-5 py-2.5 hover:scale-[1.02] active:scale-[.98] transition-transform disabled:opacity-50 disabled:pointer-events-none';
-const ghostBtnCls = 'inline-flex items-center gap-2 rounded-xl border border-white/10 text-sm text-[#B9C4D1] hover:text-white hover:border-[#D6AE63]/50 px-4 py-2 transition-colors';
+const inputCls = 'w-full px-3 py-2.5 bg-[#070C16] border border-white/[0.1] rounded-xl text-sm text-[#F2F6FB] placeholder:text-[#5D718C] focus:outline-none focus:border-[#55C8D9]/60 focus:bg-[#0D1626] transition-colors tabular-nums';
+const labelCls = 'block text-[11px] font-bold text-[#93A5BD] mb-1.5';
+const cardCls = 'arctic-panel rounded-2xl p-5 md:p-6';
+const goldBtnCls = 'inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-[#B8934A] via-[#D6AE63] to-[#EED9A3] text-[#080E18] font-bold text-sm px-5 py-2.5 shadow-[0_12px_24px_-12px_rgba(214,174,99,0.5)] hover:brightness-105 active:scale-[.98] transition-all disabled:opacity-50 disabled:pointer-events-none';
+const ghostBtnCls = 'inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#070C16] border border-white/[0.1] text-xs md:text-sm font-semibold text-[#C8D5E6] hover:text-white hover:border-[#55C8D9]/45 px-3.5 py-2 transition-colors';
+
+const TAB_ICONS: Record<Tab, typeof Building2> = {
+  buildings: Building2,
+  research: FlaskConical,
+  troops: Swords,
+  crystal: Flame,
+  chiefGear: Crown,
+  charms: Gem,
+  heroGear: Shield,
+  pets: PawPrint,
+  experts: GraduationCap,
+  heroes: Users,
+};
 
 function Field({ label, children }: { label: string; children: ReactNode }) {
   return <label className="block"><span className={labelCls}>{label}</span>{children}</label>;
@@ -319,7 +356,7 @@ export default function UpgradeCalculator() {
   const [charmId, setCharmId] = useState(P2_CHARM_SLOTS[0]?.id ?? 'infantry');
   const [chCurrent, setChCurrent] = useState(0);
   const [chTarget, setChTarget] = useState(20);
-  const [hgHeroId, setHgHeroId] = useState(HEROES[0]?.id ?? '');
+  const [hgHeroId, setHgHeroId] = useState(HERO_INDEX[0]?.id ?? '');
   const [hgSlot, setHgSlot] = useState(P2_HERO_GEAR_SLOTS[0]?.id ?? 'goggles');
   const [hgTroop, setHgTroop] = useState('infantry');
   const [hgTrack, setHgTrack] = useState<HeroGearTrack>('enhancement');
@@ -395,8 +432,8 @@ export default function UpgradeCalculator() {
   const hgTrackMax = hgTrack === 'mastery' ? P2_HG_MASTERY.length : 100;
   const hgPiece = HERO_GEAR_PIECE_BY_KEY.get(`${hgSlot}:${hgTroop}`);
   const hgPieceAtTarget = hgTrack === 'enhancement' && hgPiece ? hgPiece.levels[Math.min(Math.max(hgTarget, 1), hgPiece.levels.length) - 1] : null;
-  const heroesWithData = HEROES.filter((h) => P2_HERO_BY_ID.has(h.id));
-  const selectedHsEnc = ENC_HERO_BY_ID.get(hsHeroId);
+  const heroesWithData = HERO_INDEX.filter((h) => P2_HERO_BY_ID.has(h.id));
+  const selectedHsEnc = HERO_INDEX_BY_ID.get(hsHeroId);
 
   const addBuildingItem = (buildingId: string, current: number, target: number) => {
     setPlan((prev) => [...prev.filter((i) => !(i.kind === 'building' && i.buildingId === buildingId)),
@@ -587,33 +624,111 @@ export default function UpgradeCalculator() {
 
   const num = (n: number) => formatCalcNumber(n, lang);
   const dur = (n: number) => formatDuration(n, lang);
+  const Crumb = ar ? ChevronLeft : ChevronRight;
+
+  // Real Furnace target extracted from the active plan (no invented level).
+  const furnacePlanItem = plan.find((i): i is Extract<PlanItem, { kind: 'building' }> => i.kind === 'building' && i.buildingId === 'furnace');
+  const furnaceTargetLabel = furnacePlanItem && furnaceB
+    ? (furnaceB.levels[Math.min(Math.max(furnacePlanItem.target, 0), furnaceB.levels.length - 1)]?.label ?? '—')
+    : '—';
+  const furnaceCurrentLabel = furnacePlanItem && furnaceB
+    ? (furnacePlanItem.current < 0 ? 'Lv 0' : (furnaceB.levels[Math.min(furnacePlanItem.current, furnaceB.levels.length - 1)]?.label ?? '—'))
+    : '';
 
   return (
     <Layout>
-      {/* Header */}
-      <section className="gold-frame relative overflow-hidden rounded-[28px] px-6 py-8 md:py-10 mb-6">
-        <p className="text-xs font-bold text-[#7FB0BE] mb-2">{c.kicker}</p>
-        <h1 className="font-heading font-bold text-3xl md:text-5xl text-white">
-          {c.title} <span className="gold-premium-text text-2xl md:text-4xl" dir="ltr">{c.titleEn}</span>
-        </h1>
-        <p className="mt-3 max-w-3xl text-sm md:text-base leading-7 text-[#B9C4D1] font-arabic">{c.intro}</p>
-        <p className="mt-2 text-xs leading-6 text-[#929EAD]">{c.stepsGuide}</p>
-        <div className="mt-4 flex flex-wrap gap-1.5 text-[11px]">
-          <span className="px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-emerald-300" dir="ltr">{CALC_SOURCE_META.dataset}@{CALC_SOURCE_META.version}</span>
-          <span className="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-[#B9C4D1]">{ar ? 'رخصة MIT' : 'MIT license'}</span>
-          <span className="px-2 py-0.5 rounded-md bg-amber-500/10 border border-amber-500/20 text-amber-300">{ar ? 'مصدر واحد — يحتاج مراجعة' : 'Single source — needs review'}</span>
-          <span className="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-[#B9C4D1]">{ar ? 'آخر تحقق' : 'Last checked'}: <span dir="ltr">{CALC_SOURCE_META.lastChecked}</span></span>
+      {/* Breadcrumb */}
+      <nav className="mb-4 flex items-center gap-1.5 text-xs text-[#7A8FA9]" aria-label={ar ? 'مسار التصفح' : 'Breadcrumb'}>
+        <Link to="/" className="hover:text-[#F2F6FB] transition-colors">{ar ? 'الرئيسية' : 'Home'}</Link>
+        <Crumb className="w-3.5 h-3.5 text-[#5D718C]" />
+        <span className="text-[#EED9A3] font-semibold">{c.title}</span>
+      </nav>
+
+      {/* Command Header */}
+      <ArcticCard variant="gold" hudCorners className="relative overflow-hidden px-6 py-7 md:px-8 md:py-9 mb-6">
+        <div
+          className="absolute -top-24 -end-20 w-80 h-80 rounded-full pointer-events-none"
+          style={{ background: 'radial-gradient(circle, rgba(214,174,99,0.14) 0%, transparent 68%)' }}
+          aria-hidden
+        />
+        <div className="relative space-y-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <ActionBadge tone="gold">
+              <Calculator className="w-3 h-3" />
+              {c.kicker}
+            </ActionBadge>
+            <ActionBadge tone="emerald">
+              <span dir="ltr">{CALC_SOURCE_META.dataset}@{CALC_SOURCE_META.version}</span>
+            </ActionBadge>
+            <ActionBadge tone="slate">{ar ? 'رخصة MIT' : 'MIT license'}</ActionBadge>
+            <ActionBadge tone="amber">{ar ? 'مصدر واحد — يحتاج مراجعة' : 'Single source — needs review'}</ActionBadge>
+          </div>
+          <h1 className="font-heading font-extrabold text-3xl md:text-4xl lg:text-[42px] text-white tracking-tight">
+            {c.title}
+          </h1>
+          <p className="max-w-3xl text-xs md:text-sm leading-6 text-[#B6C5D8]">{c.intro}</p>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-[#7A8FA9]">
+            <span>{c.stepsGuide}</span>
+            <span>{ar ? 'آخر تحقق:' : 'Last checked:'} <span dir="ltr">{CALC_SOURCE_META.lastChecked}</span></span>
+          </div>
         </div>
-      </section>
+      </ArcticCard>
+
+      {/* Real Furnace & Active Plan Telemetry Strip */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 mb-6">
+        <StatTile
+          icon={Flame}
+          label={ar ? 'هدف المحرقة في الخطة' : 'Furnace Target'}
+          value={furnaceTargetLabel}
+          sublabel={furnaceCurrentLabel ? (ar ? `من ${furnaceCurrentLabel}` : `From ${furnaceCurrentLabel}`) : (ar ? 'أضف المحرقة لعرضها' : 'Add Furnace to plan')}
+          accent="gold"
+        />
+        <StatTile
+          icon={Layers}
+          label={ar ? 'عناصر الخطة' : 'Plan Items'}
+          value={plan.length}
+          sublabel={autoItems.length > 0 ? (ar ? `+${autoItems.length} تلقائي` : `+${autoItems.length} auto-added`) : (ar ? 'خطة التطوير الحالية' : 'Active queue')}
+          accent="cyan"
+        />
+        <StatTile
+          icon={Zap}
+          label={c.powerGain}
+          value={num(result.power)}
+          sublabel={ar ? 'مجموع الخطوات' : 'Total step delta'}
+          accent="amber"
+        />
+        <StatTile
+          icon={Clock}
+          label={c.finalTime}
+          value={dur(result.totalAfterSpeedupSeconds)}
+          sublabel={ar ? `كفاية الموارد: ${grantedPercent}%` : `Covered: ${grantedPercent}%`}
+          accent="emerald"
+        />
+      </div>
 
       {/* Tabs */}
-      <div className="flex flex-wrap gap-2 mb-6" role="tablist" aria-label={c.title}>
-        {(['buildings', 'research', 'troops', 'crystal', 'chiefGear', 'charms', 'heroGear', 'pets', 'experts', 'heroes'] as Tab[]).map((t) => (
-          <button key={t} type="button" role="tab" aria-selected={tab === t} onClick={() => setTab(t)}
-            className={`px-5 py-2.5 rounded-full text-sm font-bold transition-colors ${tab === t ? 'bg-gradient-to-l from-[#B8934A] to-[#D6AE63] text-black' : 'bg-[#101722] border border-white/10 text-[#B9C4D1] hover:text-white hover:border-[#D6AE63]/40'}`}>
-            {c.tabs[t]}
-          </button>
-        ))}
+      <div className="flex flex-wrap gap-1.5 mb-6 rounded-2xl bg-[#070C16]/90 border border-white/[0.07] p-1.5" role="tablist" aria-label={c.title}>
+        {(['buildings', 'research', 'troops', 'crystal', 'chiefGear', 'charms', 'heroGear', 'pets', 'experts', 'heroes'] as Tab[]).map((tabKey) => {
+          const Icon = TAB_ICONS[tabKey];
+          const active = tab === tabKey;
+          return (
+            <button
+              key={tabKey}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => setTab(tabKey)}
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${
+                active
+                  ? 'bg-gradient-to-l from-[#B8934A] to-[#D6AE63] text-[#080E18] shadow-[0_6px_18px_-8px_rgba(214,174,99,0.55)]'
+                  : 'text-[#93A5BD] hover:text-white hover:bg-white/[0.04]'
+              }`}
+            >
+              <Icon className="w-3.5 h-3.5 shrink-0" />
+              <span>{c.tabs[tabKey]}</span>
+            </button>
+          );
+        })}
       </div>
 
       {/* Buildings tab */}
@@ -853,7 +968,7 @@ export default function UpgradeCalculator() {
           <div className="grid md:grid-cols-3 gap-3 items-end">
             <Field label={c.hero}>
               <select className={inputCls} value={hgHeroId} onChange={(e) => setHgHeroId(e.target.value)} aria-label={c.hero}>
-                {HEROES.map((h) => <option key={h.id} value={h.id}>{encHeroName(h.id, ar)}</option>)}
+                {HERO_INDEX.map((h) => <option key={h.id} value={h.id}>{encHeroName(h.id, ar)}</option>)}
               </select>
             </Field>
             <Field label={c.slot}>
@@ -1102,25 +1217,37 @@ export default function UpgradeCalculator() {
       {/* Results */}
       <section className={`${cardCls} mb-6`} aria-label={c.results}>
         <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-          <h2 className="font-heading font-bold text-xl text-white">{c.results}</h2>
+          <h2 className="font-heading font-bold text-xl text-white flex items-center gap-2">
+            <Sparkles className="w-5 h-5 text-[#55C8D9]" />
+            {c.results}
+          </h2>
           <div className="flex flex-wrap gap-2">
-            <button type="button" className={ghostBtnCls} onClick={sharePlan}>{copied ? c.copied : c.share}</button>
-            <button type="button" className={ghostBtnCls} onClick={() => downloadCsv(result, ar, c)}>{c.exportCsv}</button>
-            <button type="button" className={ghostBtnCls} onClick={() => { setShowSteps(true); window.setTimeout(() => window.print(), 60); }}>{c.print}</button>
+            <button type="button" className={ghostBtnCls} onClick={sharePlan}>
+              {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Share2 className="w-3.5 h-3.5 text-[#55C8D9]" />}
+              {copied ? c.copied : c.share}
+            </button>
+            <button type="button" className={ghostBtnCls} onClick={() => downloadCsv(result, ar, c)}>
+              <Download className="w-3.5 h-3.5 text-[#D6AE63]" />
+              {c.exportCsv}
+            </button>
+            <button type="button" className={ghostBtnCls} onClick={() => { setShowSteps(true); window.setTimeout(() => window.print(), 60); }}>
+              <Printer className="w-3.5 h-3.5 text-[#93A5BD]" />
+              {c.print}
+            </button>
           </div>
         </div>
 
         <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 mb-6">
           {[
-            { label: c.powerGain, value: num(result.power) },
-            { label: c.baseTime, value: dur(result.totalBaseSeconds) },
-            { label: c.boostedTime, value: dur(result.totalBoostedSeconds) },
-            { label: c.finalTime, value: dur(result.totalAfterSpeedupSeconds) },
-            { label: ar ? 'موارد كافية' : 'Resources covered', value: `${grantedPercent}%` },
+            { label: c.powerGain, value: num(result.power), cls: 'text-[#F5E6BE]' },
+            { label: c.baseTime, value: dur(result.totalBaseSeconds), cls: 'text-[#DCE8F5]' },
+            { label: c.boostedTime, value: dur(result.totalBoostedSeconds), cls: 'text-[#9AE6F2]' },
+            { label: c.finalTime, value: dur(result.totalAfterSpeedupSeconds), cls: 'text-[#EED9A3]' },
+            { label: ar ? 'موارد كافية' : 'Resources covered', value: `${grantedPercent}%`, cls: grantedPercent === 100 ? 'text-emerald-300' : 'text-[#EED9A3]' },
           ].map((s) => (
-            <div key={s.label} className="bg-[#0D1420] border border-white/5 rounded-2xl px-4 py-3 text-center">
-              <p className="text-lg md:text-xl font-heading font-bold text-[#EAD9A8] leading-tight">{s.value}</p>
-              <p className="mt-1 text-[11px] text-[#929EAD]">{s.label}</p>
+            <div key={s.label} className="bg-[#070C16]/80 border border-white/[0.07] rounded-2xl px-4 py-3.5 text-center">
+              <p className={`text-lg md:text-xl font-heading font-extrabold leading-tight tabular-nums ${s.cls}`}>{s.value}</p>
+              <p className="mt-1 text-[11px] text-[#8195B0]">{s.label}</p>
             </div>
           ))}
         </div>
@@ -1250,11 +1377,14 @@ export default function UpgradeCalculator() {
         ) : (
           <ul className="space-y-2">
             {savedPlans.map((sp, i) => (
-              <li key={i} className="flex flex-wrap items-center justify-between gap-2 bg-[#0D1420] border border-white/5 rounded-xl px-4 py-2.5">
-                <span className="text-sm text-white">{sp.name} <span className="text-[11px] text-[#68788c]" dir="ltr">({sp.savedAt.slice(0, 10)})</span></span>
-                <span className="flex gap-2">
+              <li key={i} className="flex flex-wrap items-center justify-between gap-2 bg-[#070C16]/80 border border-white/[0.07] rounded-xl px-4 py-2.5">
+                <span className="text-sm font-semibold text-white">{sp.name} <span className="text-[11px] text-[#7A8FA9] tabular-nums" dir="ltr">({sp.savedAt.slice(0, 10)}) · {sp.payload.plan.length}</span></span>
+                <span className="flex items-center gap-2">
                   <button type="button" className={ghostBtnCls} onClick={() => loadPayload(sp.payload)}>{c.load}</button>
-                  <button type="button" className="text-xs text-red-300 hover:text-red-200 px-2" onClick={() => setSavedPlans((prev) => prev.filter((_, j) => j !== i))}>{c.del}</button>
+                  <button type="button" aria-label={c.del} className="inline-flex items-center gap-1 text-xs text-rose-300 hover:text-rose-200 hover:bg-rose-500/10 rounded-lg px-2 py-1.5" onClick={() => setSavedPlans((prev) => prev.filter((_, j) => j !== i))}>
+                    <Trash2 className="w-3.5 h-3.5" />
+                    <span>{c.del}</span>
+                  </button>
                 </span>
               </li>
             ))}
@@ -1262,12 +1392,12 @@ export default function UpgradeCalculator() {
         )}
       </section>
 
-      {/* Phase 2 teaser */}
-      <section className="gold-frame rounded-[24px] p-6 mb-6 text-center">
-        <p className="text-xs font-bold text-[#D6AE63] mb-1">{c.phase2}</p>
-        <p className="text-sm text-[#B9C4D1]">{c.phase2Items}</p>
-        <p className="text-[11px] text-[#68788c] mt-1">{c.phase2Note}</p>
-      </section>
+      {/* Phase 2 status */}
+      <ArcticCard variant="gold" className="rounded-2xl p-5 mb-6 text-center">
+        <ActionBadge tone="gold" className="mb-2">{c.phase2}</ActionBadge>
+        <p className="text-sm text-[#C8D5E6]">{c.phase2Items}</p>
+        <p className="text-[11px] text-[#7A8FA9] mt-1">{c.phase2Note}</p>
+      </ArcticCard>
 
       <p className="text-[11px] leading-6 text-[#5f6d7d] max-w-3xl">{c.sourceNote}</p>
     </Layout>

@@ -31,7 +31,7 @@ export default function TroopMixChart({ infantry, lancer, marksman }: TroopMixCh
         ))}
       </div>
       <p className="mt-4 text-[10px] text-white/40 font-arabic italic">
-        النسبة تعتمد على الحساب القياسي للمراجع؛oupe قد تختلف حسب حسابك الخاص.
+        النسبة تعتمد على الحساب القياسي للمراجع؛ وقد تختلف حسب حسابك الخاص.
       </p>
     </div>
   );

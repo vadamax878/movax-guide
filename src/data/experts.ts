@@ -405,7 +405,7 @@ export const EXPERTS: Expert[] = [
       ], [
         { level: 1, exp: 0, books: 0 }, { level: 2, exp: 30600, books: 300 }, { level: 3, exp: 61800, books: 600 }, { level: 4, exp: 93000, books: 900 }, { level: 5, exp: 124200, books: 1200 }, { level: 6, exp: 155400, books: 1500 }, { level: 7, exp: 186600, books: 1800 }, { level: 8, exp: 217200, books: 2100 }, { level: 9, exp: 248400, books: 2400 }, { level: 10, exp: 279600, books: 2700 },
       ]),
-      skill('valeria', 'Sunfire Token', 'رمز الناري', "Increases Sunfire Token rewards by 5% → 50%.", 'يزيد مكافآت رموز 태양 الناري بنسبة 5% → 50%.', 10, 30, [{ level: 1, affinityLevel: 30 }], [
+      skill('valeria', 'Sunfire Token', 'رمز نار الشمس', "Increases Sunfire Token rewards by 5% → 50%.", 'يزيد مكافآت رموز نار الشمس بنسبة 5% → 50%.', 10, 30, [{ level: 1, affinityLevel: 30 }], [
         { label: 'Token Gain', values: [5, 10, 15, 20, 25, 30, 35, 40, 45, 50] },
         { label: 'Power', values: [18000, 36000, 54000, 72000, 90000, 108000, 126000, 144000, 162000, 180000] },
       ], [

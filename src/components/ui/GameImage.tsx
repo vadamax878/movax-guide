@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 interface GameImageProps {
   src?: string | null;
@@ -20,6 +20,9 @@ interface GameImageProps {
  */
 export default function GameImage({ src, alt, className, eager, fallbackSrc }: GameImageProps) {
   const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    setFailed(false);
+  }, [src, fallbackSrc]);
   const displaySrc = failed && fallbackSrc ? fallbackSrc : src;
   if (!displaySrc) return null;
   return (

@@ -13,7 +13,7 @@ const VIEWPORTS = [
 const ROUTES = [
   { path: '/', name: 'Home' },
   { path: '/calculator', name: 'Upgrade Calculator' },
-  { path: '/account-progress-analyzer', name: 'Account Progress Analyzer' },
+  { path: '/hero-comparer', name: 'Hero Comparer' },
   { path: '/smart-calendar', name: 'Smart Calendar' },
   { path: '/heroes', name: 'Heroes Index' },
   { path: '/state-4701', name: 'State 4701' },
@@ -34,7 +34,7 @@ function collectFailedRequests(page: Page) {
 }
 
 function filterExpectedFailures(failed: string[]) {
-  return failed.filter((url) => !url.includes('/api/stats') && !url.includes('gstatic.com') && !url.includes('/assets/') && !url.includes('/images/'));
+  return failed.filter((url) => !url.includes('/api/stats') && !url.includes('gstatic.com'));
 }
 
 async function loadRoute(page: Page, path: string) {
@@ -52,7 +52,7 @@ async function loadRoute(page: Page, path: string) {
 async function setLanguageAndReload(page: Page, code: 'ar' | 'en') {
   await page.evaluate((c: string) => {
     localStorage.setItem('movax-lang', c);
-    localStorage.setItem('movax-intro-seen', '1'); // skip splash on reload
+    sessionStorage.setItem('movax-intro-seen', '1'); // skip splash on reload
   }, code);
   await page.reload();
   await page.waitForLoadState('load');
@@ -113,14 +113,14 @@ for (const vp of VIEWPORTS) {
 test.describe('New pages — detailed checks', () => {
   test.use({ viewport: { width: 1280, height: 800 } });
 
-  test('Account Progress Analyzer — Arabic RTL', async ({ page }) => {
+  test('Hero Comparer — Arabic RTL', async ({ page }) => {
     const errors = collectConsoleErrors(page);
     const failed = collectFailedRequests(page);
 
-    await loadRoute(page, '/account-progress-analyzer');
+    await loadRoute(page, '/hero-comparer');
     expect(await page.getAttribute('html', 'dir')).toBe('rtl');
 
-    await expect(page.locator('input[type="search"]')).toBeTruthy();
+    await expect(page.locator('input[type="search"]').first()).toBeVisible();
 
     expect(errors).toEqual([]);
     expect(filterExpectedFailures(failed)).toEqual([]);
@@ -129,15 +129,15 @@ test.describe('New pages — detailed checks', () => {
     expect(overflow).toBe(false);
   });
 
-  test('Account Progress Analyzer — English LTR', async ({ page }) => {
+  test('Hero Comparer — English LTR', async ({ page }) => {
     const errors = collectConsoleErrors(page);
     const failed = collectFailedRequests(page);
 
-    await loadRoute(page, '/account-progress-analyzer');
+    await loadRoute(page, '/hero-comparer');
     await setLanguageAndReload(page, 'en');
     expect(await page.getAttribute('html', 'dir')).toBe('ltr');
 
-    await expect(page.locator('input[type="search"]')).toBeTruthy();
+    await expect(page.locator('input[type="search"]').first()).toBeVisible();
 
     expect(errors).toEqual([]);
     expect(filterExpectedFailures(failed)).toEqual([]);
@@ -153,7 +153,7 @@ test.describe('New pages — detailed checks', () => {
     await loadRoute(page, '/smart-calendar');
     expect(await page.getAttribute('html', 'dir')).toBe('rtl');
 
-    await expect(page.locator('input[type="number"]')).toBeTruthy();
+    await expect(page.locator('input[type="number"]').first()).toBeVisible();
 
     expect(errors).toEqual([]);
     expect(filterExpectedFailures(failed)).toEqual([]);
@@ -170,7 +170,7 @@ test.describe('New pages — detailed checks', () => {
     await setLanguageAndReload(page, 'en');
     expect(await page.getAttribute('html', 'dir')).toBe('ltr');
 
-    await expect(page.locator('input[type="number"]')).toBeTruthy();
+    await expect(page.locator('input[type="number"]').first()).toBeVisible();
 
     expect(errors).toEqual([]);
     expect(filterExpectedFailures(failed)).toEqual([]);
@@ -220,7 +220,7 @@ test.describe('New pages — detailed checks', () => {
 
     await loadRoute(page, '/');
 
-    await expect(page.locator('nav, [role="navigation"], aside')).toBeTruthy();
+    await expect(page.locator('nav, [role="navigation"], aside').first()).toBeVisible();
 
     expect(errors).toEqual([]);
     expect(filterExpectedFailures(failed)).toEqual([]);

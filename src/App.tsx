@@ -15,6 +15,7 @@ const Economy = lazy(() => import('./pages/Economy'));
 const Pets = lazy(() => import('./pages/Pets'));
 const AboutRatings = lazy(() => import('./pages/AboutRatings'));
 const SectionHub = lazy(() => import('./pages/SectionHub'));
+const EventPage = lazy(() => import('./pages/EventPage'));
 const State4701 = lazy(() => import('./pages/State4701'));
 const UpgradeCalculator = lazy(() => import('./pages/UpgradeCalculator'));
 const SmartCalendar = lazy(() => import('./pages/SmartCalendar'));
@@ -55,6 +56,7 @@ const router = createBrowserRouter([
   { path: '/experts', element: <Page><ExpertsIndex /></Page> },
   { path: '/experts/:slug', element: <Page><ExpertPage /></Page> },
   { path: '/archive', element: <Page><Archive /></Page> },
+  { path: '/events/:slug', element: <Page><EventPage /></Page> },
   { path: '/sections/:topic', element: <Page><SectionHub /></Page> },
   { path: '*', element: <Page><NotFound /></Page> },
 ]);
