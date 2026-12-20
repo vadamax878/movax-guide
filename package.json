@@ -27,6 +27,7 @@
     "collect:missing-heroes": "node scripts/collectors/missing-heroes-collector.mjs"
   },
   "dependencies": {
+    "lucide-react": "^1.94.0",
     "react": "^19.2.3",
     "react-dom": "^19.2.3",
     "react-router-dom": "^7.0.0"

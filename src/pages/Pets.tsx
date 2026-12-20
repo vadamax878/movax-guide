@@ -12,10 +12,6 @@ import {
 } from 'lucide-react';
 import Layout from '../components/layout/Layout';
 import GameImage from '../components/ui/GameImage';
-import ArcticCard from '../components/ui/ArcticCard';
-import ActionBadge from '../components/ui/ActionBadge';
-import StatTile from '../components/ui/StatTile';
-import SectionHeading from '../components/ui/SectionHeading';
 import { PET_IMAGES } from '../data/imageMap';
 import { useLang } from '../i18n';
 
@@ -127,6 +123,160 @@ const COPY = {
     ],
   },
 } as const;
+
+type ReactNode = React.ReactNode;
+
+function ArcticCard({
+  children,
+  variant = 'default',
+  interactive = false,
+  hudCorners = false,
+  className = '',
+}: {
+  children?: ReactNode;
+  variant?: 'default' | 'gold' | 'cyan' | 'subtle';
+  interactive?: boolean;
+  hudCorners?: boolean;
+  className?: string;
+}) {
+  const VARIANT_CLASSES: Record<string, string> = {
+    default: 'arctic-panel',
+    gold: 'arctic-panel-gold',
+    cyan: 'arctic-panel-cyan',
+    subtle: 'bg-[#0B1322]/75 border border-white/[0.06]',
+  };
+  return (
+    <div
+      className={`rounded-2xl ${VARIANT_CLASSES[variant]} ${interactive ? 'arctic-panel-interactive' : ''} ${hudCorners ? 'arctic-hud-corner' : ''} ${className}`}
+    >
+      {children}
+    </div>
+  );
+}
+
+function ActionBadge({
+  children,
+  tone = 'slate',
+  className = '',
+}: {
+  children?: ReactNode;
+  tone?: 'cyan' | 'gold' | 'emerald' | 'sky' | 'amber' | 'violet' | 'slate' | 'rose';
+  className?: string;
+}) {
+  const TONE_CLASSES: Record<string, string> = {
+    cyan: 'bg-[#55C8D9]/12 text-[#9AE6F2] border-[#55C8D9]/30',
+    gold: 'bg-[#D6AE63]/14 text-[#EED9A3] border-[#D6AE63]/35',
+    emerald: 'bg-emerald-500/12 text-emerald-300 border-emerald-400/25',
+    sky: 'bg-sky-500/12 text-sky-300 border-sky-400/25',
+    amber: 'bg-amber-500/12 text-amber-300 border-amber-400/25',
+    violet: 'bg-violet-500/12 text-violet-300 border-violet-400/25',
+    slate: 'bg-white/[0.06] text-[#B6C5D8] border-white/10',
+    rose: 'bg-rose-500/12 text-rose-300 border-rose-400/25',
+  };
+  return (
+    <span
+      className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold leading-5 whitespace-nowrap ${TONE_CLASSES[tone]} ${className}`}
+    >
+      {children}
+    </span>
+  );
+}
+
+type Accent = 'cyan' | 'gold' | 'emerald' | 'amber' | 'rose';
+
+function StatTile({
+  icon: Icon,
+  label,
+  value,
+  accent = 'cyan',
+  className = '',
+}: {
+  icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;
+  label: string;
+  value: string | number;
+  accent?: Accent;
+  className?: string;
+}) {
+  const ACCENT_STYLES: Record<Accent, { iconBox: string; bar: string; value: string }> = {
+    cyan: {
+      iconBox: 'bg-[#55C8D9]/10 border-[#55C8D9]/25 text-[#55C8D9]',
+      bar: 'from-[#55C8D9] to-[#2B8FA3]',
+      value: 'text-[#E8F8FB]',
+    },
+    gold: {
+      iconBox: 'bg-[#D6AE63]/10 border-[#D6AE63]/30 text-[#EED9A3]',
+      bar: 'from-[#EED9A3] to-[#B8934A]',
+      value: 'text-[#F5E6BE]',
+    },
+    emerald: {
+      iconBox: 'bg-emerald-500/10 border-emerald-400/25 text-emerald-300',
+      bar: 'from-emerald-400 to-emerald-600',
+      value: 'text-emerald-50',
+    },
+    amber: {
+      iconBox: 'bg-amber-500/10 border-amber-400/25 text-amber-300',
+      bar: 'from-amber-400 to-amber-600',
+      value: 'text-amber-50',
+    },
+    rose: {
+      iconBox: 'bg-rose-500/10 border-rose-400/25 text-rose-300',
+      bar: 'from-rose-400 to-rose-600',
+      value: 'text-rose-50',
+    },
+  };
+  const s = ACCENT_STYLES[accent];
+  return (
+    <div
+      className={`arctic-panel arctic-panel-interactive relative overflow-hidden rounded-2xl p-4 md:p-5 flex flex-col gap-3 ${className}`}
+    >
+      <div className="flex items-center justify-between gap-2">
+        <span className={`inline-flex items-center justify-center w-9 h-9 rounded-xl border ${s.iconBox} shrink-0`}>
+          <Icon className="w-4 h-4" strokeWidth={1.9} />
+        </span>
+      </div>
+      <div>
+        <p className={`font-heading font-extrabold text-2xl md:text-[30px] leading-none tracking-tight tabular-nums ${s.value}`}>
+          {value}
+        </p>
+        <p className="mt-2 text-xs md:text-[13px] font-semibold text-[#C8D5E6]">{label}</p>
+      </div>
+      <span
+        className={`absolute bottom-0 inset-x-0 h-[2px] bg-gradient-to-l ${s.bar} opacity-65`}
+        aria-hidden
+      />
+    </div>
+  );
+}
+
+function SectionHeading({
+  kicker,
+  title,
+  trailing,
+  className = '',
+}: {
+  kicker?: string;
+  title: string;
+  trailing?: ReactNode;
+  className?: string;
+}) {
+  return (
+    <div className={`flex flex-wrap items-end justify-between gap-3 mb-4 ${className}`}>
+      <div className="min-w-0">
+        {kicker && (
+          <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#55C8D9] mb-1">
+            {kicker}
+          </p>
+        )}
+        <h2 className="font-heading font-bold text-lg md:text-xl text-[#F2F6FB] tracking-tight">
+          {title}
+        </h2>
+      </div>
+      {trailing ? (
+        trailing
+      ) : null}
+    </div>
+  );
+}
 
 function PetGrid({
   items,
