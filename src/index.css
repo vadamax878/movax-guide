@@ -274,3 +274,325 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
   main * { color: #141414 !important; border-color: #cccccc !important; box-shadow: none !important; text-shadow: none !important; }
   main .gold-frame, main section, main div { background: #ffffff !important; }
 }
+
+/* ============================================================================
+   CINEMATIC ARCTIC COMMAND CENTER — Visual System
+   ============================================================================ */
+
+/* Hero background layer — deep void with atmospheric depth */
+.hero-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(16, 28, 48, 0.9) 0%, transparent 55%),
+    radial-gradient(circle at 80% 10%, rgba(8, 15, 28, 0.9) 0%, transparent 50%),
+    radial-gradient(circle at 40% 85%, rgba(12, 24, 44, 0.85) 0%, transparent 45%),
+    linear-gradient(180deg, #05080F 0%, #080E18 45%, #0A1323 100%);
+}
+
+/* Orbiting light orbs — cyan and gold, slow movement */
+.orbit-light {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0;
+  animation: orbitFloat 20s ease-in-out infinite;
+}
+.orbit-light.cyan {
+  background: radial-gradient(circle, rgba(85, 200, 217, 0.25), transparent 70%);
+  width: 420px;
+  height: 420px;
+  top: -120px;
+  left: -140px;
+  animation-delay: 0s;
+}
+.orbit-light.gold {
+  background: radial-gradient(circle, rgba(214, 174, 99, 0.2), transparent 70%);
+  width: 340px;
+  height: 340px;
+  bottom: -100px;
+  right: -110px;
+  animation-delay: -8s;
+}
+.orbit-light.accent {
+  background: radial-gradient(circle, rgba(154, 230, 242, 0.15), transparent 65%);
+  width: 260px;
+  height: 260px;
+  top: 35%;
+  left: 45%;
+  animation-delay: -4s;
+}
+
+/* Tactical grid overlay */
+.tactical-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image:
+    linear-gradient(rgba(85, 200, 217, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(85, 200, 217, 0.03) 1px, transparent 1px),
+    linear-gradient(rgba(214, 174, 99, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(214, 174, 99, 0.02) 1px, transparent 1px);
+  background-size: 64px 64px, 64px 64px, 200px 200px, 200px 200px;
+  pointer-events: none;
+}
+
+/* Scanning line effect */
+.scan-line {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    transparent 50%,
+    rgba(85, 200, 217, 0.08) 50%,
+    rgba(85, 200, 217, 0.03) 52%,
+    transparent 100%
+  );
+  background-size: 100% 4px;
+  pointer-events: none;
+  opacity: 0.6;
+}
+.scan-line::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #55C8D9, transparent);
+  opacity: 0.9;
+  animation: scanMove 8s linear infinite;
+}
+
+/* Frosted surface — selective use */
+.frost-panel {
+  background: rgba(13, 22, 38, 0.55);
+  backdrop-filter: blur(16px) saturate(1.1);
+  -webkit-backdrop-filter: blur(16px) saturate(1.1);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow:
+    0 24px 48px -16px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Metallic border — selective accent */
+.metal-border {
+  position: relative;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(165deg, rgba(13, 22, 38, 0.85) 0%, rgba(8, 15, 26, 0.9) 100%) padding-box,
+    linear-gradient(135deg, rgba(85, 200, 217, 0.5) 0%, rgba(214, 174, 99, 0.45) 45%, rgba(85, 200, 217, 0.3) 100%) border-box;
+}
+
+/* Command deck card — asymmetrical, layered */
+.command-deck {
+  position: relative;
+  background: rgba(11, 19, 34, 0.7);
+  border: 1px solid rgba(85, 200, 217, 0.12);
+  box-shadow:
+    0 30px 60px -20px rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  transition: transform 0.3s cubic-bezier(0.22, 0.8, 0.35, 1),
+              border-color 0.3s ease,
+              box-shadow 0.3s ease;
+}
+.command-deck:hover {
+  transform: translateY(-4px);
+  border-color: rgba(85, 200, 217, 0.35);
+  box-shadow:
+    0 36px 72px -24px rgba(0, 0, 0, 0.85),
+    0 0 0 1px rgba(85, 200, 217, 0.15),
+    inset 0 1px 0 rgba(154, 230, 242, 0.06);
+}
+
+/* Gold accent border */
+.gold-accent-border {
+  position: relative;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(165deg, rgba(13, 22, 38, 0.85) 0%, rgba(8, 15, 26, 0.9) 100%) padding-box,
+    linear-gradient(135deg, rgba(214, 174, 99, 0.55) 0%, rgba(85, 200, 217, 0.35) 50%, rgba(214, 174, 99, 0.45) 100%) border-box;
+  box-shadow: 0 24px 48px -18px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(238, 217, 163, 0.06);
+}
+
+/* Large feature card — dominant visual weight */
+.feature-dominant {
+  position: relative;
+  background: rgba(9, 17, 30, 0.8);
+  border: 1px solid rgba(85, 200, 217, 0.18);
+  box-shadow:
+    0 32px 64px -22px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  overflow: hidden;
+}
+.feature-dominant::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background:
+    radial-gradient(circle at 25% 25%, rgba(85, 200, 217, 0.12), transparent 40%),
+    radial-gradient(circle at 75% 75%, rgba(214, 174, 99, 0.08), transparent 40%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Tactical HUD corner brackets */
+.hud-bracket {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+  z-index: 10;
+}
+.hud-bracket.tl {
+  top: 16px;
+  left: 16px;
+  border-top: 2px solid #55C8D9;
+  border-left: 2px solid #55C8D9;
+}
+.hud-bracket.tr {
+  top: 16px;
+  right: 16px;
+  border-top: 2px solid #D6AE63;
+  border-right: 2px solid #D6AE63;
+}
+.hud-bracket.bl {
+  bottom: 16px;
+  left: 16px;
+  border-bottom: 2px solid #55C8D9;
+  border-left: 2px solid #55C8D9;
+}
+.hud-bracket.br {
+  bottom: 16px;
+  right: 16px;
+  border-bottom: 2px solid #D6AE63;
+  border-right: 2px solid #D6AE63;
+}
+
+/* Large display typography */
+.display-title {
+  font-family: 'Cairo', 'Montserrat', sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+.display-subtitle {
+  font-family: 'Cairo', 'Montserrat', sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+}
+
+/* Section reveal */
+.reveal-section {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal-section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Compact tactical module */
+.tactical-module {
+  position: relative;
+  background: rgba(13, 22, 38, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+.tactical-module:hover {
+  border-color: rgba(85, 200, 217, 0.3);
+  background: rgba(13, 22, 38, 0.75);
+}
+
+/* Asymmetrical grid */
+.asym-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+@media (min-width: 768px) {
+  .asym-grid {
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+  }
+}
+@media (min-width: 1024px) {
+  .asym-grid {
+    grid-template-columns: 3fr 2fr;
+    gap: 2.5rem;
+  }
+}
+
+/* Command panel — 4 CTA actions */
+.command-panel {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+@media (min-width: 640px) {
+  .command-panel {
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 1rem;
+  }
+}
+
+/* Key metrics strip */
+.metrics-strip {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+@media (min-width: 768px) {
+  .metrics-strip {
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 1rem;
+  }
+}
+
+/* Focus visibility for accessibility */
+a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid rgba(214, 174, 99, 0.85);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-light { animation: none; opacity: 0.15; }
+  .scan-line { animation: none; display: none; }
+  .command-deck:hover { transform: none; }
+  .feature-dominant::before { animation: none; }
+  .reveal-section { opacity: 1; transform: none; }
+  .tactical-module:hover { transform: none; }
+}
+
+@keyframes orbitFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0; }
+  20% { opacity: 0.6; }
+  40% { transform: translate(30px, -20px) scale(1.05); opacity: 0.5; }
+  60% { transform: translate(-20px, 30px) scale(1); opacity: 0.7; }
+  80% { transform: translate(10px, -10px) scale(0.95); opacity: 0.4; }
+  100% { transform: translate(0, 0) scale(1); opacity: 0; }
+}
+
+@keyframes scanMove {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #080B12; }
+::-webkit-scrollbar-thumb {
+  background: #151F2D;
+  border-radius: 10px;
+  border: 2px solid #080B12;
+}
+::-webkit-scrollbar-thumb:hover { background: #7FB0BE; }
