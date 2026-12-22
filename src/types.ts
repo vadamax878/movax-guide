@@ -104,19 +104,101 @@ export interface Generation {
   description: string;
 }
 
+export type EventCadence = 'daily' | 'weekly' | 'bi-weekly' | 'monthly' | 'irregular' | 'permanent' | 'rookie-only' | 'state-age-dependent';
+export type EventType = 'solo' | 'alliance' | 'state' | 'cross-state' | 'seasonal' | 'holiday' | 'rookie';
+export type VerificationStatus = 'confirmed' | 'community-verified' | 'version-dependent' | 'state-age-dependent' | 'unverified';
+
+export interface EventSource {
+  name: string;
+  url: string;
+  accessedAt?: string;
+}
+
+export interface EventReward {
+  item: string;
+  itemAr: string;
+  details?: string;
+  detailsAr?: string;
+  verificationStatus?: VerificationStatus;
+}
+
+export interface EventRequirement {
+  label: string;
+  labelAr: string;
+  details?: string;
+  detailsAr?: string;
+}
+
+export interface EventStep {
+  step: number;
+  title: string;
+  titleAr: string;
+  description: string;
+  descriptionAr: string;
+}
+
+export interface EventScoring {
+  method: string;
+  methodAr: string;
+  examples: string[];
+  examplesAr: string[];
+  milestones?: string[];
+  milestonesAr?: string[];
+  rankingScope?: 'personal' | 'state' | 'cross-state' | 'alliance';
+  rankingScopeAr?: string;
+}
+
+export interface EventStrategy {
+  f2p: string;
+  f2pAr: string;
+  mid: string;
+  midAr: string;
+  competitive: string;
+  competitiveAr: string;
+  preparation: string;
+  preparationAr: string;
+  commonMistakes: string[];
+  commonMistakesAr: string[];
+}
+
+export interface EventTiming {
+  duration: string;
+  durationAr: string;
+  cadence: EventCadence;
+  frequencyNotes?: string;
+  frequencyNotesAr?: string;
+  unlockRequirements: EventRequirement[];
+  stateAgeNotes?: string;
+  stateAgeNotesAr?: string;
+}
+
 export interface Event {
   id: string;
   slug: string;
   name: string;
   nameAr: string;
+  nameVerification?: NameVerification;
+  type?: EventType;
+  primaryCategory?: string;
+  primaryCategoryAr?: string;
+  secondaryCategories?: string[];
+  secondaryCategoriesAr?: string[];
+  cadence?: EventCadence;
   description: string;
   descriptionAr: string;
-  rewards: string[];
-  rewardsAr: string[];
-  strategy: string;
-  strategyAr: string;
-  tipsAr: string[]; // نصائح وحيل موجزة بالعربية
-  relatedGenerations: GenerationNumber[];
+  objectives?: string[];
+  objectivesAr?: string[];
+  gameplaySteps?: EventStep[];
+  scoringMechanics?: EventScoring;
+  rewards?: EventReward[];
+  rewardsAr?: EventReward[];
+  strategy?: EventStrategy;
+  timing?: EventTiming;
+  verificationStatus?: VerificationStatus;
+  lastVerified?: string;
+  sources?: EventSource[];
+  tipsAr: string[];
+  relatedGenerations?: GenerationNumber[];
 }
 
 export interface CombatPlan {

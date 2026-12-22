@@ -126,7 +126,7 @@ export const NAV_GROUPS: NavGroup[] = [
     descEn: 'SVS, solo, alliance & seasonal event guides',
     subs: [
       { label: 'فعاليات SVS', labelEn: 'SVS Events', to: '/sections/events-svs' },
-      { label: 'فعاليات فردية', labelEn: 'Solo Events', to: '/sections/events-solo' },
+      { label: 'فعاليات فردية', labelEn: 'Solo Events', to: '/events/solo' },
       { label: 'فعاليات المواسم', labelEn: 'Seasonal Events', to: '/sections/events-seasonal' },
       { label: 'شرح الفعاليات', labelEn: 'Event Guides', to: '/sections/events-tips' },
     ],

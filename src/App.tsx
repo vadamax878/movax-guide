@@ -16,6 +16,7 @@ const Pets = lazy(() => import('./pages/Pets'));
 const AboutRatings = lazy(() => import('./pages/AboutRatings'));
 const SectionHub = lazy(() => import('./pages/SectionHub'));
 const EventPage = lazy(() => import('./pages/EventPage'));
+const SoloEventsIndex = lazy(() => import('./pages/SoloEventsIndex'));
 const State4701 = lazy(() => import('./pages/State4701'));
 const UpgradeCalculator = lazy(() => import('./pages/UpgradeCalculator'));
 const SmartCalendar = lazy(() => import('./pages/SmartCalendar'));
@@ -54,6 +55,7 @@ const router = createBrowserRouter([
   { path: '/hero-comparer', element: <Page><HeroComparer /></Page> },
   { path: '/experts', element: <Page><ExpertsIndex /></Page> },
   { path: '/experts/:slug', element: <Page><ExpertPage /></Page> },
+  { path: '/events/solo', element: <Page><SoloEventsIndex /></Page> },
   { path: '/events/:slug', element: <Page><EventPage /></Page> },
   { path: '/sections/:topic', element: <Page><SectionHub /></Page> },
   { path: '*', element: <Page><NotFound /></Page> },

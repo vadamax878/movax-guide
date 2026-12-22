@@ -21,6 +21,7 @@ import ArcticCard from '../components/ui/ArcticCard';
 import ActionBadge from '../components/ui/ActionBadge';
 import SectionHeading from '../components/ui/SectionHeading';
 import { EVENTS } from '../data/events';
+import { SOLO_EVENTS } from '../data/soloEvents';
 import { EVENT_IMAGES } from '../data/imageMap';
 import { EVENT_LIB } from '../data/sections';
 import { useLang } from '../i18n';
@@ -40,8 +41,9 @@ export default function EventPage() {
   const PrevIcon = ar ? ArrowRight : ArrowLeft;
   const NextIcon = ar ? ArrowLeft : ArrowRight;
 
-  const idx = EVENTS.findIndex((e) => e.slug === slug);
-  const event = idx >= 0 ? EVENTS[idx] : undefined;
+  const soloEvent = SOLO_EVENTS.find((e) => e.slug === slug);
+  const regularEvent = EVENTS.find((e) => e.slug === slug);
+  const event = soloEvent ?? regularEvent;
 
   if (!event) {
     return (
@@ -100,12 +102,18 @@ export default function EventPage() {
       ? (ar ? catMeta.ar : catMeta.en)
       : (ar ? 'الفعاليات' : 'Events');
 
-  const prevEvent = idx > 0 ? EVENTS[idx - 1] : undefined;
-  const nextEvent = idx < EVENTS.length - 1 ? EVENTS[idx + 1] : undefined;
+  const eventSource = soloEvent ? SOLO_EVENTS : EVENTS;
+  const eventIdx = eventSource.findIndex((e) => e.slug === slug);
+  const prevEvent = eventIdx > 0 ? eventSource[eventIdx - 1] : undefined;
+  const nextEvent = eventIdx < eventSource.length - 1 ? eventSource[eventIdx + 1] : undefined;
 
   const descriptionText = ar ? event.descriptionAr : (event.description || lib?.descriptionEn || event.descriptionAr);
-  const strategyText = ar ? event.strategyAr : (event.strategy || event.strategyAr);
-  const rewardsList = ar ? event.rewardsAr : (event.rewards.length ? event.rewards : event.rewardsAr);
+  const strategyText = ar
+    ? (typeof event.strategy === 'string' ? event.strategy : event.strategy?.f2pAr ?? '')
+    : (typeof event.strategy === 'string' ? event.strategy : event.strategy?.f2p ?? '');
+  const rewardsList = ar
+    ? (event.rewardsAr ?? [])
+    : (event.rewards?.length ? event.rewards : (event.rewardsAr ?? []));
   const titlePrimary = ar ? event.nameAr : event.name;
   const titleSecondary = ar ? event.name : event.nameAr;
 
@@ -191,6 +199,25 @@ export default function EventPage() {
               </span>
             </div>
           )}
+
+          <div className="mt-6 pt-4 border-t border-white/[0.08]">
+            <div className="flex items-center gap-2 mb-2">
+              <ShieldCheck className="w-3 h-3 text-[#55C8D9] shrink-0" />
+              <span className="text-[11px] font-bold text-[#F2F6FB]">
+                {ar ? 'حالة التحقق من الفعالية' : 'Event Verification Status'}
+              </span>
+            </div>
+            <div className="flex items-center gap-2 text-xs text-[#93A5BD]">
+              <span className={`inline-flex items-center gap-1 rounded bg-[#55C8D9]/10 border border-[#55C8D9]/25 text-[#9AE6F2] px-2 py-0.5`}>
+                {event.verificationStatus ? (ar ? 'موثق من المجتمع' : 'Community Verified') : (ar ? 'غير مؤكد' : 'Unverified')}
+              </span>
+              <span>
+                {ar
+                  ? 'هذه المعلومات مأخوذة من مصادر مجتمع اللعبة وليست مؤكدة رسميًا. قد تختلف الجداول والمكافآت والآليات حسب عمر المقاطعة أو تحديثات اللعبة.'
+                  : 'This information comes from community sources and is not officially confirmed. Schedules, rewards, and mechanics may vary by state age or game updates.'}
+              </span>
+            </div>
+          </div>
         </ArcticCard>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-5">
@@ -219,12 +246,23 @@ export default function EventPage() {
                 </h2>
               </div>
               <div className="flex flex-wrap gap-2">
-                {rewardsList.map((rw, i) => (
-                  <ActionBadge key={i} tone="gold">
-                    <Sparkles className="w-3 h-3" />
-                    <span>{rw}</span>
-                  </ActionBadge>
-                ))}
+                {rewardsList.map((rw, i) => {
+                  const isUnverified = rw.verificationStatus === 'unverified';
+                  return (
+                    <ActionBadge
+                      key={i}
+                      tone={isUnverified ? 'slate' : 'gold'}
+                    >
+                      <Sparkles className="w-3 h-3" />
+                      <span>{ar ? rw.itemAr : rw.item}</span>
+                      {isUnverified && (
+                        <span className="ml-1 text-[9px] font-bold text-[#93A5BD]">
+                          {ar ? 'غير مؤكد' : 'Unverified'}
+                        </span>
+                      )}
+                    </ActionBadge>
+                  );
+                })}
               </div>
             </ArcticCard>
           )}
@@ -255,7 +293,47 @@ export default function EventPage() {
           </section>
         )}
 
-        {event.relatedGenerations.length > 0 && (
+        {event.sources && event.sources.length > 0 && (
+          <section>
+            <SectionHeading
+              kicker={ar ? 'المصادر' : 'Sources'}
+              title={ar ? 'المراجع المستخدمة' : 'Referenced Sources'}
+              trailing={
+                <ActionBadge tone="slate">
+                  <Info className="w-3 h-3" />
+                  <span>{ar ? 'مصادر مجتمع اللعبة' : 'Community sources'}</span>
+                </ActionBadge>
+              }
+            />
+            <ArcticCard className="p-5 md:p-6">
+              <p className="text-xs text-[#7A8FA9] mb-3">
+                {ar
+                  ? 'الروابط التالية تُقدم كمراجع فقط، ولا يُفترض أنها تمت مراجعتها بشكل مستقل من قبل هذا الموقع.'
+                  : 'The following links are provided as references only and are not independently verified by this site.'}
+              </p>
+              <ul className="space-y-2 text-[13px] md:text-sm leading-relaxed">
+                {event.sources.map((s, i) => (
+                  <li key={i} className="flex items-start gap-2 rounded-xl bg-[#070C16]/65 border border-white/[0.06] px-3.5 py-2.5">
+                    <a
+                      href={s.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[#55C8D9] hover:text-[#9AE6F2] underline break-all"
+                      dir="ltr"
+                    >
+                      {s.name}
+                    </a>
+                    <span className="text-[11px] text-[#7A8FA9]">
+                      {ar ? '— رابط خارجي' : '— external link'}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </ArcticCard>
+          </section>
+        )}
+
+        {(event.relatedGenerations ?? []).length > 0 && (
           <ArcticCard variant="subtle" className="p-5 md:p-6">
             <div className="flex items-center gap-2.5 mb-3">
               <span className="w-9 h-9 rounded-xl bg-emerald-500/12 border border-emerald-400/25 text-emerald-300 flex items-center justify-center shrink-0">
@@ -266,7 +344,7 @@ export default function EventPage() {
               </h2>
             </div>
             <div className="flex flex-wrap gap-2">
-              {event.relatedGenerations.map((g) => (
+              {(event.relatedGenerations ?? []).map((g) => (
                 <Link
                   key={g}
                   to={`/generations/gen-${g}`}
