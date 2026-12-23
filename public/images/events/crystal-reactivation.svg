@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#05080F" />
+  <circle cx="200" cy="200" r="170" fill="#080E18" />
+  <circle cx="200" cy="200" r="160" fill="none" stroke="#55C8D9" stroke-width="2" stroke-dasharray="30 15" opacity="0.5" />
+  <path d="M200 90 Q240 130 220 170 Q200 210 200 210 Q200 210 180 170 Q160 130 200 90 Z" fill="#D6AE63" opacity="0.85" />
+  <path d="M200 110 L200 190 M170 130 L230 130 M180 150 L220 150 M190 170 L210 170" stroke="#05080F" stroke-width="3" stroke-linecap="round" />
+  <circle cx="200" cy="230" r="24" fill="none" stroke="#55C8D9" stroke-width="3" opacity="0.8" />
+  <circle cx="200" cy="230" r="12" fill="#55C8D9" opacity="0.9" />
+  <path d="M180 290 Q200 310 220 290" fill="none" stroke="#D6AE63" stroke-width="3" stroke-linecap="round" opacity="0.7" />
+  <text x="200" y="360" font-family="'Tajawal','Montserrat',sans-serif" font-size="20" fill="#93A5BD" text-anchor="middle" font-weight="600">إعادة تفعيل البلورة</text>
+  <text x="200" y="385" font-family="'Tajawal','Montserrat',sans-serif" font-size="14" fill="#55C8D9" text-anchor="middle" font-weight="600">Crystal Reactivation</text>
+</svg>

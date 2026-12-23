@@ -5534,6 +5534,15 @@
         "original": "/images/events/canyon-clash.png",
         "format": "png"
       },
+      "crystal-reactivation": {
+        "slug": "crystal-reactivation",
+        "libraryId": "crystal-reactivation",
+        "renamed": false,
+        "name": "Crystal Reactivation",
+        "image": "/images/events/crystal-reactivation.svg",
+        "original": "/images/events/crystal-reactivation.svg",
+        "format": "svg"
+      },
       "hall-of-chiefs": {
         "slug": "hall-of-chiefs",
         "libraryId": "hall-of-chief",
@@ -5651,6 +5660,15 @@
         "original": "/images/events/daybreak-expedition.png",
         "format": "png"
       },
+      "defeat-nearby-beasts": {
+        "slug": "defeat-nearby-beasts",
+        "libraryId": "defeat-nearby-beasts",
+        "renamed": false,
+        "name": "Defeat Nearby Beasts",
+        "image": "/images/events/defeat-nearby-beasts.svg",
+        "original": "/images/events/defeat-nearby-beasts.svg",
+        "format": "svg"
+      },
       "tundra-album": {
         "slug": "tundra-album",
         "libraryId": "tundra-album-2",
@@ -5659,6 +5677,15 @@
         "image": "/images/events/tundra-album-2.png",
         "original": "/images/events/tundra-album-2.png",
         "format": "png"
+      },
+      "the-labyrinth": {
+        "slug": "the-labyrinth",
+        "libraryId": "the-labyrinth",
+        "renamed": false,
+        "name": "The Labyrinth",
+        "image": "/images/events/the-labyrinth.svg",
+        "original": "/images/events/the-labyrinth.svg",
+        "format": "svg"
       },
       "deadshot": {
         "slug": "deadshot",
