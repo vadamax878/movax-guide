@@ -3,6 +3,7 @@ import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import Home from './pages/Home';
 import IntroSplash from './components/ui/IntroSplash';
 import { LangProvider, useLang } from './i18n';
+import { ErrorBoundary } from './components/ui/ErrorBoundary';
 
 // Route-level code splitting: only Home ships in the initial bundle;
 // every other page (and its data) loads on demand.
@@ -16,7 +17,8 @@ const Pets = lazy(() => import('./pages/Pets'));
 const AboutRatings = lazy(() => import('./pages/AboutRatings'));
 const SectionHub = lazy(() => import('./pages/SectionHub'));
 const EventPage = lazy(() => import('./pages/EventPage'));
-const SoloEventsIndex = lazy(() => import('./pages/SoloEventsIndex'));
+const EventsIndex = lazy(() => import('./pages/EventsIndex'));
+const EventsSection = lazy(() => import('./pages/EventsSection'));
 const State4701 = lazy(() => import('./pages/State4701'));
 const UpgradeCalculator = lazy(() => import('./pages/UpgradeCalculator'));
 const SmartCalendar = lazy(() => import('./pages/SmartCalendar'));
@@ -55,7 +57,8 @@ const router = createBrowserRouter([
   { path: '/hero-comparer', element: <Page><HeroComparer /></Page> },
   { path: '/experts', element: <Page><ExpertsIndex /></Page> },
   { path: '/experts/:slug', element: <Page><ExpertPage /></Page> },
-  { path: '/events/solo', element: <Page><SoloEventsIndex /></Page> },
+  { path: '/events', element: <Page><EventsIndex /></Page> },
+  { path: '/events/category/:type', element: <Page><EventsSection /></Page> },
   { path: '/events/:slug', element: <Page><EventPage /></Page> },
   { path: '/sections/:topic', element: <Page><SectionHub /></Page> },
   { path: '*', element: <Page><NotFound /></Page> },
@@ -65,7 +68,9 @@ export default function App() {
   return (
     <LangProvider>
       <IntroSplash />
-      <RouterProvider router={router} />
+      <ErrorBoundary>
+        <RouterProvider router={router} />
+      </ErrorBoundary>
     </LangProvider>
   );
 }

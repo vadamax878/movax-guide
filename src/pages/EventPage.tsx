@@ -5,7 +5,6 @@ import {
   Calendar,
   ChevronLeft,
   ChevronRight,
-  Clock,
   Compass,
   Gift,
   Info,
@@ -31,6 +30,14 @@ const CAT_META: Record<string, { ar: string; en: string; back: string; tone: 'cy
   solo: { ar: 'فعالية فردية', en: 'Solo Event', back: '/sections/events-solo', tone: 'cyan' },
   holiday: { ar: 'عطلة / موسم', en: 'Seasonal / Holiday', back: '/sections/events-seasonal', tone: 'emerald' },
   rookie: { ar: 'مبتدئين', en: 'Rookie Event', back: '/sections/events-tips', tone: 'amber' },
+};
+
+const VERIFICATION_META: Record<string, { ar: string; en: string; tone: 'emerald' | 'cyan' | 'amber' | 'slate' }> = {
+  confirmed: { ar: 'مؤكد', en: 'Confirmed', tone: 'emerald' },
+  'community-verified': { ar: 'موثق من المجتمع', en: 'Community Verified', tone: 'cyan' },
+  'version-dependent': { ar: 'يعتمد على الإصدار', en: 'Version-Dependent', tone: 'amber' },
+  'state-age-dependent': { ar: 'يعتمد على عمر المقاطعة', en: 'State-Age Dependent', tone: 'amber' },
+  unverified: { ar: 'غير مؤكد', en: 'Unverified', tone: 'slate' },
 };
 
 export default function EventPage() {
@@ -108,6 +115,7 @@ export default function EventPage() {
   const nextEvent = eventIdx < eventSource.length - 1 ? eventSource[eventIdx + 1] : undefined;
 
   const descriptionText = ar ? event.descriptionAr : (event.description || lib?.descriptionEn || event.descriptionAr);
+  const verification = VERIFICATION_META[event.verificationStatus ?? 'unverified'];
   const strategyText = ar
     ? (typeof event.strategy === 'string' ? event.strategy : event.strategy?.f2pAr ?? '')
     : (typeof event.strategy === 'string' ? event.strategy : event.strategy?.f2p ?? '');
@@ -153,7 +161,7 @@ export default function EventPage() {
 
         <ArcticCard variant="gold" hudCorners className="p-6 md:p-8 lg:p-10">
           <div className="flex flex-col sm:flex-row sm:items-start gap-5">
-            <div className="w-20 h-20 md:w-24 md:h-24 rounded-2xl bg-[#070C16]/90 border border-[#D6AE63]/30 p-2 shrink-0 flex items-center justify-center overflow-hidden">
+            <div className="w-24 h-24 md:w-32 md:h-32 rounded-2xl bg-[#070C16]/90 border border-[#D6AE63]/30 p-2 shrink-0 flex items-center justify-center overflow-hidden">
               <GameImage
                 src={EVENT_IMAGES[event.slug]}
                 alt={event.name}
@@ -185,21 +193,6 @@ export default function EventPage() {
             </div>
           </div>
 
-          {lib?.schedule && (
-            <div className="mt-6 pt-4 border-t border-white/[0.08] flex flex-col sm:flex-row sm:items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#93A5BD] shrink-0">
-                <Clock className="w-3.5 h-3.5 text-[#55C8D9]" />
-                <span>{ar ? 'الجدول (من المصدر):' : 'Schedule (source):'}</span>
-              </span>
-              <span
-                dir="ltr"
-                className="text-[11px] text-[#9AE6F2] bg-[#070C16]/80 border border-white/[0.07] rounded-lg px-3 py-1.5 break-all"
-              >
-                {lib.schedule}
-              </span>
-            </div>
-          )}
-
           <div className="mt-6 pt-4 border-t border-white/[0.08]">
             <div className="flex items-center gap-2 mb-2">
               <ShieldCheck className="w-3 h-3 text-[#55C8D9] shrink-0" />
@@ -208,9 +201,10 @@ export default function EventPage() {
               </span>
             </div>
             <div className="flex items-center gap-2 text-xs text-[#93A5BD]">
-              <span className={`inline-flex items-center gap-1 rounded bg-[#55C8D9]/10 border border-[#55C8D9]/25 text-[#9AE6F2] px-2 py-0.5`}>
-                {event.verificationStatus ? (ar ? 'موثق من المجتمع' : 'Community Verified') : (ar ? 'غير مؤكد' : 'Unverified')}
-              </span>
+              <ActionBadge tone={verification.tone}>
+                <ShieldCheck className="w-3 h-3" />
+                <span>{ar ? verification.ar : verification.en}</span>
+              </ActionBadge>
               <span>
                 {ar
                   ? 'هذه المعلومات مأخوذة من مصادر مجتمع اللعبة وليست مؤكدة رسميًا. قد تختلف الجداول والمكافآت والآليات حسب عمر المقاطعة أو تحديثات اللعبة.'
@@ -286,46 +280,6 @@ export default function EventPage() {
                   <li key={i} className="flex items-start gap-2.5 rounded-xl bg-[#070C16]/65 border border-white/[0.06] px-3.5 py-2.5">
                     <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0" aria-hidden />
                     <span>{tip}</span>
-                  </li>
-                ))}
-              </ul>
-            </ArcticCard>
-          </section>
-        )}
-
-        {event.sources && event.sources.length > 0 && (
-          <section>
-            <SectionHeading
-              kicker={ar ? 'المصادر' : 'Sources'}
-              title={ar ? 'المراجع المستخدمة' : 'Referenced Sources'}
-              trailing={
-                <ActionBadge tone="slate">
-                  <Info className="w-3 h-3" />
-                  <span>{ar ? 'مصادر مجتمع اللعبة' : 'Community sources'}</span>
-                </ActionBadge>
-              }
-            />
-            <ArcticCard className="p-5 md:p-6">
-              <p className="text-xs text-[#7A8FA9] mb-3">
-                {ar
-                  ? 'الروابط التالية تُقدم كمراجع فقط، ولا يُفترض أنها تمت مراجعتها بشكل مستقل من قبل هذا الموقع.'
-                  : 'The following links are provided as references only and are not independently verified by this site.'}
-              </p>
-              <ul className="space-y-2 text-[13px] md:text-sm leading-relaxed">
-                {event.sources.map((s, i) => (
-                  <li key={i} className="flex items-start gap-2 rounded-xl bg-[#070C16]/65 border border-white/[0.06] px-3.5 py-2.5">
-                    <a
-                      href={s.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-[#55C8D9] hover:text-[#9AE6F2] underline break-all"
-                      dir="ltr"
-                    >
-                      {s.name}
-                    </a>
-                    <span className="text-[11px] text-[#7A8FA9]">
-                      {ar ? '— رابط خارجي' : '— external link'}
-                    </span>
                   </li>
                 ))}
               </ul>

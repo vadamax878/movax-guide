@@ -1,6 +1,12 @@
 /* MOVAX GUIDE — Dev-only encyclopedia review dashboard.
    Served by Vite in development at /admin.html; excluded from production build. */
 
+// Block in production (non-localhost). This panel must never be reachable by visitors.
+if (typeof window !== 'undefined' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
+  document.body.innerHTML = '<div style="font-family:sans-serif;padding:2rem;text-align:center;color:#888;">هذه اللوحة مخصصة للتطوير فقط وغير متاحة في موقع الإنتاج.</div>';
+  throw new Error('Admin panel blocked in production.');
+}
+
 const $ = (sel: string): HTMLElement => document.querySelector(sel) as HTMLElement;
 
 const esc = (v: unknown): string =>

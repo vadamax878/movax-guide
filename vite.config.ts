@@ -28,6 +28,8 @@ export default defineConfig({
         },
       },
     },
+    sourcemap: false,
+    minify: 'esbuild',
   },
   test: {
     environment: 'jsdom',

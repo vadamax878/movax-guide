@@ -9,8 +9,8 @@
     "heroes": 65,
     "heroesMissingInLibrary": 6,
     "heroShardsIndividualMissing": 35,
-    "events": 30,
-    "eventsMissing": 25,
+    "events": 57,
+    "eventsMissing": 0,
     "buildings": 18,
     "buildingsMissing": 9,
     "facilities": 9,
@@ -5655,7 +5655,7 @@
         "slug": "daybreak-expedition",
         "libraryId": "daybreak-expedition",
         "renamed": false,
-        "name": null,
+        "name": "Daybreak Expedition",
         "image": "/images/events/daybreak-expedition.png",
         "original": "/images/events/daybreak-expedition.png",
         "format": "png"
@@ -5695,135 +5695,225 @@
         "image": "/images/events/deadshot.png",
         "original": "/images/events/deadshot.png",
         "format": "png"
+      },
+      "alliance-championship": {
+        "slug": "alliance-championship",
+        "libraryId": "alliance-championship",
+        "renamed": false,
+        "name": "Alliance Championship",
+        "image": "/images/events/alliance-championship.svg",
+        "original": "/images/events/alliance-championship.svg",
+        "format": "svg"
+      },
+      "alliance-showdown": {
+        "slug": "alliance-showdown",
+        "libraryId": "alliance-showdown",
+        "renamed": false,
+        "name": "Alliance Showdown",
+        "image": "/images/events/alliance-showdown.svg",
+        "original": "/images/events/alliance-showdown.svg",
+        "format": "svg"
+      },
+      "beast-whisperer": {
+        "slug": "beast-whisperer",
+        "libraryId": "beast-whisperer",
+        "renamed": false,
+        "name": "Beast Whisperer",
+        "image": "/images/events/beast-whisperer.svg",
+        "original": "/images/events/beast-whisperer.svg",
+        "format": "svg"
+      },
+      "city-development": {
+        "slug": "city-development",
+        "libraryId": "city-development",
+        "renamed": false,
+        "name": "City Development",
+        "image": "/images/events/city-development.svg",
+        "original": "/images/events/city-development.svg",
+        "format": "svg"
+      },
+      "crazy-joe": {
+        "slug": "crazy-joe",
+        "libraryId": "crazy-joe",
+        "renamed": false,
+        "name": "Crazy Joe",
+        "image": "/images/events/crazy-joe.svg",
+        "original": "/images/events/crazy-joe.svg",
+        "format": "svg"
+      },
+      "develop-new-tech": {
+        "slug": "develop-new-tech",
+        "libraryId": "develop-new-tech",
+        "renamed": false,
+        "name": "Develop New Tech",
+        "image": "/images/events/develop-new-tech.svg",
+        "original": "/images/events/develop-new-tech.svg",
+        "format": "svg"
+      },
+      "foundry-battle": {
+        "slug": "foundry-battle",
+        "libraryId": "foundry-battle",
+        "renamed": false,
+        "name": "Foundry Battle",
+        "image": "/images/events/foundry-battle.svg",
+        "original": "/images/events/foundry-battle.svg",
+        "format": "svg"
+      },
+      "fortress-battle": {
+        "slug": "fortress-battle",
+        "libraryId": "fortress-battle",
+        "renamed": false,
+        "name": "Fortress Battle",
+        "image": "/images/events/fortress-battle.svg",
+        "original": "/images/events/fortress-battle.svg",
+        "format": "svg"
+      },
+      "frostfire-mine": {
+        "slug": "frostfire-mine",
+        "libraryId": "frostfire-mine",
+        "renamed": false,
+        "name": "Frostfire Mine",
+        "image": "/images/events/frostfire-mine.svg",
+        "original": "/images/events/frostfire-mine.svg",
+        "format": "svg"
+      },
+      "frosty-fortune-skin-event": {
+        "slug": "frosty-fortune-skin-event",
+        "libraryId": "frosty-fortune-skin-event",
+        "renamed": false,
+        "name": "Frosty Fortune Skin Event",
+        "image": "/images/events/frosty-fortune-skin-event.svg",
+        "original": "/images/events/frosty-fortune-skin-event.svg",
+        "format": "svg"
+      },
+      "grow-your-heroes": {
+        "slug": "grow-your-heroes",
+        "libraryId": "grow-your-heroes",
+        "renamed": false,
+        "name": "Grow Your Heroes",
+        "image": "/images/events/grow-your-heroes.svg",
+        "original": "/images/events/grow-your-heroes.svg",
+        "format": "svg"
+      },
+      "home-beyond": {
+        "slug": "home-beyond",
+        "libraryId": "home-beyond",
+        "renamed": false,
+        "name": "Home Beyond",
+        "image": "/images/events/home-beyond.svg",
+        "original": "/images/events/home-beyond.svg",
+        "format": "svg"
+      },
+      "journey-of-light": {
+        "slug": "journey-of-light",
+        "libraryId": "journey-of-light",
+        "renamed": false,
+        "name": "Journey of Light",
+        "image": "/images/events/journey-of-light.svg",
+        "original": "/images/events/journey-of-light.svg",
+        "format": "svg"
+      },
+      "plan-your-city": {
+        "slug": "plan-your-city",
+        "libraryId": "plan-your-city",
+        "renamed": false,
+        "name": "Plan Your City",
+        "image": "/images/events/plan-your-city.svg",
+        "original": "/images/events/plan-your-city.svg",
+        "format": "svg"
+      },
+      "power-up": {
+        "slug": "power-up",
+        "libraryId": "power-up",
+        "renamed": false,
+        "name": "Power Up",
+        "image": "/images/events/power-up.svg",
+        "original": "/images/events/power-up.svg",
+        "format": "svg"
+      },
+      "romance-season": {
+        "slug": "romance-season",
+        "libraryId": "romance-season",
+        "renamed": false,
+        "name": "Romance Season",
+        "image": "/images/events/romance-season.svg",
+        "original": "/images/events/romance-season.svg",
+        "format": "svg"
+      },
+      "state-merger": {
+        "slug": "state-merger",
+        "libraryId": "state-merger",
+        "renamed": false,
+        "name": "State Merger",
+        "image": "/images/events/state-merger.svg",
+        "original": "/images/events/state-merger.svg",
+        "format": "svg"
+      },
+      "state-transfer-event": {
+        "slug": "state-transfer-event",
+        "libraryId": "state-transfer-event",
+        "renamed": false,
+        "name": "State Transfer Event",
+        "image": "/images/events/state-transfer-event.svg",
+        "original": "/images/events/state-transfer-event.svg",
+        "format": "svg"
+      },
+      "trial-event": {
+        "slug": "trial-event",
+        "libraryId": "trial-event",
+        "renamed": false,
+        "name": "Trial Event",
+        "image": "/images/events/trial-event.svg",
+        "original": "/images/events/trial-event.svg",
+        "format": "svg"
+      },
+      "trusted-chief": {
+        "slug": "trusted-chief",
+        "libraryId": "trusted-chief",
+        "renamed": false,
+        "name": "Trusted Chief",
+        "image": "/images/events/trusted-chief.svg",
+        "original": "/images/events/trusted-chief.svg",
+        "format": "svg"
+      },
+      "vault-of-enigma": {
+        "slug": "vault-of-enigma",
+        "libraryId": "vault-of-enigma",
+        "renamed": false,
+        "name": "Vault of Enigma",
+        "image": "/images/events/vault-of-enigma.svg",
+        "original": "/images/events/vault-of-enigma.svg",
+        "format": "svg"
+      },
+      "war-preparation": {
+        "slug": "war-preparation",
+        "libraryId": "war-preparation",
+        "renamed": false,
+        "name": "War Preparation",
+        "image": "/images/events/war-preparation.svg",
+        "original": "/images/events/war-preparation.svg",
+        "format": "svg"
+      },
+      "winter-siege": {
+        "slug": "winter-siege",
+        "libraryId": "winter-siege",
+        "renamed": false,
+        "name": "Winter Siege",
+        "image": "/images/events/winter-siege.svg",
+        "original": "/images/events/winter-siege.svg",
+        "format": "svg"
+      },
+      "working-overtime-2": {
+        "slug": "working-overtime-2",
+        "libraryId": "working-overtime-2",
+        "renamed": false,
+        "name": "Working Overtime",
+        "image": "/images/events/working-overtime-2.svg",
+        "original": "/images/events/working-overtime-2.svg",
+        "format": "svg"
       }
     },
-    "missing": [
-      {
-        "slug": "mollys-blessing",
-        "reason": "no image in whiteout-survival-data",
-        "libraryIdTried": "mollys-blessing"
-      },
-      {
-        "slug": "seven-day-sign-in",
-        "reason": "no image in whiteout-survival-data",
-        "libraryIdTried": "seven-day-sign-in"
-      },
-      {
-        "slug": "first-purchase",
-        "reason": "no image in whiteout-survival-data",
-        "libraryIdTried": "first-purchase"
-      },
-      {
-        "slug": "vip-packs",
-        "reason": "no image in whiteout-survival-data",
-        "libraryIdTried": "vip-packs"
-      },
-      {
-        "slug": "daily-deals",
-        "reason": "no image in whiteout-survival-data",
-        "libraryIdTried": "daily-deals"
-      },
-      {
-        "slug": "mythic-general-hero-shards",
-        "reason": "no image in whiteout-survival-data",
-        "libraryIdTried": "mythic-general-hero-shards"
-      },
-      {
-        "slug": "foundry-shop",
-        "reason": "no image in whiteout-survival-data",
-        "libraryIdTried": "foundry-shop"
-      },
-      {
-        "slug": "alliance-championship-shop",
-        "reason": "no image in whiteout-survival-data",
-        "libraryIdTried": "alliance-championship-shop"
-      },
-      {
-        "slug": "advanced-recruitment",
-        "reason": "no image in whiteout-survival-data",
-        "libraryIdTried": "advanced-recruitment"
-      },
-      {
-        "slug": "heros-mission-gen-17",
-        "reason": "no image in whiteout-survival-data",
-        "libraryIdTried": "heros-mission-gen-17"
-      },
-      {
-        "slug": "harvest-festival",
-        "reason": "no image in whiteout-survival-data",
-        "libraryIdTried": "harvest-festival"
-      },
-      {
-        "slug": "pets-guide",
-        "reason": "no image in whiteout-survival-data",
-        "libraryIdTried": "pets-guide"
-      },
-      {
-        "slug": "alliance-notes",
-        "reason": "no image in whiteout-survival-data",
-        "libraryIdTried": "alliance-notes"
-      },
-      {
-        "slug": "fortress-battle",
-        "reason": "no image in whiteout-survival-data",
-        "libraryIdTried": "fortress-battle"
-      },
-      {
-        "slug": "ruler-development",
-        "reason": "no image in whiteout-survival-data",
-        "libraryIdTried": "ruler-development"
-      },
-      {
-        "slug": "rally-secrets",
-        "reason": "no image in whiteout-survival-data",
-        "libraryIdTried": "rally-secrets"
-      },
-      {
-        "slug": "rage-event",
-        "reason": "no image in whiteout-survival-data",
-        "libraryIdTried": "rage-event"
-      },
-      {
-        "slug": "formation-battle",
-        "reason": "no image in whiteout-survival-data",
-        "libraryIdTried": "formation-battle"
-      },
-      {
-        "slug": "ice-mine",
-        "reason": "no image in whiteout-survival-data",
-        "libraryIdTried": "ice-mine"
-      },
-      {
-        "slug": "maze",
-        "reason": "no image in whiteout-survival-data",
-        "libraryIdTried": "maze"
-      },
-      {
-        "slug": "equipment-guide",
-        "reason": "no image in whiteout-survival-data",
-        "libraryIdTried": "equipment-guide"
-      },
-      {
-        "slug": "general-tips",
-        "reason": "no image in whiteout-survival-data",
-        "libraryIdTried": "general-tips"
-      },
-      {
-        "slug": "winter-siege",
-        "reason": "no image in whiteout-survival-data",
-        "libraryIdTried": "winter-siege"
-      },
-      {
-        "slug": "polar-terrors",
-        "reason": "no image in whiteout-survival-data",
-        "libraryIdTried": "polar-terrors"
-      },
-      {
-        "slug": "endless-trial",
-        "reason": "no image in whiteout-survival-data",
-        "libraryIdTried": "endless-trial"
-      }
-    ],
+    "missing": [],
     "renames": {
       "bear-trap": "bear-hunt",
       "fishing-event": "fishing-tournament",
