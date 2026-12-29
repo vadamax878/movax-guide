@@ -2,7 +2,7 @@ import type { LucideIcon } from 'lucide-react';
 import { Info } from 'lucide-react';
 import Tooltip from './Tooltip';
 
-type Accent = 'gold' | 'champagne';
+type Accent = 'gold' | 'champagne' | 'cyan' | 'emerald' | 'amber';
 
 const ACCENT_STYLES: Record<Accent, { iconBox: string; bar: string; value: string }> = {
   gold: {
@@ -13,6 +13,21 @@ const ACCENT_STYLES: Record<Accent, { iconBox: string; bar: string; value: strin
   champagne: {
     iconBox: 'bg-[#F0D9A0]/10 border-[#F0D9A0]/25 text-[#C8D5E6]',
     bar: 'from-[#F0D9A0] to-[#D6AE63]',
+    value: 'text-[#F2F1ED]',
+  },
+  cyan: {
+    iconBox: 'bg-[#55C8D9]/10 border-[#55C8D9]/25 text-[#9AE6F2]',
+    bar: 'from-[#55C8D9] to-[#2B8FA3]',
+    value: 'text-[#F2F1ED]',
+  },
+  emerald: {
+    iconBox: 'bg-emerald-500/10 border-emerald-400/25 text-emerald-300',
+    bar: 'from-emerald-400 to-emerald-600',
+    value: 'text-[#F2F1ED]',
+  },
+  amber: {
+    iconBox: 'bg-amber-500/10 border-amber-400/25 text-amber-300',
+    bar: 'from-amber-400 to-amber-900',
     value: 'text-[#F2F1ED]',
   },
 };
@@ -36,7 +51,7 @@ export default function StatTile({
   accent = 'gold',
   className = '',
 }: StatTileProps) {
-  const s = ACCENT_STYLES[accent];
+  const s = ACCENT_STYLES[accent] ?? ACCENT_STYLES.gold;
   return (
     <div
       className={`lux-panel arctic-panel-interactive relative overflow-hidden rounded-2xl p-4 md:p-5 flex flex-col gap-3 ${className}`}
