@@ -15,8 +15,6 @@ import { HERO_INDEX } from '../../data/heroIndex';
 import { GENERATIONS } from '../../data/generations';
 import { useLang } from '../../i18n';
 
-// sections.ts (422+ items, research, buildings, …) loads lazily on first search
-// focus so it stays out of the initial bundle.
 type SectionsModule = typeof import('../../data/sections');
 
 const COMMUNITY_SLOT_AR: Record<string, string> = {
@@ -186,13 +184,13 @@ export default function Topbar({ collapsed, onToggleSidebar, onOpenMobile }: Top
   const CollapseIcon = collapsed ? PanelLeftOpen : PanelLeftClose;
 
   return (
-    <header className="sticky top-0 z-40 h-16 bg-[#070C16]/85 backdrop-blur-md border-b border-white/[0.06]">
-      <div className="h-full px-3 md:px-6 flex items-center gap-2.5 md:gap-3">
+    <header className="sticky top-0 z-40 h-20 bg-[#080808]/95 backdrop-blur-md border-b border-white/[0.06]">
+      <div className="h-full px-4 md:px-8 flex items-center gap-3">
         <button
           type="button"
           onClick={onToggleSidebar}
           aria-label={collapsed ? t('expandSidebar') : t('collapseSidebar')}
-          className="hidden lg:inline-flex items-center justify-center w-9 h-9 rounded-xl border border-white/[0.06] bg-[#0D1626] text-[#93A5BD] hover:text-white hover:border-[#55C8D9]/35 transition-colors"
+          className="hidden lg:inline-flex items-center justify-center w-10 h-10 rounded-xl border border-white/[0.06] bg-[#101116] text-[#9898A2] hover:text-white hover:border-[#D6AE63]/45 transition-colors"
         >
           <CollapseIcon className="w-[18px] h-[18px]" strokeWidth={1.8} />
         </button>
@@ -201,15 +199,15 @@ export default function Topbar({ collapsed, onToggleSidebar, onOpenMobile }: Top
           type="button"
           onClick={onOpenMobile}
           aria-label={t('openMenu')}
-          className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-xl border border-white/[0.06] bg-[#0D1626] text-[#93A5BD] hover:text-white transition-colors"
+          className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border border-white/[0.06] bg-[#101116] text-[#9898A2] hover:text-white transition-colors"
         >
           <Menu className="w-[18px] h-[18px]" strokeWidth={1.9} />
         </button>
 
         {/* Smart Global Command Search */}
-        <div ref={searchRef} className="relative flex-1 max-w-xl">
+        <div ref={searchRef} className="relative flex-1 max-w-2xl">
           <Search
-            className="w-4 h-4 absolute top-1/2 -translate-y-1/2 start-3.5 text-[#6D829E] pointer-events-none"
+            className="w-4 h-4 absolute top-1/2 -translate-y-1/2 start-3.5 text-[#9898A2] pointer-events-none"
             strokeWidth={1.9}
           />
           <input
@@ -223,11 +221,11 @@ export default function Topbar({ collapsed, onToggleSidebar, onOpenMobile }: Top
             }}
             placeholder={ar ? 'ابحث عن بطل، جيل، بحث أو أداة…' : 'Search hero, generation, research or tool…'}
             aria-label={t('searchPlaceholder')}
-            className="w-full ps-10 pe-10 lg:pe-16 py-2 bg-[#0D1626] border border-white/[0.08] rounded-xl text-[13px] text-[#F2F6FB] placeholder:text-[#5D718C] focus:outline-none focus:border-[#55C8D9]/60 focus:bg-[#101C30] transition-colors"
+            className="w-full ps-10 pe-10 lg:pe-16 py-2.5 bg-[#101116] border border-white/[0.08] rounded-2xl text-[13px] text-[#F2F1ED] placeholder:text-[#5E5E66] focus:outline-none focus:border-[#D6AE63]/60 focus:bg-[#14161E] transition-colors"
           />
-          <span className="hidden lg:inline-flex items-center gap-0.5 absolute top-1/2 -translate-y-1/2 end-2.5 pointer-events-none">
+          <span className="hidden lg:inline-flex items-center gap-0.5 absolute top-1/2 -translate-y-1/2 end-3 pointer-events-none">
             {query ? null : (
-              <kbd className="rounded-md border border-white/10 bg-white/[0.04] px-1.5 py-0.5 text-[10px] font-semibold text-[#6D829E]" dir="ltr">
+              <kbd className="rounded-md border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[10px] font-semibold text-[#6E7380]" dir="ltr">
                 Ctrl K
               </kbd>
             )}
@@ -240,24 +238,24 @@ export default function Topbar({ collapsed, onToggleSidebar, onOpenMobile }: Top
                 inputRef.current?.focus();
               }}
               aria-label={ar ? 'مسح البحث' : 'Clear search'}
-              className="absolute top-1/2 -translate-y-1/2 end-2.5 p-1 rounded-md text-[#6D829E] hover:text-white"
+              className="absolute top-1/2 -translate-y-1/2 end-3 p-1 rounded-md text-[#9898A2] hover:text-white"
             >
               <X className="w-3.5 h-3.5" />
             </button>
           )}
 
           {searchFocus && (
-            <div className="absolute top-full mt-2 inset-x-0 bg-[#0B1322] border border-[#55C8D9]/25 rounded-2xl shadow-[0_24px_60px_-12px_rgba(0,0,0,0.85)] overflow-hidden z-50">
-              <div className="flex items-center gap-1.5 px-3 py-2 border-b border-white/[0.06] overflow-x-auto">
+            <div className="absolute top-full mt-3 inset-x-0 bg-[#0A0B10] border border-[#D6AE63]/30 rounded-2xl shadow-[0_24px_60px_-12px_rgba(0,0,0,0.9)] overflow-hidden z-50">
+              <div className="flex items-center gap-1.5 px-3.5 py-2.5 border-b border-white/[0.06] overflow-x-auto">
                 {filterChips.map((chip) => (
                   <button
                     key={chip.id}
                     type="button"
                     onClick={() => setSearchFilter(chip.id)}
-                    className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors whitespace-nowrap ${
+                    className={`px-3 py-1.5 rounded-xl text-[11px] font-bold transition-colors whitespace-nowrap ${
                       searchFilter === chip.id
-                        ? 'bg-[#55C8D9]/18 text-[#9AE6F2] border border-[#55C8D9]/35'
-                        : 'text-[#8195B0] hover:text-white hover:bg-white/[0.05] border border-transparent'
+                        ? 'bg-[#D6AE63]/15 text-[#F0D9A0] border border-[#D6AE63]/35'
+                        : 'text-[#7A8FA9] hover:text-white hover:bg-white/[0.05] border border-transparent'
                     }`}
                   >
                     {ar ? chip.ar : chip.en}
@@ -266,7 +264,7 @@ export default function Topbar({ collapsed, onToggleSidebar, onOpenMobile }: Top
               </div>
 
               {query.trim() ? (
-                <div className="max-h-80 overflow-y-auto">
+                <div className="max-h-96 overflow-y-auto">
                   {results.length ? (
                     results.map((r) => (
                       <Link
@@ -276,24 +274,24 @@ export default function Topbar({ collapsed, onToggleSidebar, onOpenMobile }: Top
                           setSearchFocus(false);
                           setQuery('');
                         }}
-                        className="flex items-center justify-between gap-3 px-4 py-2.5 hover:bg-white/[0.05] border-b border-white/[0.04] last:border-0 transition-colors"
+                        className="flex items-center justify-between gap-3 px-4 py-3 hover:bg-white/[0.04] border-b border-white/[0.04] last:border-0 transition-colors"
                       >
                         <span className="min-w-0">
-                          <span className="block text-[13px] font-semibold text-[#F2F6FB] truncate">{r.title}</span>
-                          <span className="block text-[10.5px] text-[#55C8D9]">{r.section}</span>
+                          <span className="block text-[13px] font-semibold text-[#F2F1ED] truncate">{r.title}</span>
+                          <span className="block text-[10.5px] text-[#D6AE63]">{r.section}</span>
                         </span>
-                        <span className="text-[11px] text-[#8195B0] shrink-0" dir="ltr">
+                        <span className="text-[11px] text-[#7A8FA9] shrink-0" dir="ltr">
                           {r.sub}
                         </span>
                       </Link>
                     ))
                   ) : (
-                    <p className="px-4 py-5 text-center text-xs text-[#8195B0]">{t('noResults')}</p>
+                    <p className="px-4 py-6 text-center text-xs text-[#7A8FA9]">{t('noResults')}</p>
                   )}
                 </div>
               ) : (
-                <div className="p-3">
-                  <p className="px-1.5 pb-2 text-[10px] font-bold uppercase tracking-[0.12em] text-[#5D718C]">
+                <div className="p-3.5">
+                  <p className="px-1.5 pb-2 text-[10px] font-bold uppercase tracking-[0.12em] text-[#9898A2]">
                     {ar ? 'وصول سريع' : 'Quick jump'}
                   </p>
                   <div className="grid grid-cols-2 gap-1.5">
@@ -307,7 +305,7 @@ export default function Topbar({ collapsed, onToggleSidebar, onOpenMobile }: Top
                         key={qItem.to}
                         to={qItem.to}
                         onClick={() => setSearchFocus(false)}
-                        className="flex items-center gap-2 rounded-xl bg-white/[0.03] hover:bg-[#55C8D9]/10 border border-white/[0.05] hover:border-[#55C8D9]/25 px-3 py-2 text-xs font-semibold text-[#C8D5E6] hover:text-white transition-colors"
+                        className="flex items-center gap-2 rounded-xl bg-white/[0.03] hover:bg-[#D6AE63]/10 border border-white/[0.05] hover:border-[#D6AE63]/30 px-3 py-2.5 text-xs font-bold text-[#C8D5E6] hover:text-white transition-colors"
                       >
                         <Sparkles className="w-3.5 h-3.5 text-[#D6AE63]" />
                         {ar ? qItem.ar : qItem.en}
@@ -324,7 +322,7 @@ export default function Topbar({ collapsed, onToggleSidebar, onOpenMobile }: Top
         <div className="ms-auto flex items-center gap-2">
           <Link
             to="/state-4701"
-            className="hidden lg:inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#D6AE63]/10 border border-[#D6AE63]/30 text-[12px] font-bold text-[#EED9A3] hover:bg-[#D6AE63]/18 transition-colors"
+            className="hidden lg:inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#D6AE63]/12 border border-[#D6AE63]/35 text-[12px] font-bold text-[#F0D9A0] hover:bg-[#D6AE63]/20 transition-colors"
           >
             <Shield className="w-3.5 h-3.5 text-[#D6AE63]" />
             <span>{ar ? 'مقاطعة 4701' : 'State 4701'}</span>
@@ -333,10 +331,10 @@ export default function Topbar({ collapsed, onToggleSidebar, onOpenMobile }: Top
           <button
             type="button"
             onClick={() => setLang(ar ? 'en' : 'ar')}
-            className="inline-flex items-center gap-1.5 px-2.5 md:px-3 py-1.5 rounded-xl border border-white/[0.08] bg-[#0D1626] text-[12px] font-semibold text-[#C8D5E6] hover:text-white hover:border-[#55C8D9]/45 transition-colors"
+            className="inline-flex items-center gap-1.5 px-2.5 md:px-3 py-1.5 rounded-xl border border-white/[0.08] bg-[#101116] text-[12px] font-semibold text-[#C8D5E6] hover:text-white hover:border-[#D6AE63]/45 transition-colors"
             aria-label={t('language')}
           >
-            <Globe className="w-3.5 h-3.5 text-[#55C8D9]" />
+            <Globe className="w-3.5 h-3.5 text-[#D6AE63]" />
             <span>{ar ? 'EN' : 'العربية'}</span>
           </button>
 
@@ -346,21 +344,21 @@ export default function Topbar({ collapsed, onToggleSidebar, onOpenMobile }: Top
               onClick={() => setSettingsOpen(!settingsOpen)}
               aria-label={t('settings')}
               aria-expanded={settingsOpen}
-              className="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-white/[0.08] bg-[#0D1626] text-[#93A5BD] hover:text-white hover:border-[#55C8D9]/35 transition-colors"
+              className="inline-flex items-center justify-center w-10 h-10 rounded-xl border border-white/[0.08] bg-[#101116] text-[#9898A2] hover:text-white hover:border-[#D6AE63]/35 transition-colors"
             >
               <Settings className="w-[17px] h-[17px]" strokeWidth={1.8} />
             </button>
             {settingsOpen && (
-              <div className="absolute end-0 top-full mt-2 w-64 bg-[#0B1322] border border-[#55C8D9]/25 rounded-2xl shadow-2xl p-3.5 z-50 space-y-3">
-                <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#55C8D9]">{t('settings')}</p>
+              <div className="absolute end-0 top-full mt-3 w-72 bg-[#0A0B10] border border-[#D6AE63]/30 rounded-2xl shadow-2xl p-4 z-50 space-y-3">
+                <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#D6AE63]">{t('settings')}</p>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold text-[#DCE8F5]">{t('language')}</span>
+                  <span className="text-xs font-bold text-[#DCE8F5]">{t('language')}</span>
                   <span className="flex gap-1">
                     <button
                       type="button"
                       onClick={() => setLang('ar')}
-                      className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors ${
-                        ar ? 'bg-[#55C8D9] text-[#05080F]' : 'border border-white/10 text-[#93A5BD] hover:text-white'
+                      className={`px-2.5 py-1 rounded-xl text-[11px] font-bold transition-colors ${
+                        ar ? 'bg-[#D6AE63] text-[#080808]' : 'border border-white/10 text-[#9898A2] hover:text-white'
                       }`}
                     >
                       العربية
@@ -368,8 +366,8 @@ export default function Topbar({ collapsed, onToggleSidebar, onOpenMobile }: Top
                     <button
                       type="button"
                       onClick={() => setLang('en')}
-                      className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors ${
-                        !ar ? 'bg-[#55C8D9] text-[#05080F]' : 'border border-white/10 text-[#93A5BD] hover:text-white'
+                      className={`px-2.5 py-1 rounded-xl text-[11px] font-bold transition-colors ${
+                        !ar ? 'bg-[#D6AE63] text-[#080808]' : 'border border-white/10 text-[#9898A2] hover:text-white'
                       }`}
                     >
                       EN
@@ -382,15 +380,15 @@ export default function Topbar({ collapsed, onToggleSidebar, onOpenMobile }: Top
                     onToggleSidebar();
                     setSettingsOpen(false);
                   }}
-                  className="hidden lg:flex items-center justify-between w-full text-start text-xs font-medium text-[#B6C5D8] hover:text-white py-1.5 border-t border-white/[0.06] pt-2.5"
+                  className="hidden lg:flex items-center justify-between w-full text-start text-xs font-medium text-[#B6C5D8] hover:text-white py-2 border-t border-white/[0.06] pt-2.5"
                 >
                   <span>{collapsed ? t('expandSidebar') : t('collapseSidebar')}</span>
-                  <CollapseIcon className="w-3.5 h-3.5 text-[#55C8D9]" />
+                  <CollapseIcon className="w-3.5 h-3.5 text-[#D6AE63]" />
                 </button>
                 <Link
                   to="/about-ratings"
                   onClick={() => setSettingsOpen(false)}
-                  className="block text-xs font-medium text-[#B6C5D8] hover:text-[#EED9A3] py-1"
+                  className="block text-xs font-medium text-[#B6C5D8] hover:text-[#F0D9A0] py-1.5"
                 >
                   {t('ratings')}
                 </Link>

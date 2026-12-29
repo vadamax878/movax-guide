@@ -70,6 +70,16 @@ export const NAV_GROUPS: NavGroup[] = [
     ],
   },
   {
+    key: 'generations',
+    icon: CalendarDays,
+    labelKey: 'generations',
+    to: '/generations',
+    category: 'encyclopedia',
+    descAr: '19 جيلًا من الأبطال مع قائمة الأبطال لكل جيل',
+    descEn: '19 generations of heroes with hero list per generation',
+    subs: [],
+  },
+  {
     key: 'experts',
     icon: GraduationCap,
     labelKey: 'experts',
@@ -140,7 +150,13 @@ export const NAV_GROUPS: NavGroup[] = [
     category: 'encyclopedia',
     descAr: 'استراتيجيات ونصائح شاملة للاعبين',
     descEn: 'Curated gameplay guides & strategies',
-    subs: [],
+    subs: [
+      { label: 'الأدلة والنصائح', labelEn: 'Guides & Tips', to: '/sections/guides' },
+      { label: 'التشكيلات والحشود', labelEn: 'Formations & Rallies', to: '/sections/formations' },
+      { label: 'المباني ومتطلبات التطوير', labelEn: 'Buildings & Requirements', to: '/sections/buildings' },
+      { label: 'الأبحاث والتقنيات', labelEn: 'Research & Technologies', to: '/sections/research' },
+      { label: 'الجيش — الأنواع والمستويات', labelEn: 'Army — Types & Levels', to: '/sections/troops' },
+    ],
   },
   {
     key: 'calculator',
@@ -170,7 +186,7 @@ const CATEGORY_META: Record<NavCategory, { ar: string; en: string }> = {
   tools: { ar: 'الأدوات التفاعلية', en: 'Tactical Tools' },
 };
 
-const CATEGORY_ORDER: NavCategory[] = ['command', 'tools', 'encyclopedia'];
+const CATEGORY_ORDER: NavCategory[] = ['command', 'encyclopedia', 'tools'];
 
 interface SidebarProps {
   collapsed: boolean;
@@ -185,20 +201,19 @@ export default function Sidebar({ collapsed, mobileOpen, onCloseMobile }: Sideba
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
-    const active = NAV_GROUPS.find(
-      (g) =>
-        g.subs.some((s) => location.pathname === s.to || location.pathname.startsWith(s.to + '/')) ||
-        (g.to !== '/' && location.pathname === g.to)
+    const active = NAV_GROUPS.find((g) =>
+      g.subs.some((s) => location.pathname === s.to || location.pathname.startsWith(s.to + '/')) ||
+      (g.to !== '/' && (location.pathname === g.to || location.pathname.startsWith(g.to + '/')))
     );
     if (active && active.subs.length > 0) {
       setOpenGroups((prev) => ({ ...prev, [active.key]: true }));
     }
   }, [location.pathname]);
 
-  const toggle = (key: string) => setOpenGroups((prev) => ({ ...prev, [key]: !prev[key] }));
+  const toggle = (key: string) => setOpenGroups((prev) => ({ ...prev, [key]: !prev[key]}));
   const subLabel = (s: NavSub) => (ar ? s.label : (s.labelEn ?? s.label));
   const isSubActive = (to: string) => location.pathname === to;
-  const desktopWidth = collapsed ? 'w-[76px]' : 'w-[272px]';
+  const desktopWidth = collapsed ? 'w-[76px]' : 'w-[280px]';
 
   const itemLabel = (g: NavGroup) =>
     g.key === 'state4701' ? (ar ? 'مركز المقاطعة 4701' : 'State 4701 Center') : t(g.labelKey);
@@ -208,8 +223,8 @@ export default function Sidebar({ collapsed, mobileOpen, onCloseMobile }: Sideba
     const isCollapsedDesktop = !forMobile && collapsed;
     const open = openGroups[g.key] ?? false;
     const showSubs = g.subs.length > 0 && !isCollapsedDesktop && open;
-    const isDirectActive = g.to === '/' ? location.pathname === '/' : location.pathname === g.to;
-    const hasActiveSub = g.subs.some((s) => location.pathname === s.to);
+    const isDirectActive = g.to === '/' ? location.pathname === '/' : location.pathname === g.to || location.pathname.startsWith(g.to + '/');
+    const hasActiveSub = g.subs.some((s) => location.pathname === s.to || location.pathname.startsWith(s.to + '/'));
 
     if (g.subs.length === 0) {
       const linkEl = (
@@ -220,10 +235,10 @@ export default function Sidebar({ collapsed, mobileOpen, onCloseMobile }: Sideba
           aria-label={itemLabel(g)}
           className={({ isActive }) => {
             const active = g.to === '/' ? isDirectActive : isActive || isDirectActive;
-            return `group relative flex items-center ${isCollapsedDesktop ? 'w-11 h-11 mx-auto justify-center px-0' : 'gap-3 px-3 py-2.5'} rounded-xl text-[13px] font-semibold transition-all duration-150 ${
+            return `group relative flex items-center ${isCollapsedDesktop ? 'w-10 h-10 mx-auto justify-center px-0' : 'gap-3 px-3.5 py-3'} rounded-2xl text-[13px] font-semibold transition-all duration-200 ${
               active
-                ? 'bg-gradient-to-l from-[#55C8D9]/15 via-[#D6AE63]/10 to-transparent text-[#F2F6FB] border border-[#55C8D9]/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]'
-                : 'text-[#93A5BD] hover:text-[#F2F6FB] hover:bg-white/[0.04] border border-transparent'
+                ? 'bg-gradient-to-l from-[#D6AE63]/15 via-[#1A1C23] to-transparent text-[#F2F1ED] border border-[#D6AE63]/35 shadow-[inset_0_1px_0_rgba(255,250,230,0.05)]'
+                : 'text-[#9898A2] hover:text-[#F2F1ED] hover:bg-white/[0.04] border border-transparent'
             }`;
           }}
         >
@@ -233,13 +248,13 @@ export default function Sidebar({ collapsed, mobileOpen, onCloseMobile }: Sideba
               <>
                 {active && !isCollapsedDesktop && (
                   <span
-                    className="absolute inset-y-2 start-0 w-[3px] rounded-full bg-gradient-to-b from-[#EED9A3] to-[#55C8D9]"
+                    className="absolute inset-y-2 start-0 w-[3px] rounded-full bg-gradient-to-b from-[#F0D9A0] to-[#B8934A]"
                     aria-hidden
                   />
                 )}
                 <Icon
                   className={`w-[18px] h-[18px] shrink-0 transition-colors ${
-                    active ? 'text-[#55C8D9]' : 'text-[#6D829E] group-hover:text-[#9AE6F2]'
+                    active ? 'text-[#D6AE63]' : 'text-[#6E7380] group-hover:text-[#F0D9A0]'
                   }`}
                   strokeWidth={active ? 2.1 : 1.8}
                 />
@@ -266,15 +281,15 @@ export default function Sidebar({ collapsed, mobileOpen, onCloseMobile }: Sideba
         onClick={() => (isCollapsedDesktop ? undefined : toggle(g.key))}
         aria-expanded={open}
         aria-label={itemLabel(g)}
-        className={`group relative w-full flex items-center ${isCollapsedDesktop ? 'justify-center px-0' : 'gap-3 px-3'} py-2.5 rounded-xl text-[13px] font-semibold transition-all duration-150 border ${
+        className={`group relative w-full flex items-center ${isCollapsedDesktop ? 'justify-center px-0' : 'gap-3 px-3.5'} py-3 rounded-2xl text-[13px] font-semibold transition-all duration-200 border ${
           hasActiveSub || isDirectActive
-            ? 'bg-white/[0.04] text-[#F2F6FB] border-white/[0.08]'
-            : 'text-[#93A5BD] hover:text-[#F2F6FB] hover:bg-white/[0.04] border-transparent'
+            ? 'bg-white/[0.04] text-[#F2F1ED] border-white/[0.08]'
+            : 'text-[#9898A2] hover:text-[#F2F1ED] hover:bg-white/[0.04] border-transparent'
         }`}
       >
         <Icon
           className={`w-[18px] h-[18px] shrink-0 transition-colors ${
-            hasActiveSub || isDirectActive ? 'text-[#EED9A3]' : 'text-[#6D829E] group-hover:text-[#9AE6F2]'
+            hasActiveSub || isDirectActive ? 'text-[#F0D9A0]' : 'text-[#6E7380] group-hover:text-[#9898A2]'
           }`}
           strokeWidth={1.85}
         />
@@ -282,7 +297,7 @@ export default function Sidebar({ collapsed, mobileOpen, onCloseMobile }: Sideba
           <>
             <span className="flex-1 text-start truncate">{itemLabel(g)}</span>
             <ChevronDown
-              className={`w-4 h-4 text-[#5D718C] transition-transform duration-200 ${open ? 'rotate-180 text-[#55C8D9]' : ''}`}
+              className={`w-4 h-4 text-[#5E5E66] transition-transform duration-200 ${open ? 'rotate-180 text-[#D6AE63]' : ''}`}
             />
           </>
         )}
@@ -295,10 +310,10 @@ export default function Sidebar({ collapsed, mobileOpen, onCloseMobile }: Sideba
           <NavLink
             to={g.to}
             onClick={onCloseMobile}
-            className={`w-11 h-11 mx-auto flex items-center justify-center rounded-xl transition-colors ${
+            className={`w-10 h-10 mx-auto flex items-center justify-center rounded-xl transition-colors ${
               hasActiveSub || isDirectActive
-                ? 'bg-[#D6AE63]/12 text-[#EED9A3] border border-[#D6AE63]/30'
-                : 'text-[#93A5BD] hover:text-[#F2F6FB] hover:bg-white/[0.04]'
+                ? 'bg-[#D6AE63]/15 text-[#F0D9A0] border border-[#D6AE63]/35'
+                : 'text-[#9898A2] hover:text-[#F2F1ED] hover:bg-white/[0.04]'
             }`}
             aria-label={itemLabel(g)}
           >
@@ -312,7 +327,7 @@ export default function Sidebar({ collapsed, mobileOpen, onCloseMobile }: Sideba
       <div key={g.key}>
         {buttonEl}
         {showSubs && (
-          <ul className="mt-1 mb-2 space-y-0.5 ps-3 border-s border-[#55C8D9]/20 ms-5">
+          <ul className="mt-1 mb-2 space-y-0.5 ps-3 border-s border-[#D6AE63]/20 ms-4">
             {g.subs.map((s) => {
               const active = isSubActive(s.to);
               return (
@@ -320,10 +335,10 @@ export default function Sidebar({ collapsed, mobileOpen, onCloseMobile }: Sideba
                   <NavLink
                     to={s.to}
                     onClick={onCloseMobile}
-                    className={`block px-3 py-1.5 rounded-lg text-[12.5px] transition-colors ${
+                    className={`block px-3 py-1.5 rounded-xl text-[12.5px] transition-colors ${
                       active
-                        ? 'bg-[#D6AE63]/12 text-[#EED9A3] font-semibold'
-                        : 'text-[#8195B0] hover:text-[#F2F6FB] hover:bg-white/[0.04]'
+                        ? 'bg-[#D6AE63]/12 text-[#F0D9A0] font-semibold border-r-2 border-[#D6AE63]'
+                        : 'text-[#7A8FA9] hover:text-[#F2F1ED] hover:bg-white/[0.04] border-transparent'
                     }`}
                   >
                     {subLabel(s)}
@@ -340,17 +355,17 @@ export default function Sidebar({ collapsed, mobileOpen, onCloseMobile }: Sideba
   const renderNav = (forMobile: boolean) => {
     const isCollapsedDesktop = !forMobile && collapsed;
     return (
-      <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-5" aria-label={ar ? 'القائمة الرئيسية' : 'Main navigation'}>
+      <nav className="flex-1 overflow-y-auto px-3 py-5 space-y-4" aria-label={ar ? 'القائمة الرئيسية' : 'Main navigation'}>
         {CATEGORY_ORDER.map((cat) => {
           const items = NAV_GROUPS.filter((g) => g.category === cat);
           return (
             <div key={cat} className="space-y-1">
               {!isCollapsedDesktop ? (
-                <p className="px-3 pb-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#5D718C]">
+                <p className="px-3 pb-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#9898A2]">
                   {ar ? CATEGORY_META[cat].ar : CATEGORY_META[cat].en}
                 </p>
               ) : (
-                <div className="mx-3 my-2 h-px bg-white/[0.06]" aria-hidden />
+                <div className="mx-2 my-2 h-[1px] bg-white/[0.06]" aria-hidden />
               )}
               {items.map((g) => renderGroupLink(g, forMobile))}
             </div>
@@ -363,19 +378,19 @@ export default function Sidebar({ collapsed, mobileOpen, onCloseMobile }: Sideba
   const brand = (forMobile: boolean) => {
     const isCollapsedDesktop = !forMobile && collapsed;
     return (
-      <div className="flex items-center justify-between gap-2 px-4 h-16 border-b border-white/[0.06] shrink-0">
+      <div className="flex items-center justify-between gap-2 px-4 h-20 border-b border-white/[0.06] shrink-0">
         <Link
           to="/"
           onClick={onCloseMobile}
-          className={`flex items-center gap-2.5 min-w-0 ${isCollapsedDesktop ? 'mx-auto' : ''}`}
+          className={`flex items-center gap-2 min-w-0 ${isCollapsedDesktop ? 'mx-auto' : ''}`}
         >
-          <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-gradient-to-br from-[#D6AE63]/20 via-[#0E1A2C] to-[#55C8D9]/20 border border-[#D6AE63]/40 shadow-[0_0_20px_-8px_rgba(214,174,99,0.55)] shrink-0">
-            <Sparkles className="w-4 h-4 text-[#EED9A3]" strokeWidth={2} />
+          <span className="inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-gradient-to-br from-[#D6AE63]/20 via-[#0E1A2C] to-[#D6AE63]/20 border border-[#D6AE63]/50 shadow-[0_0_24px_-10px_rgba(214,174,99,0.6)] shrink-0">
+            <Sparkles className="w-4.5 h-4.5 text-[#F0D9A0]" strokeWidth={2} />
           </span>
           {!isCollapsedDesktop && (
             <span className="min-w-0 leading-tight">
               <span dir="ltr" className="block font-heading font-extrabold text-[17px] tracking-tight text-white">
-                <span className="gold-premium-text">MOVAX</span> GUIDE
+                <span className="lux-gold-text">MOVAX</span> GUIDE
               </span>
             </span>
           )}
@@ -385,7 +400,7 @@ export default function Sidebar({ collapsed, mobileOpen, onCloseMobile }: Sideba
             type="button"
             onClick={onCloseMobile}
             aria-label={t('closeMenu')}
-            className="p-2 rounded-lg text-[#93A5BD] hover:text-white hover:bg-white/[0.06]"
+            className="p-2 rounded-xl text-[#9898A2] hover:text-white hover:bg-white/[0.06]"
           >
             <X className="w-5 h-5" />
           </button>
@@ -397,15 +412,15 @@ export default function Sidebar({ collapsed, mobileOpen, onCloseMobile }: Sideba
   return (
     <>
       <aside
-        className={`hidden lg:flex flex-col ${desktopWidth} shrink-0 h-screen sticky top-0 bg-[#070C16]/95 backdrop-blur-md border-e border-white/[0.06] transition-[width] duration-200 z-30`}
+        className={`hidden lg:flex flex-col ${desktopWidth} shrink-0 h-[calc(100vh-4rem)] sticky top-[4rem] bg-[#080808]/97 backdrop-blur-md border-e border-white/[0.06] transition-[width] duration-300 z-30`}
       >
         {brand(false)}
         {renderNav(false)}
         {!collapsed && (
-          <div className="p-3 border-t border-white/[0.06]">
-            <div className="rounded-xl bg-[#0D1626] border border-white/[0.06] px-3 py-2.5 flex items-center gap-2.5">
-              <span className="w-2 h-2 rounded-full bg-[#34D399] shadow-[0_0_8px_#34D399] shrink-0" aria-hidden />
-              <p className="text-[11px] leading-4 text-[#8195B0]">
+          <div className="p-4 border-t border-white/[0.06]">
+            <div className="rounded-2xl bg-[#101116] border border-white/[0.08] px-3 py-3 flex items-center gap-2.5">
+              <span className="w-2 h-2 rounded-full bg-[#D6AE63] shadow-[0_0_10px_#D6AE63] shrink-0" aria-hidden />
+              <p className="text-[11px] leading-5 text-[#9898A2]">
                 {ar ? (
                   <>بيانات موثّقة بالمصدر · <span dir="ltr">Gen 1–19</span></>
                 ) : (
@@ -423,9 +438,9 @@ export default function Sidebar({ collapsed, mobileOpen, onCloseMobile }: Sideba
             type="button"
             aria-label={t('closeMenu')}
             onClick={onCloseMobile}
-            className="absolute inset-0 bg-[#02050B]/75 backdrop-blur-[2px]"
+            className="absolute inset-0 bg-[#020304]/80 backdrop-blur-[2px]"
           />
-          <aside className="absolute inset-y-0 start-0 w-[280px] max-w-[85vw] flex flex-col bg-[#070C16] border-e border-[#55C8D9]/20 shadow-2xl">
+          <aside className="absolute inset-y-0 start-0 w-[300px] max-w-[90vw] flex flex-col bg-[#080808] border-e border-[#D6AE63]/25 shadow-2xl">
             {brand(true)}
             {renderNav(true)}
           </aside>

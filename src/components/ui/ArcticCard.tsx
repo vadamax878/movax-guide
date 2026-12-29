@@ -1,6 +1,32 @@
 import type { ReactNode } from 'react';
 
-export type ArcticCardVariant = 'default' | 'gold' | 'cyan' | 'subtle';
+export type ArcticCardVariant = 'default' | 'gold' | 'muted' | 'subtle' | 'cyan' | 'lux-gold' | 'lux-dark';
+
+const VARIANT_CLASSES: Record<ArcticCardVariant, string> = {
+  default: 'lux-panel',
+  gold: 'lux-panel-gold',
+  muted: 'lux-panel-muted',
+  subtle: 'bg-[#0B1322]/75 border border-white/[0.06]',
+  cyan: 'lux-panel-gold',
+  'lux-gold': 'lux-panel-gold',
+  'lux-dark': 'lux-panel',
+};
+
+export default function ArcticCard({
+  children,
+  variant = 'default',
+  interactive = false,
+  hudCorners: _hudCorners = false,
+  className = '',
+}: ArcticCardProps) {
+  return (
+    <div
+      className={`rounded-2xl ${VARIANT_CLASSES[variant]} ${interactive ? 'arctic-panel-interactive lux-panel-interactive' : ''} ${className}`}
+    >
+      {children}
+    </div>
+  );
+}
 
 interface ArcticCardProps {
   children: ReactNode;
@@ -8,27 +34,4 @@ interface ArcticCardProps {
   interactive?: boolean;
   hudCorners?: boolean;
   className?: string;
-}
-
-const VARIANT_CLASSES: Record<ArcticCardVariant, string> = {
-  default: 'arctic-panel',
-  gold: 'arctic-panel-gold',
-  cyan: 'arctic-panel-cyan',
-  subtle: 'bg-[#0B1322]/75 border border-white/[0.06]',
-};
-
-export default function ArcticCard({
-  children,
-  variant = 'default',
-  interactive = false,
-  hudCorners = false,
-  className = '',
-}: ArcticCardProps) {
-  return (
-    <div
-      className={`rounded-2xl ${VARIANT_CLASSES[variant]} ${interactive ? 'arctic-panel-interactive' : ''} ${hudCorners ? 'arctic-hud-corner' : ''} ${className}`}
-    >
-      {children}
-    </div>
-  );
 }

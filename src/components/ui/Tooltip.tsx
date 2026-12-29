@@ -28,7 +28,7 @@ export default function Tooltip({ content, children, side = 'top' }: TooltipProp
       {open && (
         <span
           role="tooltip"
-          className={`pointer-events-none absolute z-50 ${posClasses} max-w-[220px] w-max rounded-lg bg-[#0B1220] border border-[#55C8D9]/30 px-2.5 py-1.5 text-[11px] font-medium leading-4 text-[#DCE8F5] shadow-xl`}
+          className={`pointer-events-none absolute z-50 ${posClasses} max-w-[220px] w-max rounded-lg bg-[#0B1220] border border-[#D6AE63]/30 px-2.5 py-1.5 text-[11px] font-medium leading-4 text-[#DCE8F5] shadow-xl`}
         >
           {content}
         </span>

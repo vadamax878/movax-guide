@@ -90,15 +90,15 @@ function readLocalWorkspaceStats(): LocalWorkspaceStats {
 }
 
 const CLASS_META: Record<TroopClass, { ar: string; en: string; bar: string; tone: BadgeTone; Icon: typeof Shield }> = {
-  infantry: { ar: 'مشاة', en: 'Infantry', bar: 'bg-gradient-to-l from-sky-300 to-sky-500', tone: 'sky', Icon: Shield },
-  lancer: { ar: 'رماح', en: 'Lancer', bar: 'bg-gradient-to-l from-emerald-300 to-emerald-500', tone: 'emerald', Icon: Zap },
-  marksman: { ar: 'رماة', en: 'Marksman', bar: 'bg-gradient-to-l from-amber-300 to-amber-500', tone: 'amber', Icon: Crosshair },
+  infantry: { ar: 'مشاة', en: 'Infantry', bar: 'bg-gradient-to-l from-[#D6AE63] to-[#B8934A]', tone: 'gold', Icon: Shield },
+  lancer: { ar: 'رماح', en: 'Lancer', bar: 'bg-gradient-to-l from-[#F0D9A0] to-[#D6AE63]', tone: 'champagne', Icon: Zap },
+  marksman: { ar: 'رماة', en: 'Marksman', bar: 'bg-gradient-to-l from-[#D6AE63] to-[#92703B]', tone: 'amber', Icon: Crosshair },
 };
 
 const RARITY_META: Record<Rarity, { ar: string; en: string; bar: string; tone: BadgeTone }> = {
-  mythic: { ar: 'أسطوري مطلق', en: 'Mythic', bar: 'bg-gradient-to-l from-[#EED9A3] to-[#B8934A]', tone: 'gold' },
-  epic: { ar: 'ملحمي', en: 'Epic', bar: 'bg-gradient-to-l from-violet-300 to-violet-500', tone: 'violet' },
-  rare: { ar: 'نادر', en: 'Rare', bar: 'bg-gradient-to-l from-sky-300 to-sky-500', tone: 'sky' },
+  mythic: { ar: 'أسطوري مطلق', en: 'Mythic', bar: 'bg-gradient-to-l from-[#F0D9A0] to-[#B8934A]', tone: 'gold' },
+  epic: { ar: 'ملحمي', en: 'Epic', bar: 'bg-gradient-to-l from-[#D6AE63] to-[#92703B]', tone: 'gold' },
+  rare: { ar: 'نادر', en: 'Rare', bar: 'bg-gradient-to-l from-[#F0D9A0] to-[#D6AE63]', tone: 'champagne' },
 };
 
 export default function Home() {
@@ -173,134 +173,133 @@ export default function Home() {
 
   return (
     <Layout>
-      {/* 1. Asymmetric Hero Command Header */}
-      <section className="arctic-rise grid grid-cols-1 lg:grid-cols-12 gap-4 md:gap-5 mb-6 md:mb-7">
-        <ArcticCard variant="gold" hudCorners className="lg:col-span-8 p-6 md:p-8 lg:p-9 relative overflow-hidden flex flex-col justify-between">
-          <div
-            className="absolute -top-24 -end-20 w-80 h-80 rounded-full pointer-events-none"
-            style={{ background: 'radial-gradient(circle, rgba(85,200,217,0.16) 0%, rgba(85,200,217,0) 68%)' }}
-            aria-hidden
-          />
-          <div className="relative">
-            <div className="flex flex-wrap items-center gap-2 mb-4">
-              <ActionBadge tone="cyan">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#55C8D9]" aria-hidden />
-                {ar ? 'الدليل التكتيكي' : 'Tactical Guide'}
-              </ActionBadge>
-              <ActionBadge tone="gold">
-                {ar ? `تغطية حتى الجيل ${latestGen.number}` : `Gen 1–${latestGen.number} Ready`}
-              </ActionBadge>
-            </div>
+      {/* === 1. Hero Command Section === */}
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-5 md:gap-6 mb-8 md:mb-10">
+        <div className="lg:col-span-8 relative overflow-hidden group">
+          <ArcticCard variant="gold" className="relative z-10 h-full p-7 md:p-9 lg:p-11 flex flex-col justify-between border border-[#D6AE63]/20">
+            <div className="relative">
+              <div className="flex flex-wrap items-center gap-2 mb-6">
+                <ActionBadge tone="gold">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#D6AE63] shadow-[0_0_8px_#D6AE63]" aria-hidden />
+                  {ar ? 'الدليل التكتيكي الفاخر' : 'Premium Tactical Guide'}
+                </ActionBadge>
+                <ActionBadge tone="champagne">
+                  {ar ? `تغطية حتى الجيل ${latestGen.number}` : `Gen 1–${latestGen.number} Coverage`}
+                </ActionBadge>
+              </div>
 
-            <h1 dir="ltr" className={`font-heading font-extrabold text-3xl sm:text-4xl lg:text-[46px] leading-[1.15] tracking-tight text-white ${ar ? 'text-right' : 'text-left'}`}>
-              <span className="gold-premium-text">MOVAX</span> GUIDE
-            </h1>
-            <p className="mt-2.5 text-base md:text-lg font-semibold text-[#D9E6F4]">
-              {ar ? 'منصّتك التكتيكية المتكاملة لعالم Whiteout Survival' : 'Your tactical command platform for Whiteout Survival'}
-            </p>
-            <p className="mt-2 max-w-xl text-xs md:text-sm leading-6 text-[#93A5BD]">
-              {ar
-                ? 'استكشف قاعدة بيانات الأبطال والأجيال والخبراء، حلّل ترسانتك، واحسب تكاليف التطوير الدقيقة من بيانات موثّقة بالمصدر — في واجهة واحدة سريعة.'
-                : 'Explore verified heroes, generations, experts and events, analyze roster distribution, and plan exact upgrade costs in one fast command workspace.'}
-            </p>
-          </div>
-
-          <div className="relative mt-6 md:mt-7 flex flex-wrap items-center gap-2.5 md:gap-3">
-            <Link
-              to="/calculator"
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-l from-[#B8934A] via-[#D6AE63] to-[#EED9A3] text-[#080E18] font-bold text-sm px-5 py-2.5 shadow-[0_14px_28px_-12px_rgba(214,174,99,0.55)] hover:brightness-105 active:scale-[0.98] transition-all"
-            >
-              <Calculator className="w-4 h-4" strokeWidth={2.2} />
-              <span>{ar ? 'فتح حاسبة التطوير' : 'Open Calculator'}</span>
-              <Arrow className="w-4 h-4" />
-            </Link>
-            <Link
-              to="/heroes"
-              className="inline-flex items-center gap-2 rounded-xl bg-[#0D1626] border border-[#55C8D9]/35 text-[#E8F8FB] font-semibold text-sm px-4 py-2.5 hover:bg-[#55C8D9]/12 hover:border-[#55C8D9]/60 transition-colors"
-            >
-              <Shield className="w-4 h-4 text-[#55C8D9]" />
-              <span>{ar ? 'استعراض الأبطال' : 'Browse Heroes'}</span>
-            </Link>
-            <Link
-              to="/hero-comparer"
-              className="inline-flex items-center gap-2 rounded-xl bg-white/[0.03] border border-white/10 text-[#C8D5E6] font-semibold text-sm px-4 py-2.5 hover:text-white hover:border-white/25 transition-colors"
-            >
-              <GitCompare className="w-4 h-4 text-[#93A5BD]" />
-              <span>{ar ? 'مقارن التشكيلات' : 'Comparer'}</span>
-            </Link>
-          </div>
-        </ArcticCard>
-
-        {/* Spotlight: Actual Latest Generation */}
-        <ArcticCard variant="cyan" className="lg:col-span-4 p-5 md:p-6 relative overflow-hidden flex flex-col justify-between">
-          <div className="flex items-center justify-between gap-2 mb-4">
-            <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#55C8D9]">
-              {ar ? 'أحدث جيل في الموسوعة' : 'Latest Tracked Generation'}
-            </span>
-            <ActionBadge tone="cyan" className="tabular-nums">
-              {ar ? `اليوم ${latestUnlockDay}` : `Day ${latestUnlockDay}`}
-            </ActionBadge>
-          </div>
-
-          <div className="flex items-center gap-4">
-            <div className="relative w-20 h-20 rounded-2xl overflow-hidden border border-[#55C8D9]/35 bg-[#091221] shrink-0">
-              {spotlightHero && (
-                <GameImage
-                  src={HERO_PORTRAITS[spotlightHero.slug]}
-                  alt={spotlightHero.name}
-                  eager
-                  className="w-full h-full object-cover object-top"
-                />
-              )}
-            </div>
-            <div className="min-w-0">
-              <p className="font-heading font-extrabold text-2xl text-white tabular-nums leading-tight">
-                {ar ? `الجيل ${latestGen.number}` : `Generation ${latestGen.number}`}
+              <h1 dir="ltr" className={`font-heading font-extrabold text-3xl sm:text-4xl lg:text-[52px] leading-[1.1] tracking-tight ${ar ? 'text-right' : 'text-left'}`}>
+                <span className="lux-gold-text">MOVAX</span> GUIDE
+              </h1>
+              <p className="mt-4 text-base md:text-lg font-semibold text-[#F0D9A0]">
+                {ar ? 'منصّتك التكتيكية الفاخرة لعالم Whiteout Survival' : 'Your premium tactical command for Whiteout Survival'}
               </p>
-              <p className="mt-1 text-sm font-semibold text-[#EED9A3] truncate">
-                {ar ? `الأبرز: ${latestGen.topHeroNameAr}` : `Top: ${latestGen.topHeroName}`}
-              </p>
-              <p className="mt-0.5 text-[11px] text-[#8195B0]">
-                {ar ? (
-                  <>
-                    {latestGen.heroes.length} أبطال مسجّلين · <span dir="ltr">{latestGen.topHeroName}</span>
-                  </>
-                ) : (
-                  `${latestGen.heroes.length} tracked heroes · ${latestGen.topHeroName}`
-                )}
+              <p className="mt-3 max-w-xl text-sm md:text-base leading-7 text-[#9898A2]">
+                {ar
+                  ? 'استكشف قاعدة بيانات الأبطال والأجيال والخبراء، وحلّل ترسانتك، واحسب تكاليف التطوير بدقة من بيانات موثقة بالمصدر.'
+                  : 'Explore verified heroes, generations, experts and events. Analyze your roster and plan exact upgrade costs in one premium command workspace.'}
               </p>
             </div>
-          </div>
 
-          <div className="mt-5 pt-4 border-t border-white/[0.07] flex items-center justify-between gap-2">
-            {spotlightHero ? (
+            <div className="relative mt-8 md:mt-10 flex flex-wrap items-center gap-2.5 md:gap-3">
               <Link
-                to={`/heroes/${spotlightHero.slug}`}
-                className="text-xs font-semibold text-[#9AE6F2] hover:text-white transition-colors"
+                to="/calculator"
+                className="inline-flex items-center gap-2.5 rounded-2xl bg-gradient-to-l from-[#B8934A] via-[#D6AE63] to-[#F0D9A0] text-[#080808] font-black text-sm px-6 py-3 shadow-[0_12px_24px_-8px_rgba(214,174,99,0.45)] hover:brightness-105 active:scale-[0.97] transition-all group"
               >
-                {ar ? `ملف ${spotlightHero.nameAr}` : `${spotlightHero.name} Profile`}
+                <Calculator className="w-4.5 h-4.5" strokeWidth={2.2} />
+                <span>{ar ? 'افتح حاسبة التطوير' : 'Open Calculator'}</span>
+                <Arrow className="w-4 h-4" />
               </Link>
-            ) : <span />}
-            <Link
-              to={`/generations/${latestGen.number}`}
-              className="inline-flex items-center gap-1 rounded-lg bg-[#55C8D9]/15 border border-[#55C8D9]/30 px-3 py-1.5 text-xs font-bold text-[#9AE6F2] hover:bg-[#55C8D9]/25 transition-colors"
-            >
-              <span>{ar ? 'فتح الجيل' : 'View Gen'}</span>
-              <Arrow className="w-3.5 h-3.5" />
-            </Link>
+              <Link
+                to="/heroes"
+                className="inline-flex items-center gap-2.5 rounded-2xl bg-[#101116] border border-[#D6AE63]/30 text-[#F0D9A0] font-bold text-sm px-5 py-3 hover:border-[#D6AE63]/50 hover:text-[#F2F1ED] hover:bg-[#14161E] transition-all group"
+              >
+                <Shield className="w-4.5 h-4.5 text-[#D6AE63]" />
+                <span>{ar ? 'استعراض الأبطال' : 'Browse Heroes'}</span>
+              </Link>
+              <Link
+                to="/hero-comparer"
+                className="inline-flex items-center gap-2.5 rounded-2xl bg-white/[0.03] border border-white/10 text-[#C8D5E6] font-bold text-sm px-5 py-3 hover:text-white hover:border-white/20 transition-colors group"
+              >
+                <GitCompare className="w-4.5 h-4.5 text-[#9898A2]" />
+                <span>{ar ? 'مقارن التشكيلات' : 'Comparer'}</span>
+              </Link>
+            </div>
+          </ArcticCard>
+        </div>
+
+        {/* Spotlight: Latest Generation */}
+        <ArcticCard variant="muted" className="lg:col-span-4 p-6 md:p-7 flex flex-col justify-between">
+          <div className="relative z-10">
+            <div className="flex items-center justify-between gap-2 mb-6">
+              <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#9898A2]">
+                {ar ? 'أحدث جيل مدرج' : 'Latest Tracked Generation'}
+              </span>
+              <ActionBadge tone="gold" className="tabular-nums">
+                {ar ? `اليوم ${latestUnlockDay}` : `Day ${latestUnlockDay}`}
+              </ActionBadge>
+            </div>
+
+            <div className="flex items-center gap-4">
+              <div className="relative w-20 h-20 rounded-2xl overflow-hidden border border-white/[0.08] bg-[#0A0B10] shrink-0">
+                {spotlightHero && (
+                  <GameImage
+                    src={HERO_PORTRAITS[spotlightHero.slug]}
+                    alt={spotlightHero.name}
+                    eager
+                    className="w-full h-full object-cover object-top"
+                  />
+                )}
+              </div>
+              <div className="min-w-0">
+                <p className="font-heading font-extrabold text-2xl text-[#F2F1ED] tabular-nums leading-tight">
+                  {ar ? `الجيل ${latestGen.number}` : `Generation ${latestGen.number}`}
+                </p>
+                <p className="mt-1.5 text-sm font-bold text-[#F0D9A0] truncate">
+                  {ar ? `الأبرز: ${latestGen.topHeroNameAr}` : `Top: ${latestGen.topHeroName}`}
+                </p>
+                <p className="mt-0.5 text-[11px] text-[#7A8FA9]">
+                  {ar ? (
+                    <>
+                      {latestGen.heroes.length} أبطال مسجّلين · <span dir="ltr">{latestGen.topHeroName}</span>
+                    </>
+                  ) : (
+                    `${latestGen.heroes.length} tracked heroes · ${latestGen.topHeroName}`
+                  )}
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-6 pt-4 border-t border-white/[0.05] flex items-center justify-between gap-2">
+              {spotlightHero ? (
+                <Link
+                  to={`/heroes/${spotlightHero.slug}`}
+                  className="text-xs font-bold text-[#F0D9A0] hover:text-[#D6AE63] transition-colors"
+                >
+                  {ar ? `ملف ${spotlightHero.nameAr}` : `${spotlightHero.name} Profile`}
+                </Link>
+              ) : <span />}
+              <Link
+                to={`/generations/${latestGen.number}`}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#D6AE63]/12 border border-[#D6AE63]/25 px-3.5 py-1.5 text-xs font-bold text-[#F0D9A0] hover:bg-[#D6AE63]/20 transition-colors"
+              >
+                <span>{ar ? 'فتح الجيل' : 'View Gen'}</span>
+                <Arrow className="w-3.5 h-3.5" />
+              </Link>
+            </div>
           </div>
         </ArcticCard>
       </section>
 
-      {/* 2. KPI Telemetry Strip (100% real counts) */}
-      <section className="arctic-rise arctic-delay-1 grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 mb-6 md:mb-7" aria-label={ar ? 'إحصائيات الموسوعة' : 'Encyclopedia metrics'}>
+      {/* === 2. KPI Telemetry Strip === */}
+      <section className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 mb-8 md:mb-10" aria-label={ar ? 'إحصائيات الموسوعة' : 'Encyclopedia metrics'}>
         <StatTile
           icon={Shield}
           label={ar ? 'إجمالي الأبطال' : 'Total Heroes'}
           value={heroBreakdown.total}
           sublabel={ar ? `${heroBreakdown.byRarity.mythic} أسطوري مطلق` : `${heroBreakdown.byRarity.mythic} Mythic`}
           tooltip={ar ? 'العدد الفعلي للأبطال المسجلين في src/data/heroes.ts' : 'Exact count of heroes in src/data/heroes.ts'}
-          accent="cyan"
+          accent="gold"
         />
         <StatTile
           icon={Layers}
@@ -308,15 +307,15 @@ export default function Home() {
           value={GENERATIONS.length}
           sublabel={ar ? `اليوم 0 ← ${latestUnlockDay}` : `Day 0 → ${latestUnlockDay}`}
           tooltip={ar ? 'الأجيال من 1 حتى 19 مع أيام فتح السيرفر' : 'Generations 1–19 with server unlock days'}
-          accent="gold"
+          accent="champagne"
         />
         <StatTile
           icon={GraduationCap}
           label={ar ? 'نظام الخبراء' : 'Experts'}
           value={expertCount ?? '—'}
-          sublabel={ar ? 'مهارات ومواهب موثّقة' : 'Skills & affinity data'}
+          sublabel={ar ? 'مهارات ومواهب موثقة' : 'Skills & affinity data'}
           tooltip={ar ? 'العدد الفعلي من src/data/experts.ts (يُحمَّل كسولًا)' : 'Exact count from src/data/experts.ts (lazy-loaded)'}
-          accent="emerald"
+          accent="champagne"
         />
         <StatTile
           icon={CalendarDays}
@@ -324,26 +323,26 @@ export default function Home() {
           value={eventCount ?? '—'}
           sublabel={petCount != null ? (ar ? `+ ${petCount} حيوانًا أليفًا` : `+ ${petCount} pets`) : (ar ? 'أدلة SVS والتحالف' : 'SVS & alliance guides')}
           tooltip={ar ? 'العدد الفعلي للفعاليات المسجلة في src/data/events.ts' : 'Exact event guides in src/data/events.ts'}
-          accent="amber"
+          accent="gold"
         />
       </section>
 
-      {/* 3. Real Analytics + State 4701 Feature Bento Row */}
-      <section className="arctic-rise arctic-delay-2 grid grid-cols-1 lg:grid-cols-12 gap-4 md:gap-5 mb-6 md:mb-7">
-        {/* Hero Arsenal Analytics */}
-        <ArcticCard className="lg:col-span-7 p-5 md:p-6">
-          <div className="flex flex-wrap items-start justify-between gap-3 mb-5">
+      {/* === 3. Analytics + State 4701 Bento Row === */}
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-5 md:gap-6 mb-8 md:mb-10">
+        <ArcticCard variant="muted" className="lg:col-span-7 p-6 md:p-7 relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-48 h-48 bg-[#D6AE63]/8 rounded-full blur-[100px] pointer-events-none" />
+          <div className="flex flex-wrap items-start justify-between gap-3 mb-6 relative z-10">
             <div>
-              <p className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#55C8D9] mb-1">
+              <p className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#D6AE63] mb-2">
                 <BarChart3 className="w-3.5 h-3.5" />
                 {ar ? 'تحليل قاعدة بيانات الأبطال' : 'Hero Database Telemetry'}
               </p>
-              <h2 className="font-heading font-bold text-lg text-white">
+              <h2 className="font-heading font-bold text-lg text-[#F2F1ED]">
                 {ar ? 'توزيع الترسانة وحالة التوثيق' : 'Roster Distribution & Coverage'}
               </h2>
             </div>
 
-            <div className="inline-flex items-center gap-1 rounded-xl bg-[#070C16] border border-white/[0.06] p-1">
+            <div className="inline-flex items-center gap-1 rounded-2xl bg-[#0A0B10] border border-white/[0.06] p-1 relative z-10">
               {(
                 [
                   { id: 'class', ar: 'الفئات', en: 'Class' },
@@ -355,10 +354,10 @@ export default function Home() {
                   key={tab.id}
                   type="button"
                   onClick={() => setAnalyticsTab(tab.id)}
-                  className={`px-3 py-1 rounded-lg text-[11.5px] font-bold transition-colors ${
+                  className={`px-3 py-1 rounded-xl text-[11.5px] font-bold transition-all ${
                     analyticsTab === tab.id
-                      ? 'bg-[#55C8D9]/18 text-[#9AE6F2] border border-[#55C8D9]/35'
-                      : 'text-[#8195B0] hover:text-white border border-transparent'
+                      ? 'bg-[#D6AE63]/15 text-[#F0D9A0] border border-[#D6AE63]/35 shadow-[0_0_12px_-4px_rgba(214,174,99,0.4)]'
+                      : 'text-[#7A8FA9] hover:text-[#F2F1ED] border border-transparent'
                   }`}
                 >
                   {ar ? tab.ar : tab.en}
@@ -367,7 +366,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="space-y-4">
+          <div className="relative z-10 space-y-5">
             {analyticsTab === 'class' &&
               (['infantry', 'lancer', 'marksman'] as TroopClass[]).map((cls) => (
                 <TacticalBar
@@ -398,82 +397,76 @@ export default function Home() {
                   label={ar ? 'تحليل الاستثمار (Investment)' : 'Investment Analysis'}
                   value={heroBreakdown.withInvestment}
                   max={heroBreakdown.total}
-                  colorClass="bg-gradient-to-l from-[#EED9A3] to-[#B8934A]"
+                  colorClass="bg-gradient-to-l from-[#F0D9A0] to-[#B8934A]"
                 />
                 <TacticalBar
                   label={ar ? 'نقاط التميز (Stands Out)' : 'Standout Highlights'}
                   value={heroBreakdown.withStandout}
                   max={heroBreakdown.total}
-                  colorClass="bg-gradient-to-l from-[#9AE6F2] to-[#55C8D9]"
+                  colorClass="bg-gradient-to-l from-[#D6AE63] to-[#92703B]"
                 />
                 <TacticalBar
                   label={ar ? 'التحقق من الاسم العربي' : 'Arabic Name Verification'}
                   value={heroBreakdown.withNameCheck}
                   max={heroBreakdown.total}
-                  colorClass="bg-gradient-to-l from-emerald-300 to-emerald-500"
+                  colorClass="bg-gradient-to-l from-[#D6AE63] to-[#92703B]"
                 />
                 <TacticalBar
                   label={ar ? 'تشكيلات موثقة داخل ملف البطل' : 'Embedded Formations'}
                   value={heroBreakdown.withFormations}
                   max={heroBreakdown.total}
-                  colorClass="bg-gradient-to-l from-amber-300 to-amber-500"
+                  colorClass="bg-gradient-to-l from-[#D6AE63] to-[#B8934A]"
                 />
               </>
             )}
           </div>
 
-          <div className="mt-5 pt-4 border-t border-white/[0.06] flex flex-wrap items-center justify-between gap-2 text-[11.5px] text-[#8195B0]">
+          <div className="mt-6 pt-4 border-t border-white/[0.06] flex flex-wrap items-center justify-between gap-2 text-[11.5px] text-[#7A8FA9] relative z-10">
             <span>
               {ar
                 ? `الجيل 1: ${heroBreakdown.gen1Count} بطلًا · الأجيال 2–${latestGen.number}: ${heroBreakdown.laterGensCount} بطلًا`
                 : `Gen 1: ${heroBreakdown.gen1Count} heroes · Gen 2–${latestGen.number}: ${heroBreakdown.laterGensCount} heroes`}
             </span>
-            <Link to="/heroes" className="font-semibold text-[#55C8D9] hover:text-[#9AE6F2]">
-              {ar ? 'فتح جدول الأبطال الكامل ←' : 'Explore full roster →'}
+            <Link to="/heroes" className="font-bold text-[#D6AE63] hover:text-[#F0D9A0] hover:underline transition-colors">
+              {ar ? 'فتح جدول الأبطال الكامل →' : 'Explore full roster →'}
             </Link>
           </div>
         </ArcticCard>
 
-        {/* Featured State 4701 Hub */}
-        <Link to="/state-4701" className="lg:col-span-5 group block">
-          <ArcticCard variant="gold" interactive className="h-full p-5 md:p-6 flex flex-col justify-between relative overflow-hidden">
-            <div
-              className="absolute -bottom-16 -start-12 w-56 h-56 rounded-full pointer-events-none"
-              style={{ background: 'radial-gradient(circle, rgba(214,174,99,0.16) 0%, rgba(214,174,99,0) 68%)' }}
-              aria-hidden
-            />
-            <div className="relative">
-              <div className="flex items-center justify-between gap-2 mb-4">
-                <span className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-[#D6AE63]/14 border border-[#D6AE63]/40 text-[#EED9A3]">
+        <Link to="/state-4701" className="lg:col-span-5 group block relative z-10">
+          <ArcticCard variant="muted" interactive className="h-full p-6 md:p-7 flex flex-col justify-between border border-white/[0.05]">
+            <div className="relative z-10">
+              <div className="flex items-center justify-between gap-2 mb-6">
+                <span className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-white/[0.04] border border-white/[0.08] text-[#C8D5E6]">
                   <Landmark className="w-6 h-6" strokeWidth={1.8} />
                 </span>
                 <ActionBadge tone="gold">{ar ? 'مركز المقاطعة' : 'State Hub'}</ActionBadge>
               </div>
 
-              <h2 className="font-heading font-extrabold text-2xl text-white group-hover:text-[#EED9A3] transition-colors">
+              <h2 className="font-heading font-extrabold text-2xl text-[#F2F1ED] group-hover:text-[#F0D9A0] transition-colors">
                 {ar ? 'مركز المقاطعة 4701' : 'State 4701 Center'}
               </h2>
-              <p className="mt-0.5 text-xs font-medium text-[#8195B0]" dir={ar ? 'ltr' : 'rtl'}>
+              <p className="mt-0.5 text-xs font-medium text-[#9898A2]" dir={ar ? 'ltr' : 'rtl'}>
                 {ar ? 'State 4701 Tracking Platform' : 'منصة متابعة المقاطعة 4701'}
               </p>
-              <p className="mt-3 text-xs md:text-[13px] leading-6 text-[#B6C5D8]">
+              <p className="mt-3 text-xs md:text-[13px] leading-6 text-[#7A8FA9]">
                 {ar
                   ? 'بوابة مخصصة للوصول إلى منصة متابعة بيانات وإحصائيات المقاطعة 4701 بكامل الشاشة.'
                   : 'Dedicated gateway to open and share the State 4701 tracking platform at full screen.'}
               </p>
 
-              <div className="mt-4 rounded-xl bg-[#080E18]/80 border border-white/[0.06] px-3.5 py-2.5">
-                <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#D6AE63]">
+              <div className="mt-4 rounded-2xl bg-[#0A0B10]/60 border border-white/[0.05] px-4 py-3">
+                <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#9898A2]">
                   {ar ? 'إعداد وتطوير' : 'Developed by'}
                 </p>
-                <p className="mt-0.5 text-sm font-bold text-[#F5E6BE]">خالد ابن الوليد</p>
-                <p className="text-[11px] text-[#93A5BD]" dir="ltr">Khaled Ibn Al-Walid</p>
+                <p className="mt-0.5 text-sm font-bold text-[#F2F1ED]">خالد ابن الوليد</p>
+                <p className="text-[11px] text-[#7A8FA9]" dir="ltr">Khaled Ibn Al-Walid</p>
               </div>
             </div>
 
-            <div className="relative mt-5 flex items-center justify-between">
+            <div className="relative mt-6 flex items-center justify-between z-10">
               <span className="text-[11px] text-[#7A8FA9]" dir="ltr">state-4701.wos-community</span>
-              <span className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-l from-[#B8934A] to-[#D6AE63] px-4 py-2 text-xs font-bold text-[#080E18] group-hover:brightness-105 transition-all">
+              <span className="inline-flex items-center gap-1.5 rounded-xl bg-[#D6AE63]/12 border border-[#D6AE63]/30 px-4 py-2 text-xs font-bold text-[#F0D9A0] group-hover:bg-[#D6AE63]/20 transition-all">
                 <span>{ar ? 'دخول المركز' : 'Enter Center'}</span>
                 <Arrow className="w-3.5 h-3.5" />
               </span>
@@ -482,8 +475,8 @@ export default function Home() {
         </Link>
       </section>
 
-      {/* 4. Tactical Operations Row (real localStorage state) */}
-      <section className="arctic-rise arctic-delay-3 mb-7 md:mb-8">
+      {/* === 4. Tactical Operations Row === */}
+      <section className="mb-8 md:mb-10">
         <SectionHeading
           kicker={ar ? 'الأدوات التفاعلية' : 'Tactical Workspace'}
           title={ar ? 'عملياتك وأدوات التحليل' : 'Active Tools & Saved State'}
@@ -491,10 +484,10 @@ export default function Home() {
         />
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <Link to="/calculator" className="group block">
-            <ArcticCard interactive className="h-full p-5 flex flex-col justify-between gap-4">
+            <ArcticCard variant="muted" interactive className="h-full p-6 flex flex-col justify-between gap-4 border border-white/[0.04] hover:border-white/[0.08] transition-colors">
               <div>
-                <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[#D6AE63]/12 border border-[#D6AE63]/30 text-[#EED9A3]">
+                <div className="flex items-center justify-between gap-2 mb-4">
+                  <span className="inline-flex items-center justify-center w-11 h-11 rounded-2xl bg-white/[0.04] border border-white/[0.08] text-[#C8D5E6]">
                     <Calculator className="w-5 h-5" />
                   </span>
                   <ActionBadge tone={localStats.currentPlanItems > 0 ? 'gold' : 'slate'} className="tabular-nums">
@@ -503,10 +496,10 @@ export default function Home() {
                       : ar ? 'جاهزة' : 'Ready'}
                   </ActionBadge>
                 </div>
-                <h3 className="font-heading font-bold text-base text-white group-hover:text-[#EED9A3] transition-colors">
+                <h3 className="font-heading font-bold text-base text-[#F2F1ED] group-hover:text-[#F0D9A0] transition-colors">
                   {ar ? 'حاسبة التطوير' : 'Upgrade Calculator'}
                 </h3>
-                <p className="mt-1.5 text-xs leading-5 text-[#8195B0]">
+                <p className="mt-1.5 text-xs leading-6 text-[#7A8FA9]">
                   {localStats.savedPlansCount > 0
                     ? ar
                       ? `لديك ${localStats.savedPlansCount} خطط محفوظة${localStats.savedPlanName ? ` — أحدثها: ${localStats.savedPlanName}` : ''}.`
@@ -516,59 +509,59 @@ export default function Home() {
                       : 'Plan buildings, Fire Crystals, research, troops and gear in one queue.'}
                 </p>
               </div>
-              <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#EED9A3]">
-                {ar ? 'فتح الحاسبة' : 'Launch Calculator'}
-                <Arrow className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-0.5 rtl:group-hover:-translate-x-0.5 ltr:group-hover:translate-x-0.5" />
+              <span className="inline-flex items-center gap-1 text-xs font-bold text-[#F0D9A0]">
+                {ar ? 'افتح الحاسبة' : 'Launch Calculator'}
+                <Arrow className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
               </span>
             </ArcticCard>
           </Link>
 
           <Link to="/hero-comparer" className="group block">
-            <ArcticCard interactive className="h-full p-5 flex flex-col justify-between gap-4">
+            <ArcticCard variant="muted" interactive className="h-full p-6 flex flex-col justify-between gap-4 border border-white/[0.04] hover:border-white/[0.08] transition-colors">
               <div>
-                <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[#55C8D9]/12 border border-[#55C8D9]/30 text-[#9AE6F2]">
+                <div className="flex items-center justify-between gap-2 mb-4">
+                  <span className="inline-flex items-center justify-center w-11 h-11 rounded-2xl bg-white/[0.04] border border-white/[0.08] text-[#C8D5E6]">
                     <GitCompare className="w-5 h-5" />
                   </span>
-                  <ActionBadge tone={localStats.comparerSavedSides > 0 ? 'cyan' : 'slate'} className="tabular-nums">
+                  <ActionBadge tone={localStats.comparerSavedSides > 0 ? 'gold' : 'slate'} className="tabular-nums">
                     {localStats.comparerSavedSides > 0
                       ? ar ? `${localStats.comparerSavedSides}/2 تشكيلة` : `${localStats.comparerSavedSides}/2 saved`
                       : ar ? 'تشكيلتان' : 'A vs B'}
                   </ActionBadge>
                 </div>
-                <h3 className="font-heading font-bold text-base text-white group-hover:text-[#9AE6F2] transition-colors">
+                <h3 className="font-heading font-bold text-base text-[#F2F1ED] group-hover:text-[#F0D9A0] transition-colors">
                   {ar ? 'مقارن الأبطال والتشكيلات' : 'Hero & Formation Comparer'}
                 </h3>
-                <p className="mt-1.5 text-xs leading-5 text-[#8195B0]">
+                <p className="mt-1.5 text-xs leading-6 text-[#7A8FA9]">
                   {ar
                     ? 'قارن تشكيلتين حسب نوع المعركة (ميدان، حشد، حامية، دب) مع الحفظ المحلي.'
                     : 'Compare two formations across battle modes with local save support.'}
                 </p>
               </div>
-              <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#55C8D9]">
-                {ar ? 'بدء المقارنة' : 'Compare Now'}
+              <span className="inline-flex items-center gap-1 text-xs font-bold text-[#C8D5E6]">
+                {ar ? 'ابدأ المقارنة' : 'Compare Now'}
                 <Arrow className="w-3.5 h-3.5" />
               </span>
             </ArcticCard>
           </Link>
 
           <Link to="/smart-calendar" className="group block">
-            <ArcticCard interactive className="h-full p-5 flex flex-col justify-between gap-4">
+            <ArcticCard variant="muted" interactive className="h-full p-6 flex flex-col justify-between gap-4 border border-white/[0.04] hover:border-white/[0.08] transition-colors">
               <div>
-                <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-emerald-500/12 border border-emerald-400/25 text-emerald-300">
+                <div className="flex items-center justify-between gap-2 mb-4">
+                  <span className="inline-flex items-center justify-center w-11 h-11 rounded-2xl bg-white/[0.04] border border-white/[0.08] text-[#C8D5E6]">
                     <CalendarClock className="w-5 h-5" />
                   </span>
-                  <ActionBadge tone={localStats.calendarEventsCount > 0 ? 'emerald' : 'slate'} className="tabular-nums">
+                  <ActionBadge tone={localStats.calendarEventsCount > 0 ? 'gold' : 'slate'} className="tabular-nums">
                     {localStats.calendarEventsCount > 0
                       ? ar ? `${localStats.calendarEventsCount} حدث محلي` : `${localStats.calendarEventsCount} local`
                       : ar ? 'مجاني' : 'Free'}
                   </ActionBadge>
                 </div>
-                <h3 className="font-heading font-bold text-base text-white group-hover:text-emerald-300 transition-colors">
+                <h3 className="font-heading font-bold text-base text-[#F2F1ED] group-hover:text-[#F0D9A0] transition-colors">
                   {ar ? 'التقويم الذكي' : 'Smart Calendar'}
                 </h3>
-                <p className="mt-1.5 text-xs leading-5 text-[#8195B0]">
+                <p className="mt-1.5 text-xs leading-6 text-[#7A8FA9]">
                   {localStats.nextCalendarEvent
                     ? ar
                       ? `أقرب حدث مضاف محليًا: ${localStats.nextCalendarEvent}.`
@@ -578,7 +571,7 @@ export default function Home() {
                       : 'Track community events and add your own local alliance schedule.'}
                 </p>
               </div>
-              <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-300">
+              <span className="inline-flex items-center gap-1 text-xs font-bold text-[#C8D5E6]">
                 {ar ? 'عرض التقويم' : 'Open Calendar'}
                 <Arrow className="w-3.5 h-3.5" />
               </span>
@@ -587,9 +580,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 5. Interactive Hero Explorer + Generations Timeline */}
-      <section className="arctic-rise arctic-delay-4 grid grid-cols-1 lg:grid-cols-12 gap-4 md:gap-5 mb-7 md:mb-8">
-        {/* Filterable Heroes Explorer */}
+      {/* === 5. Hero Explorer + Generations Timeline === */}
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-5 md:gap-6 mb-8 md:mb-10">
         <div className="lg:col-span-7">
           <SectionHeading
             kicker={ar ? 'مستكشف الأبطال' : 'Hero Explorer'}
@@ -598,7 +590,7 @@ export default function Home() {
             actionLabel={t('viewAll')}
           />
 
-          <div className="flex flex-wrap items-center gap-1.5 mb-4">
+          <div className="flex flex-wrap items-center gap-1.5 mb-5">
             {(
               [
                 { id: 'all', ar: 'الكل', en: 'All', Icon: Sparkles },
@@ -613,10 +605,10 @@ export default function Home() {
                   key={id}
                   type="button"
                   onClick={() => setExplorerClass(id)}
-                  className={`inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-[11.5px] font-semibold transition-all ${
+                  className={`inline-flex items-center gap-1.5 rounded-2xl border px-3 py-1.5 text-[11.5px] font-bold transition-all ${
                     active
-                      ? 'bg-[#55C8D9]/18 text-[#9AE6F2] border-[#55C8D9]/45'
-                      : 'bg-[#0D1626] text-[#93A5BD] border-white/[0.06] hover:text-white hover:border-white/20'
+                      ? 'bg-[#D6AE63]/15 text-[#F0D9A0] border-[#D6AE63]/45 shadow-[0_0_12px_-4px_rgba(214,174,99,0.3)]'
+                      : 'bg-[#0A0B10] text-[#9898A2] border-white/[0.06] hover:text-[#F2F1ED] hover:border-[#D6AE63]/30'
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5" />
@@ -628,10 +620,10 @@ export default function Home() {
             <button
               type="button"
               onClick={() => setOnlyMythic((v) => !v)}
-              className={`sm:ms-auto inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-[11.5px] font-semibold transition-all ${
+              className={`sm:ms-auto inline-flex items-center gap-1.5 rounded-2xl border px-3 py-1.5 text-[11.5px] font-bold transition-all ${
                 onlyMythic
-                  ? 'bg-[#D6AE63]/18 text-[#EED9A3] border-[#D6AE63]/45'
-                  : 'bg-[#0D1626] text-[#93A5BD] border-white/[0.06] hover:text-white'
+                  ? 'bg-[#D6AE63]/15 text-[#F0D9A0] border-[#D6AE63]/45 shadow-[0_0_12px_-4px_rgba(214,174,99,0.3)]'
+                  : 'bg-[#0A0B10] text-[#9898A2] border-white/[0.06] hover:text-white'
               }`}
             >
               <span>{ar ? 'أسطوري فقط' : 'Mythic only'}</span>
@@ -645,8 +637,8 @@ export default function Home() {
               const ClsIcon = cls.Icon;
               return (
                 <Link key={h.slug} to={`/heroes/${h.slug}`} className="group block">
-                  <ArcticCard interactive className="p-3.5 flex items-center gap-3.5">
-                    <div className="relative w-14 h-14 rounded-xl overflow-hidden border border-white/10 bg-[#080E18] shrink-0">
+                  <ArcticCard variant="muted" interactive className="p-3.5 flex items-center gap-3.5 border border-white/[0.04] hover:border-white/[0.08] transition-colors">
+                    <div className="relative w-14 h-14 rounded-2xl overflow-hidden border border-white/[0.06] bg-[#0A0B10] shrink-0">
                       <GameImage
                         src={HERO_PORTRAITS[h.slug]}
                         alt={h.name}
@@ -655,10 +647,10 @@ export default function Home() {
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-2">
-                        <p className="text-sm font-bold text-[#F2F6FB] group-hover:text-[#EED9A3] transition-colors truncate">
+                        <p className="text-sm font-bold text-[#F2F1ED] group-hover:text-[#F0D9A0] transition-colors truncate">
                           {ar ? h.nameAr : h.name}
                         </p>
-                        <span className="text-[10.5px] font-bold text-[#55C8D9] tabular-nums shrink-0">
+                        <span className="text-[10.5px] font-bold text-[#C8D5E6] tabular-nums shrink-0">
                           {ar ? `ج${h.generation}` : `G${h.generation}`}
                         </span>
                       </div>
@@ -681,13 +673,12 @@ export default function Home() {
             })}
           </div>
           {filteredHeroes.length === 0 && (
-            <ArcticCard variant="subtle" className="p-6 text-center text-xs text-[#8195B0]">
+            <ArcticCard variant="subtle" className="p-6 text-center text-xs text-[#7A8FA9] border border-white/[0.06]">
               {ar ? 'لا يوجد أبطال يطابقون هذه التصفية.' : 'No heroes match the active filters.'}
             </ArcticCard>
           )}
         </div>
 
-        {/* Real Generations Timeline */}
         <div className="lg:col-span-5">
           <SectionHeading
             kicker={ar ? 'خط الزمن' : 'Release Timeline'}
@@ -696,31 +687,32 @@ export default function Home() {
             actionLabel={t('viewAll')}
           />
 
-          <ArcticCard className="p-4 md:p-5">
-            <ol className="relative space-y-2.5 before:content-[''] before:absolute before:inset-y-2 before:start-[19px] before:w-px before:bg-gradient-to-b before:from-[#55C8D9]/60 before:via-[#D6AE63]/40 before:to-transparent">
+          <ArcticCard variant="muted" className="p-5 md:p-6 relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-40 h-40 bg-[#D6AE63]/4 rounded-full blur-[90px] pointer-events-none" />
+            <ol className="relative space-y-3 before:content-[''] before:absolute before:inset-y-3 before:start-[16px] before:w-[1px] before:bg-gradient-to-b before:from-[#D6AE63]/20 before:via-[#92703B]/10 before:to-transparent z-0">
               {latestGenerations.map((g, idx) => (
-                <li key={g.slug} className="relative ps-10">
+                <li key={g.slug} className="relative ps-9 z-10">
                   <span
-                    className={`absolute start-[13px] top-1/2 -translate-y-1/2 w-[13px] h-[13px] rounded-full border-2 ${
+                    className={`absolute start-[12px] top-1/2 -translate-y-1/2 w-[13px] h-[13px] rounded-full border-2 ${
                       idx === 0
-                        ? 'bg-[#55C8D9] border-[#080E18] shadow-[0_0_10px_#55C8D9]'
-                        : 'bg-[#0D1626] border-[#D6AE63]/60'
+                        ? 'bg-[#D6AE63] border-[#080808] shadow-[0_0_12px_#D6AE63]'
+                        : 'bg-[#101116] border-[#D6AE63]/40'
                     }`}
                     aria-hidden
                   />
                   <Link
                     to={`/generations/${g.number}`}
-                    className="group flex items-center justify-between gap-3 rounded-xl bg-white/[0.025] hover:bg-[#55C8D9]/[0.08] border border-white/[0.05] hover:border-[#55C8D9]/30 px-3.5 py-2.5 transition-colors"
+                    className="group flex items-center justify-between gap-3 rounded-2xl bg-white/[0.02] hover:bg-white/[0.04] border border-white/[0.04] hover:border-white/[0.08] px-3.5 py-3 transition-all"
                   >
                     <div className="min-w-0">
-                      <p className="text-[13px] font-bold text-[#F2F6FB] group-hover:text-[#9AE6F2] transition-colors">
+                      <p className="text-[13px] font-bold text-[#F2F1ED] group-hover:text-[#F0D9A0] transition-colors">
                         {ar ? `الجيل ${g.number}` : `Generation ${g.number}`}
                       </p>
-                      <p className="text-[11px] text-[#8195B0] truncate">
+                      <p className="text-[11px] text-[#7A8FA9] truncate">
                         {ar ? `الأبرز: ${g.topHeroNameAr}` : `Top: ${g.topHeroName}`}
                       </p>
                     </div>
-                    <span className="text-[11px] font-semibold text-[#EED9A3] bg-[#D6AE63]/10 border border-[#D6AE63]/25 rounded-lg px-2 py-0.5 tabular-nums shrink-0">
+                    <span className="text-[11px] font-bold text-[#C8D5E6] bg-white/[0.03] border border-white/[0.10] rounded-xl px-2.5 py-0.5 tabular-nums shrink-0">
                       {ar ? `اليوم ${g.unlockDay}` : `Day ${g.unlockDay}`}
                     </span>
                   </Link>
@@ -731,8 +723,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 6. Platform Modules Directory */}
-      <section className="mb-4">
+      {/* === 6. Platform Modules Directory === */}
+      <section className="mb-6">
         <SectionHeading
           kicker={ar ? 'خريطة المنصة' : 'Platform Directory'}
           title={t('sections')}
@@ -740,35 +732,35 @@ export default function Home() {
           trailing={
             <Link
               to="/sections/guides"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#93A5BD] hover:text-white transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#9898A2] hover:text-[#F2F1ED] transition-colors"
             >
-              <Compass className="w-3.5 h-3.5 text-[#55C8D9]" />
+              <Compass className="w-3.5 h-3.5 text-[#D6AE63]" />
               {ar ? 'الأدلة والنصائح' : 'Guides & Tips'}
             </Link>
           }
         />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
           {moduleGroups.map((g) => {
             const Icon = g.icon;
             return (
-              <Link key={g.key} to={g.to} className="group block">
-                <ArcticCard interactive className="h-full p-4 flex flex-col gap-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#0D1626] border border-white/[0.08] text-[#55C8D9] group-hover:border-[#55C8D9]/40 group-hover:text-[#9AE6F2] transition-colors">
-                      <Icon className="w-[18px] h-[18px]" strokeWidth={1.85} />
+              <Link key={g.key} to={g.to} className="group block relative z-10">
+                <ArcticCard interactive className="h-full p-4 flex flex-col gap-3 border border-white/[0.05]">
+                  <div className="flex items-center justify-between gap-2 relative z-10">
+                    <span className="inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-[#0A0B10] border border-white/[0.08] text-[#C8D5E6]">
+                      <Icon className="w-[17px] h-[17px]" strokeWidth={1.85} />
                     </span>
                     {g.subs.length > 0 && (
-                      <span className="text-[10.5px] font-semibold text-[#7A8FA9] bg-white/[0.04] border border-white/[0.06] rounded-full px-2 py-0.5 tabular-nums">
+                      <span className="text-[10px] font-bold text-[#7A8FA9] bg-white/[0.03] border border-white/[0.05] rounded-full px-2 py-0.5 tabular-nums">
                         {g.subs.length} {ar ? 'فرعي' : 'sub'}
                       </span>
                     )}
                   </div>
-                  <div>
-                    <h3 className="font-heading font-bold text-[15px] text-[#F2F6FB] group-hover:text-[#EED9A3] transition-colors">
+                  <div className="relative z-10">
+                    <h3 className="font-heading font-bold text-[14px] text-[#F2F1ED] group-hover:text-[#F0D9A0] transition-colors">
                       {t(g.labelKey)}
                     </h3>
-                    <p className="mt-1 text-[11.5px] leading-5 text-[#7A8FA9]">
+                    <p className="mt-1 text-[11px] leading-5 text-[#7A8FA9]">
                       {ar ? g.descAr : g.descEn}
                     </p>
                   </div>

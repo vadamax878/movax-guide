@@ -211,19 +211,13 @@ function Shell({ topic, children, note }: { topic: string; children: ReactNode; 
   return (
     <Layout>
       <div className="space-y-6 arctic-rise">
-        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs text-[#7A8FA9]">
-          <Link to="/" className="hover:text-[#9AE6F2] transition-colors">{arMode ? 'الرئيسية' : 'Home'}</Link>
-          <Crumb className="w-3.5 h-3.5 text-[#4A5D75]" />
-          <span className="text-[#9AE6F2] font-semibold">{title ? (arMode ? title.ar : title.en) : topic}</span>
-        </nav>
-
-        <ArcticCard variant="cyan" hudCorners className="p-6 md:p-8">
+        <ArcticCard variant="muted" className="p-6 md:p-8">
           <div className="flex flex-col md:flex-row md:items-center gap-4">
-            <span className="w-12 h-12 rounded-2xl bg-[#55C8D9]/12 border border-[#55C8D9]/30 text-[#55C8D9] flex items-center justify-center shrink-0">
+            <span className="w-12 h-12 rounded-2xl bg-[#D6AE63]/12 border border-[#D6AE63]/30 text-[#D6AE63] flex items-center justify-center shrink-0">
               <Icon className="w-6 h-6" strokeWidth={1.8} />
             </span>
             <div className="min-w-0 flex-1">
-              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#55C8D9] mb-1">
+              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#D6AE63] mb-1">
                 {arMode ? 'قسم مرجعي' : 'Reference Section'}
               </p>
               <h1 className="font-heading font-bold text-2xl sm:text-3xl md:text-4xl text-[#F2F6FB] tracking-tight leading-tight">
@@ -234,18 +228,18 @@ function Shell({ topic, children, note }: { topic: string; children: ReactNode; 
 
           {intro && (
             <div className="mt-6 pt-5 border-t border-white/[0.08] grid grid-cols-1 lg:grid-cols-2 gap-4">
-              <div className="rounded-xl bg-[#070C16]/75 border border-emerald-400/20 p-4">
+              <div className="rounded-xl bg-[#070C16]/75 border border-[#D6AE63]/20 p-4">
                 <div className="mb-2">
-                  <ActionBadge tone="emerald">
+                  <ActionBadge tone="gold">
                     <ShieldCheck className="w-3 h-3" />
                     <span>{arMode ? 'معلومات موثقة' : 'Documented data'}</span>
                   </ActionBadge>
                 </div>
                 <p className="text-[13px] leading-relaxed text-[#C8D5E6]">{arMode ? intro.docAr : intro.docEn}</p>
               </div>
-              <div className="rounded-xl bg-[#070C16]/75 border border-amber-400/20 p-4">
+              <div className="rounded-xl bg-[#070C16]/75 border border-[#D6AE63]/20 p-4">
                 <div className="mb-2">
-                  <ActionBadge tone="amber">
+                  <ActionBadge tone="gold">
                     <Info className="w-3 h-3" />
                     <span>{arMode ? 'نصائح مجتمعية للعب' : 'Community gameplay tips'}</span>
                   </ActionBadge>
@@ -253,7 +247,7 @@ function Shell({ topic, children, note }: { topic: string; children: ReactNode; 
                 <ul className="space-y-1.5 text-[13px] leading-relaxed text-[#C8D5E6]">
                   {(arMode ? intro.tipsAr : intro.tipsEn).map((tip, i) => (
                     <li key={i} className="flex items-start gap-2">
-                      <span className="mt-2 w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0" aria-hidden />
+                      <span className="mt-2 w-1.5 h-1.5 rounded-full bg-[#D6AE63] shrink-0" aria-hidden />
                       <span>{tip}</span>
                     </li>
                   ))}
@@ -267,7 +261,7 @@ function Shell({ topic, children, note }: { topic: string; children: ReactNode; 
 
         {note && (
           <ArcticCard variant="subtle" className="p-4 flex items-start gap-2.5 text-[11px] leading-relaxed text-[#7A8FA9]">
-            <Database className="w-3.5 h-3.5 mt-0.5 text-[#55C8D9] shrink-0" />
+            <Database className="w-3.5 h-3.5 mt-0.5 text-[#D6AE63] shrink-0" />
             <span>{note}</span>
           </ArcticCard>
         )}
@@ -287,7 +281,7 @@ function FilterInput({ value, onChange, ar, count }: { value: string; onChange: 
           onChange={(e) => onChange(e.target.value)}
           placeholder={ar ? 'فلترة بالاسم (عربي أو إنجليزي)…' : 'Filter by name (Arabic or English)…'}
           aria-label={ar ? 'فلترة القائمة' : 'Filter list'}
-          className="w-full ps-10 pe-9 py-2.5 bg-[#070C16] border border-white/[0.08] rounded-xl text-sm text-[#F2F6FB] placeholder:text-[#5D718C] focus:outline-none focus:border-[#55C8D9]/60 transition-colors"
+          className="w-full ps-10 pe-9 py-2.5 bg-[#070C16] border border-white/[0.08] rounded-xl text-sm text-[#F2F6FB] placeholder:text-[#5D718C] focus:outline-none focus:border-[#D6AE63]/60 transition-colors"
         />
         {value && (
           <button
@@ -301,7 +295,7 @@ function FilterInput({ value, onChange, ar, count }: { value: string; onChange: 
         )}
       </div>
       {count != null && (
-        <ActionBadge tone="cyan">
+        <ActionBadge tone="gold">
           <span className="tabular-nums">{count}</span>
           <span>{ar ? 'نتيجة' : 'results'}</span>
         </ActionBadge>
@@ -317,7 +311,7 @@ const matchesFilter = (q: string, ...texts: Array<string | null | undefined>) =>
 };
 
 const pickName = (arName: string | null | undefined, name: string) => arName || name;
-const cardCls = 'arctic-panel rounded-2xl p-5 hover:border-[#55C8D9]/40 transition-colors';
+const cardCls = 'arctic-panel rounded-2xl p-5 hover:border-[#D6AE63]/40 transition-colors';
 const chipCls = 'inline-flex items-center px-2 py-0.5 rounded-full bg-white/[0.06] border border-white/10 text-[11px] font-medium text-[#C8D5E6]';
 
 function EventList({ slugs }: { slugs: string[] }) {
@@ -333,13 +327,13 @@ function EventList({ slugs }: { slugs: string[] }) {
                 <GameImage src={EVENT_IMAGES[e.slug]} alt={e.name} className="w-full h-full object-contain" />
               </div>
               <div className="min-w-0 flex-1">
-                <h3 className="font-heading font-bold text-[#F2F6FB] group-hover:text-[#9AE6F2] transition-colors leading-snug">{e.nameAr}</h3>
+                <h3 className="font-heading font-bold text-[#F2F6FB] group-hover:text-[#F0D9A0] transition-colors leading-snug">{e.nameAr}</h3>
                 <p className="text-xs text-[#7A8FA9] mt-0.5 truncate" dir="ltr">{e.name}</p>
               </div>
             </div>
             <div className="flex flex-wrap gap-1.5">
               {EVENT_LIB[e.slug]?.category && (
-                <ActionBadge tone="cyan">{CAT_AR[EVENT_LIB[e.slug].category ?? ''] ?? EVENT_LIB[e.slug].category}</ActionBadge>
+                <ActionBadge tone="gold">{CAT_AR[EVENT_LIB[e.slug].category ?? ''] ?? EVENT_LIB[e.slug].category}</ActionBadge>
               )}
               {e.relatedGenerations.length > 0 && (
                 <span className={chipCls} dir="ltr">{e.relatedGenerations.slice(0, 3).map((g) => `Gen ${g}`).join(' · ')}</span>
@@ -355,9 +349,9 @@ function EventList({ slugs }: { slugs: string[] }) {
 
 function TroopMixBar({ mix, ar }: { mix: { infantry: number; lancer: number; marksman: number }; ar: boolean }) {
   const rows = [
-    { label: ar ? 'المشاة' : 'Infantry', v: mix.infantry, c: 'bg-sky-400' },
-    { label: ar ? 'الرماح' : 'Lancer', v: mix.lancer, c: 'bg-emerald-400' },
-    { label: ar ? 'الرماة' : 'Marksman', v: mix.marksman, c: 'bg-[#55C8D9]' },
+    { label: ar ? 'المشاة' : 'Infantry', v: mix.infantry, c: 'bg-[#D6AE63]' },
+    { label: ar ? 'الرماح' : 'Lancer', v: mix.lancer, c: 'bg-[#D6AE63]' },
+    { label: ar ? 'الرماة' : 'Marksman', v: mix.marksman, c: 'bg-[#D6AE63]' },
   ];
   return (
     <div className="space-y-2 mt-4">
@@ -404,7 +398,7 @@ export default function SectionHub() {
             <ArcticCard key={p.slug} interactive className="p-5 flex flex-col">
               <div className="flex items-start justify-between gap-2">
                 <h3 className="font-heading font-bold text-lg text-[#F2F6FB]">{ar ? p.nameAr : p.name}</h3>
-                <ActionBadge tone="cyan">
+                <ActionBadge tone="gold">
                   {ar ? BATTLE_TYPES[p.battleType]?.labelAr : BATTLE_TYPES[p.battleType]?.label}
                 </ActionBadge>
               </div>
@@ -419,7 +413,7 @@ export default function SectionHub() {
                       <Link
                         key={s}
                         to={`/heroes/${s}`}
-                        className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#55C8D9]/10 border border-[#55C8D9]/25 text-[#9AE6F2] hover:bg-[#55C8D9]/20 transition-colors"
+                        className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#D6AE63]/10 border border-[#D6AE63]/25 text-[#F0D9A0] hover:bg-[#D6AE63]/20 transition-colors"
                       >
                         {ar ? h.nameAr : h.name}
                       </Link>
@@ -537,7 +531,7 @@ export default function SectionHub() {
             </div>
           </div>
           <div className="mt-6 flex flex-wrap gap-3 text-xs font-bold">
-            <Link to="/sections/formations" className="inline-flex items-center gap-1.5 rounded-xl bg-[#55C8D9]/12 border border-[#55C8D9]/30 px-4 py-2.5 text-[#9AE6F2] hover:bg-[#55C8D9]/20 transition-colors">
+            <Link to="/sections/formations" className="inline-flex items-center gap-1.5 rounded-xl bg-[#D6AE63]/12 border border-[#D6AE63]/30 px-4 py-2.5 text-[#F0D9A0] hover:bg-[#D6AE63]/20 transition-colors">
               <span>{ar ? 'خطط التشكيلات' : 'Formation plans'}</span>
               <Crumb className="w-3.5 h-3.5" />
             </Link>
@@ -555,7 +549,7 @@ export default function SectionHub() {
         <div className="grid md:grid-cols-2 gap-4">
           {EVENTS.filter((e) => e.tipsAr.length).map((e) => (
             <ArcticCard key={e.slug} interactive className="p-5">
-              <Link to={`/events/${e.slug}`} className="font-heading font-bold text-base text-[#F2F6FB] hover:text-[#9AE6F2] transition-colors">
+              <Link to={`/events/${e.slug}`} className="font-heading font-bold text-base text-[#F2F6FB] hover:text-[#F0D9A0] transition-colors">
                 {e.nameAr}
               </Link>
               <ul className="mt-3 space-y-1.5 list-disc ps-5 text-[13px] leading-relaxed text-[#B6C5D8]">
@@ -590,7 +584,7 @@ export default function SectionHub() {
                   </div>
                 </div>
               </div>
-              {p.skillName && <p className="text-[13px] text-[#9AE6F2] font-semibold">{p.skillName}</p>}
+              {p.skillName && <p className="text-[13px] text-[#F0D9A0] font-semibold">{p.skillName}</p>}
               {p.skillDesc && <p className="text-[12px] leading-relaxed text-[#B6C5D8] line-clamp-3 flex-1">{p.skillDesc}</p>}
               {p.unlock && (
                 <p className="pt-2 border-t border-white/[0.06] text-[11px] text-[#7A8FA9] tabular-nums">
@@ -602,7 +596,7 @@ export default function SectionHub() {
           ))}
         </div>
         <div className="mt-6">
-          <Link to="/pets" className="inline-flex items-center gap-1.5 rounded-xl bg-[#55C8D9]/12 border border-[#55C8D9]/30 px-4 py-2.5 text-xs font-bold text-[#9AE6F2] hover:bg-[#55C8D9]/20 transition-colors">
+          <Link to="/pets" className="inline-flex items-center gap-1.5 rounded-xl bg-[#D6AE63]/12 border border-[#D6AE63]/30 px-4 py-2.5 text-xs font-bold text-[#F0D9A0] hover:bg-[#D6AE63]/20 transition-colors">
             <span>{ar ? 'دليل الحيوانات الأليفة الكامل في الموقع' : 'Full pets guide on the site'}</span>
             <Crumb className="w-3.5 h-3.5" />
           </Link>
@@ -634,7 +628,7 @@ export default function SectionHub() {
                       </td>
                     </tr>
                   ) : filteredBuildings.map((b) => (
-                    <tr key={b.id} className="border-b border-white/[0.05] hover:bg-[#55C8D9]/[0.04] transition-colors">
+                    <tr key={b.id} className="border-b border-white/[0.05] hover:bg-[#D6AE63]/[0.04] transition-colors">
                       <td className="p-3.5 text-[#F2F6FB] font-medium">
                         <div className="flex items-center gap-3">
                           <span className="w-10 h-10 rounded-lg bg-[#070C16] border border-white/[0.06] flex items-center justify-center shrink-0 overflow-hidden p-0.5">
@@ -686,7 +680,7 @@ export default function SectionHub() {
                 <summary className="cursor-pointer list-none px-5 py-4 flex items-center justify-between gap-3 hover:bg-white/[0.02] transition-colors">
                   <span className="font-heading font-bold text-base text-[#F2F6FB] flex items-center gap-2.5">
                     <span>{ar ? categoryLabel(cat, true) : dirLtr(cat)}</span>
-                    <ActionBadge tone="cyan"><span className="tabular-nums">{items.length}</span></ActionBadge>
+                    <ActionBadge tone="gold"><span className="tabular-nums">{items.length}</span></ActionBadge>
                   </span>
                   <ChevronDown className="w-4 h-4 text-[#7A8FA9] group-open:rotate-180 transition-transform shrink-0" />
                 </summary>
@@ -695,7 +689,7 @@ export default function SectionHub() {
                     <li key={r.id} className="rounded-xl bg-[#070C16]/75 border border-white/[0.06] px-3.5 py-2.5 text-start">
                       <span className="font-medium text-[#F2F6FB]">{ar ? (r.arName ?? r.name) : r.name}</span>
                       {ar && r.arName && <span className="block text-[11px] text-[#7A8FA9] mt-0.5" dir="ltr">{r.name}</span>}
-                      <span className="block text-[11px] text-[#55C8D9] mt-1 tabular-nums">{r.levelsCount ?? '?'} {ar ? 'مستوى' : 'levels'}</span>
+                      <span className="block text-[11px] text-[#D6AE63] mt-1 tabular-nums">{r.levelsCount ?? '?'} {ar ? 'مستوى' : 'levels'}</span>
                     </li>
                   ))}
                 </ul>
@@ -712,7 +706,7 @@ export default function SectionHub() {
           {TROOPS_LIB.map((t) => (
             <section key={t.id}>
               <div className="flex items-center gap-2.5 mb-3">
-                <Swords className="w-5 h-5 text-[#55C8D9]" />
+                <Swords className="w-5 h-5 text-[#D6AE63]" />
                 <h2 className="font-heading font-bold text-xl text-[#F2F6FB]">
                   {ar ? (TROOP_CLASSES[t.id]?.labelAr ?? t.name) : t.name}
                 </h2>
@@ -732,7 +726,7 @@ export default function SectionHub() {
                     </thead>
                     <tbody>
                       {t.tiers.map((x) => (
-                        <tr key={x.tier} className="border-b border-white/[0.05] hover:bg-[#55C8D9]/[0.04] transition-colors">
+                        <tr key={x.tier} className="border-b border-white/[0.05] hover:bg-[#D6AE63]/[0.04] transition-colors">
                           <td className="p-3.5 text-center">
                             <ActionBadge tone={x.tier >= 10 ? 'gold' : 'cyan'}><span className="tabular-nums">T{x.tier}</span></ActionBadge>
                           </td>
@@ -762,10 +756,10 @@ export default function SectionHub() {
               <div>
                 <h3 className="font-heading font-bold text-[#F2F6FB]">{ar ? pickName(x.arName, x.name) : x.name}</h3>
                 {ar && x.arName && <p className="text-[11px] text-[#7A8FA9]" dir="ltr">{x.name}</p>}
-                {x.title && <p className="text-xs text-[#9AE6F2] mt-1">{x.title}</p>}
+                {x.title && <p className="text-xs text-[#F0D9A0] mt-1">{x.title}</p>}
               </div>
               <div className="flex flex-wrap gap-1.5">
-                {x.specialty && <ActionBadge tone="cyan">{x.specialty}</ActionBadge>}
+                {x.specialty && <ActionBadge tone="gold">{x.specialty}</ActionBadge>}
                 {x.generation != null && <span className={chipCls} dir="ltr">Gen {x.generation}</span>}
               </div>
               {x.skillNames.length > 0 && <p className="mt-1 text-[12px] text-[#B6C5D8] leading-relaxed">{x.skillNames.join(' · ')}</p>}
@@ -781,10 +775,10 @@ export default function SectionHub() {
           {EVENTS.filter((e) => e.tipsAr.length).slice(0, 8).map((e) => (
             <ArcticCard key={e.slug} interactive className="p-5">
               <div className="flex items-center justify-between gap-2 mb-2">
-                <Link to={`/events/${e.slug}`} className="font-heading font-bold text-base text-[#F2F6FB] hover:text-[#9AE6F2] transition-colors">
+                <Link to={`/events/${e.slug}`} className="font-heading font-bold text-base text-[#F2F6FB] hover:text-[#F0D9A0] transition-colors">
                   {e.nameAr}
                 </Link>
-                <ActionBadge tone="cyan">{ar ? 'فعالية' : 'Event'}</ActionBadge>
+                <ActionBadge tone="gold">{ar ? 'فعالية' : 'Event'}</ActionBadge>
               </div>
               <ul className="list-disc ps-5 space-y-1 text-[13px] leading-relaxed text-[#B6C5D8]">
                 {e.tipsAr.slice(0, 2).map((tip, i) => <li key={i}>{tip}</li>)}
@@ -794,7 +788,7 @@ export default function SectionHub() {
           {HEROES.filter((h) => h.economicTips).slice(0, 6).map((h) => (
             <ArcticCard key={h.slug} interactive className="p-5">
               <div className="flex items-center justify-between gap-2 mb-2">
-                <Link to={`/heroes/${h.slug}`} className="font-heading font-bold text-base text-[#F2F6FB] hover:text-[#9AE6F2] transition-colors">
+                <Link to={`/heroes/${h.slug}`} className="font-heading font-bold text-base text-[#F2F6FB] hover:text-[#F0D9A0] transition-colors">
                   {ar ? h.nameAr : h.name}
                 </Link>
                 <ActionBadge tone="gold">{ar ? 'اقتصاد' : 'Economy'}</ActionBadge>
@@ -805,10 +799,10 @@ export default function SectionHub() {
           {COMBAT_PLANS.filter((p) => p.tipsAr.length).slice(0, 6).map((p) => (
             <ArcticCard key={p.slug} interactive className="p-5">
               <div className="flex items-center justify-between gap-2 mb-2">
-                <Link to="/sections/formations" className="font-heading font-bold text-base text-[#F2F6FB] hover:text-[#9AE6F2] transition-colors">
+                <Link to="/sections/formations" className="font-heading font-bold text-base text-[#F2F6FB] hover:text-[#F0D9A0] transition-colors">
                   {p.nameAr}
                 </Link>
-                <ActionBadge tone="emerald">{ar ? 'تشكيلة' : 'Formation'}</ActionBadge>
+                <ActionBadge tone="gold">{ar ? 'تشكيلة' : 'Formation'}</ActionBadge>
               </div>
               <ul className="list-disc ps-5 space-y-1 text-[13px] leading-relaxed text-[#B6C5D8]">
                 {p.tipsAr.slice(0, 2).map((tip, i) => <li key={i}>{tip}</li>)}
@@ -821,15 +815,15 @@ export default function SectionHub() {
             <span>{ar ? 'أدلة التطوير' : 'Development guides'}</span>
             <Crumb className="w-3.5 h-3.5" />
           </Link>
-          <Link to="/economy" className="inline-flex items-center gap-1.5 rounded-xl bg-[#55C8D9]/12 border border-[#55C8D9]/30 px-4 py-2.5 text-[#9AE6F2] hover:bg-[#55C8D9]/20 transition-colors">
+          <Link to="/economy" className="inline-flex items-center gap-1.5 rounded-xl bg-[#D6AE63]/12 border border-[#D6AE63]/30 px-4 py-2.5 text-[#F0D9A0] hover:bg-[#D6AE63]/20 transition-colors">
             <span>{ar ? 'أدلة الاقتصاد' : 'Economy guides'}</span>
             <Crumb className="w-3.5 h-3.5" />
           </Link>
-          <Link to="/about-ratings" className="inline-flex items-center gap-1.5 rounded-xl bg-white/[0.06] border border-white/10 px-4 py-2.5 text-[#DCE8F5] hover:border-[#55C8D9]/40 transition-colors">
+          <Link to="/about-ratings" className="inline-flex items-center gap-1.5 rounded-xl bg-white/[0.06] border border-white/10 px-4 py-2.5 text-[#DCE8F5] hover:border-[#D6AE63]/40 transition-colors">
             <span>{ar ? 'حول التقييم' : 'About ratings'}</span>
             <Crumb className="w-3.5 h-3.5" />
           </Link>
-          <Link to={`/generations/${GENERATIONS[GENERATIONS.length - 1]?.number}`} className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500/12 border border-emerald-400/25 px-4 py-2.5 text-emerald-300 hover:bg-emerald-500/20 transition-colors">
+          <Link to={`/generations/${GENERATIONS[GENERATIONS.length - 1]?.number}`} className="inline-flex items-center gap-1.5 rounded-xl bg-[#D6AE63]/12 border border-[#D6AE63]/25 text-[#F0D9A0] hover:bg-[#D6AE63]/20 transition-colors">
             <span>{ar ? 'أحدث جيل' : 'Latest generation'}</span>
             <Crumb className="w-3.5 h-3.5" />
           </Link>
@@ -846,7 +840,7 @@ export default function SectionHub() {
           {Object.entries(TITLES).map(([k, v]) => (
             <Link key={k} to={`/sections/${k}`} className={`${cardCls} flex items-center justify-between gap-2`}>
               <span className="text-[#F2F6FB] font-semibold text-sm">{ar ? v.ar : v.en}</span>
-              <Crumb className="w-4 h-4 text-[#55C8D9] shrink-0" />
+              <Crumb className="w-4 h-4 text-[#D6AE63] shrink-0" />
             </Link>
           ))}
         </div>
