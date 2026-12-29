@@ -1,18 +1,24 @@
 import { Link, useParams } from 'react-router-dom';
 import {
+  AlertTriangle,
   ArrowLeft,
   ArrowRight,
   Calendar,
   ChevronLeft,
   ChevronRight,
+  ClipboardList,
   Compass,
   Gift,
   Info,
   Layers,
   Lightbulb,
+  Play,
   ShieldCheck,
   Sparkles,
   Target,
+  TrendingUp,
+  Users,
+  CheckCircle2,
 } from 'lucide-react';
 import Layout from '../components/layout/Layout';
 import GameImage from '../components/ui/GameImage';
@@ -38,6 +44,13 @@ const VERIFICATION_META: Record<string, { ar: string; en: string; tone: 'emerald
   'version-dependent': { ar: 'يعتمد على الإصدار', en: 'Version-Dependent', tone: 'amber' },
   'state-age-dependent': { ar: 'يعتمد على عمر المقاطعة', en: 'State-Age Dependent', tone: 'amber' },
   unverified: { ar: 'غير مؤكد', en: 'Unverified', tone: 'slate' },
+};
+
+const TIER_LABELS: Record<string, { ar: string; en: string; tone: 'cyan' | 'gold' | 'emerald' | 'amber' | 'slate' }> = {
+  newPlayer: { ar: 'لاعبين جدد', en: 'New Players', tone: 'emerald' },
+  midGame: { ar: 'مرحلة متوسطة', en: 'Mid-Game', tone: 'cyan' },
+  advanced: { ar: 'لاعبين متقدمين', en: 'Advanced Players', tone: 'amber' },
+  allianceLeader: { ar: 'قادة التحالف', en: 'Alliance Leaders', tone: 'gold' },
 };
 
 export default function EventPage() {
@@ -116,6 +129,7 @@ export default function EventPage() {
 
   const descriptionText = ar ? event.descriptionAr : (event.description || lib?.descriptionEn || event.descriptionAr);
   const verification = VERIFICATION_META[event.verificationStatus ?? 'unverified'];
+  const strategy = typeof event.strategy === 'string' ? undefined : event.strategy;
   const strategyText = ar
     ? (typeof event.strategy === 'string' ? event.strategy : event.strategy?.f2pAr ?? '')
     : (typeof event.strategy === 'string' ? event.strategy : event.strategy?.f2p ?? '');
@@ -124,6 +138,17 @@ export default function EventPage() {
     : (event.rewards?.length ? event.rewards : (event.rewardsAr ?? []));
   const titlePrimary = ar ? event.nameAr : event.name;
   const titleSecondary = ar ? event.name : event.nameAr;
+
+  const stratSummary = event.strategySummary;
+  const prepText = ar ? strategy?.preparationAr : strategy?.preparation;
+  const duringText = ar ? strategy?.duringEventAr : strategy?.duringEvent;
+  const afterText = ar ? strategy?.afterEventAr : strategy?.afterEvent;
+  const communityText = ar ? strategy?.communityStrategyAr : strategy?.communityStrategy;
+  const prog = strategy?.progressionStrategies;
+  const mistakes = ar ? strategy?.commonMistakesAr : strategy?.commonMistakes;
+  const f2pText = ar ? strategy?.f2pAr : strategy?.f2p;
+  const midText = ar ? strategy?.midAr : strategy?.mid;
+  const compText = ar ? strategy?.competitiveAr : strategy?.competitive;
 
   return (
     <Layout>
@@ -193,6 +218,64 @@ export default function EventPage() {
             </div>
           </div>
 
+          {stratSummary && (
+            <div className="mt-6 pt-4 border-t border-white/[0.08]">
+              <div className="flex items-center gap-2.5 mb-3">
+                <span className="w-9 h-9 rounded-xl bg-[#55C8D9]/12 border border-[#55C8D9]/25 text-[#55C8D9] flex items-center justify-center shrink-0">
+                  <Target className="w-4 h-4" />
+                </span>
+                <h2 className="font-heading font-bold text-lg text-[#F2F6FB]">
+                  {ar ? 'ملخص الاستراتيجية' : 'Strategy Summary'}
+                </h2>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="rounded-xl bg-[#070C16]/60 border border-white/[0.06] p-3">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#55C8D9] mb-1">
+                    {ar ? 'نوع الفعالية' : 'Event Type'}
+                  </p>
+                  <p className="text-sm text-[#C8D5E6] leading-relaxed">{ar ? stratSummary.eventType.ar : stratSummary.eventType.en}</p>
+                </div>
+                <div className="rounded-xl bg-[#070C16]/60 border border-white/[0.06] p-3">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#55C8D9] mb-1">
+                    {ar ? 'الهدف الرئيسي' : 'Main Objective'}
+                  </p>
+                  <p className="text-sm text-[#C8D5E6] leading-relaxed">{ar ? stratSummary.mainObjective.ar : stratSummary.mainObjective.en}</p>
+                </div>
+                <div className="rounded-xl bg-[#070C16]/60 border border-white/[0.06] p-3 sm:col-span-2">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#55C8D9] mb-1">
+                    {ar ? 'أولوية التحضير' : 'Preparation Priority'}
+                  </p>
+                  <p className="text-sm text-[#C8D5E6] leading-relaxed">{ar ? stratSummary.preparationPriority.ar : stratSummary.preparationPriority.en}</p>
+                </div>
+                <div className="rounded-xl bg-[#070C16]/60 border border-white/[0.06] p-3 sm:col-span-2">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#55C8D9] mb-1">
+                    {ar ? 'استراتيجية المشاركة' : 'Participation Strategy'}
+                  </p>
+                  <p className="text-sm text-[#C8D5E6] leading-relaxed">{ar ? stratSummary.participationStrategy.ar : stratSummary.participationStrategy.en}</p>
+                </div>
+                <div className="rounded-xl bg-[#070C16]/60 border border-white/[0.06] p-3 sm:col-span-2">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#55C8D9] mb-1">
+                    {ar ? 'تركيز المكافآت' : 'Main Reward Focus'}
+                  </p>
+                  <p className="text-sm text-[#C8D5E6] leading-relaxed">{ar ? stratSummary.mainRewardFocus.ar : stratSummary.mainRewardFocus.en}</p>
+                </div>
+                {stratSummary.importantWarning && (
+                  <div className="rounded-xl bg-[#7A2E2E]/20 border border-[#7A2E2E]/35 p-3 sm:col-span-2">
+                    <div className="flex items-start gap-2">
+                      <AlertTriangle className="w-4 h-4 text-[#F28C8C] shrink-0 mt-0.5" />
+                      <div>
+                        <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#F28C8C] mb-1">
+                          {ar ? 'تنبيه مهم' : 'Important Warning'}
+                        </p>
+                        <p className="text-sm text-[#C8D5E6] leading-relaxed">{ar ? stratSummary.importantWarning.ar : stratSummary.importantWarning.en}</p>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
           <div className="mt-6 pt-4 border-t border-white/[0.08]">
             <div className="flex items-center gap-2 mb-2">
               <ShieldCheck className="w-3 h-3 text-[#55C8D9] shrink-0" />
@@ -215,52 +298,196 @@ export default function EventPage() {
         </ArcticCard>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-5">
-          {strategyText && (
+          {prepText && (
             <ArcticCard variant="cyan" className="p-5 md:p-6">
               <div className="flex items-center gap-2.5 mb-3">
                 <span className="w-9 h-9 rounded-xl bg-[#55C8D9]/12 border border-[#55C8D9]/25 text-[#55C8D9] flex items-center justify-center shrink-0">
-                  <Target className="w-4 h-4" />
+                  <ClipboardList className="w-4 h-4" />
                 </span>
                 <h2 className="font-heading font-bold text-lg text-[#F2F6FB]">
-                  {ar ? 'الاستراتيجية' : 'Strategy'}
+                  {ar ? 'قبل الفعالية' : 'Before the Event'}
                 </h2>
               </div>
-              <p className="text-sm text-[#C8D5E6] leading-relaxed">{strategyText}</p>
+              <p className="text-sm text-[#C8D5E6] leading-relaxed">{prepText}</p>
             </ArcticCard>
           )}
 
-          {rewardsList.length > 0 && (
-            <ArcticCard variant="subtle" className="p-5 md:p-6">
+          {duringText && (
+            <ArcticCard variant="cyan" className="p-5 md:p-6">
               <div className="flex items-center gap-2.5 mb-3">
-                <span className="w-9 h-9 rounded-xl bg-[#D6AE63]/12 border border-[#D6AE63]/25 text-[#EED9A3] flex items-center justify-center shrink-0">
-                  <Gift className="w-4 h-4" />
+                <span className="w-9 h-9 rounded-xl bg-[#55C8D9]/12 border border-[#55C8D9]/25 text-[#55C8D9] flex items-center justify-center shrink-0">
+                  <Play className="w-4 h-4" />
                 </span>
                 <h2 className="font-heading font-bold text-lg text-[#F2F6FB]">
-                  {ar ? 'المكافآت' : 'Rewards'}
+                  {ar ? 'أثناء الفعالية' : 'During the Event'}
                 </h2>
               </div>
-              <div className="flex flex-wrap gap-2">
-                {rewardsList.map((rw, i) => {
-                  const isUnverified = rw.verificationStatus === 'unverified';
-                  return (
-                    <ActionBadge
-                      key={i}
-                      tone={isUnverified ? 'slate' : 'gold'}
-                    >
-                      <Sparkles className="w-3 h-3" />
-                      <span>{ar ? rw.itemAr : rw.item}</span>
-                      {isUnverified && (
-                        <span className="ml-1 text-[9px] font-bold text-[#93A5BD]">
-                          {ar ? 'غير مؤكد' : 'Unverified'}
-                        </span>
-                      )}
-                    </ActionBadge>
-                  );
-                })}
+              <p className="text-sm text-[#C8D5E6] leading-relaxed">{duringText}</p>
+            </ArcticCard>
+          )}
+
+          {afterText && (
+            <ArcticCard variant="subtle" className="p-5 md:p-6">
+              <div className="flex items-center gap-2.5 mb-3">
+                <span className="w-9 h-9 rounded-xl bg-emerald-500/12 border border-emerald-400/25 text-emerald-300 flex items-center justify-center shrink-0">
+                  <CheckCircle2 className="w-4 h-4" />
+                </span>
+                <h2 className="font-heading font-bold text-lg text-[#F2F6FB]">
+                  {ar ? 'بعد الفعالية' : 'After the Event'}
+                </h2>
               </div>
+              <p className="text-sm text-[#C8D5E6] leading-relaxed">{afterText}</p>
+            </ArcticCard>
+          )}
+
+          {communityText && (
+            <ArcticCard variant="subtle" className="p-5 md:p-6">
+              <div className="flex items-center gap-2.5 mb-3">
+                <span className="w-9 h-9 rounded-xl bg-violet-500/12 border border-violet-400/25 text-violet-300 flex items-center justify-center shrink-0">
+                  <Users className="w-4 h-4" />
+                </span>
+                <h2 className="font-heading font-bold text-lg text-[#F2F6FB]">
+                  {ar ? 'استراتيجيات المجتمع' : 'Community Strategy'}
+                </h2>
+              </div>
+              <p className="text-sm text-[#C8D5E6] leading-relaxed">{communityText}</p>
             </ArcticCard>
           )}
         </div>
+
+        {mistakes && mistakes.length > 0 && (
+          <section>
+            <SectionHeading
+              kicker={ar ? 'تجنب هذه الأخطاء' : 'Avoid These Mistakes'}
+              title={ar ? 'الأخطاء الشائعة' : 'Common Mistakes'}
+              trailing={
+                <ActionBadge tone="slate">
+                  <AlertTriangle className="w-3 h-3" />
+                  <span>{ar ? 'نصائح مجتمعية' : 'Community tips'}</span>
+                </ActionBadge>
+              }
+            />
+            <ArcticCard className="p-5 md:p-6">
+              <ul className="space-y-2.5 text-[13px] md:text-sm text-[#C8D5E6] leading-relaxed">
+                {mistakes.map((mistake, i) => (
+                  <li key={i} className="flex items-start gap-2.5 rounded-xl bg-[#070C16]/65 border border-white/[0.06] px-3.5 py-2.5">
+                    <AlertTriangle className="mt-1 w-4 h-4 text-[#F28C8C]/70 shrink-0" aria-hidden />
+                    <span>{mistake}</span>
+                  </li>
+                ))}
+              </ul>
+            </ArcticCard>
+          </section>
+        )}
+
+        {(f2pText || midText || compText || prog) && (
+          <section>
+            <SectionHeading
+              kicker={ar ? 'حسب مرحلة الحساب' : 'By Account Stage'}
+              title={ar ? 'نصائح حسب تقدم اللاعب' : 'Player Progression Advice'}
+            />
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              {f2pText && (
+                <ArcticCard variant="default" className="p-4 md:p-5">
+                  <div className="flex items-center gap-2 mb-2">
+                    <span className="w-8 h-8 rounded-xl bg-emerald-500/12 border border-emerald-400/25 text-emerald-300 flex items-center justify-center shrink-0">
+                      <TrendingUp className="w-3.5 h-3.5" />
+                    </span>
+                    <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-emerald-300">
+                      {ar ? TIER_LABELS.newPlayer.ar : TIER_LABELS.newPlayer.en}
+                    </span>
+                  </div>
+                  <p className="text-sm text-[#C8D5E6] leading-relaxed">{f2pText}</p>
+                </ArcticCard>
+              )}
+              {midText && (
+                <ArcticCard variant="default" className="p-4 md:p-5">
+                  <div className="flex items-center gap-2 mb-2">
+                    <span className="w-8 h-8 rounded-xl bg-[#55C8D9]/12 border border-[#55C8D9]/25 text-[#55C8D9] flex items-center justify-center shrink-0">
+                      <TrendingUp className="w-3.5 h-3.5" />
+                    </span>
+                    <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#55C8D9]">
+                      {ar ? TIER_LABELS.midGame.ar : TIER_LABELS.midGame.en}
+                    </span>
+                  </div>
+                  <p className="text-sm text-[#C8D5E6] leading-relaxed">{midText}</p>
+                </ArcticCard>
+              )}
+              {compText && (
+                <ArcticCard variant="default" className="p-4 md:p-5">
+                  <div className="flex items-center gap-2 mb-2">
+                    <span className="w-8 h-8 rounded-xl bg-amber-500/12 border border-amber-400/25 text-amber-300 flex items-center justify-center shrink-0">
+                      <TrendingUp className="w-3.5 h-3.5" />
+                    </span>
+                    <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-amber-300">
+                      {ar ? TIER_LABELS.advanced.ar : TIER_LABELS.advanced.en}
+                    </span>
+                  </div>
+                  <p className="text-sm text-[#C8D5E6] leading-relaxed">{compText}</p>
+                </ArcticCard>
+              )}
+              {prog?.allianceLeader && (
+                <ArcticCard variant="default" className="p-4 md:p-5">
+                  <div className="flex items-center gap-2 mb-2">
+                    <span className="w-8 h-8 rounded-xl bg-[#D6AE63]/14 border border-[#D6AE63]/35 text-[#EED9A3] flex items-center justify-center shrink-0">
+                      <Users className="w-3.5 h-3.5" />
+                    </span>
+                    <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#EED9A3]">
+                      {ar ? TIER_LABELS.allianceLeader.ar : TIER_LABELS.allianceLeader.en}
+                    </span>
+                  </div>
+                  <p className="text-sm text-[#C8D5E6] leading-relaxed">{ar ? prog.allianceLeader.ar : prog.allianceLeader.en}</p>
+                </ArcticCard>
+              )}
+            </div>
+          </section>
+        )}
+
+        {strategyText && (
+          <ArcticCard variant="cyan" className="p-5 md:p-6">
+            <div className="flex items-center gap-2.5 mb-3">
+              <span className="w-9 h-9 rounded-xl bg-[#55C8D9]/12 border border-[#55C8D9]/25 text-[#55C8D9] flex items-center justify-center shrink-0">
+                <Target className="w-4 h-4" />
+              </span>
+              <h2 className="font-heading font-bold text-lg text-[#F2F6FB]">
+                {ar ? 'الاستراتيجية العامة' : 'General Strategy'}
+              </h2>
+            </div>
+            <p className="text-sm text-[#C8D5E6] leading-relaxed">{strategyText}</p>
+          </ArcticCard>
+        )}
+
+        {rewardsList.length > 0 && (
+          <ArcticCard variant="subtle" className="p-5 md:p-6">
+            <div className="flex items-center gap-2.5 mb-3">
+              <span className="w-9 h-9 rounded-xl bg-[#D6AE63]/12 border border-[#D6AE63]/25 text-[#EED9A3] flex items-center justify-center shrink-0">
+                <Gift className="w-4 h-4" />
+              </span>
+              <h2 className="font-heading font-bold text-lg text-[#F2F6FB]">
+                {ar ? 'المكافآت' : 'Rewards'}
+              </h2>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {rewardsList.map((rw, i) => {
+                const isUnverified = rw.verificationStatus === 'unverified';
+                return (
+                  <ActionBadge
+                    key={i}
+                    tone={isUnverified ? 'slate' : 'gold'}
+                  >
+                    <Sparkles className="w-3 h-3" />
+                    <span>{ar ? rw.itemAr : rw.item}</span>
+                    {isUnverified && (
+                      <span className="ml-1 text-[9px] font-bold text-[#93A5BD]">
+                        {ar ? 'غير مؤكد' : 'Unverified'}
+                      </span>
+                    )}
+                  </ActionBadge>
+                );
+              })}
+            </div>
+          </ArcticCard>
+        )}
 
         {event.tipsAr.length > 0 && (
           <section>

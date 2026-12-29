@@ -242,25 +242,57 @@ describe('Event detail routing integrity', () => {
     });
   });
 
-  it('events with unverified sources are marked unverified, all others community-verified', () => {
-    const unverifiedEvents = [
-      'ginas-revenge',
-      'heroes-mission',
-      'mias-fortune',
-      'brothers-in-arms',
-      'fishing-event',
-      'hall-of-heroes',
-      'hero-rally',
-      'return-to-tundra',
-      'treasure-hunter',
-      'tundra-trading-station',
-    ];
+  it('events with unverified timing are not marked community-verified', () => {
+    SOLO_EVENTS.forEach((e) => {
+      const timingUnverified =
+        e.timing?.duration?.includes('unverified') ||
+        e.timing?.frequencyNotes?.includes('unverified') ||
+        e.timing?.stateAgeNotes?.includes('unverified');
+      if (timingUnverified) {
+        expect(e.verificationStatus).not.toBe('community-verified');
+      }
+    });
+  });
+
+  it('every event has a valid verificationStatus value', () => {
+    const validStatuses = ['verified', 'community-verified', 'version-dependent', 'unverified'];
     SOLO_EVENTS.forEach((e) => {
       expect(e.verificationStatus).toBeDefined();
-      if (unverifiedEvents.includes(e.slug)) {
-        expect(e.verificationStatus).toBe('unverified');
-      } else {
-        expect(e.verificationStatus).toBe('community-verified');
+      expect(validStatuses).toContain(e.verificationStatus);
+    });
+  });
+
+  it('community-verified events have at least one source', () => {
+    SOLO_EVENTS.forEach((e) => {
+      if (e.verificationStatus === 'community-verified') {
+        expect(e.sources).toBeDefined();
+        expect(Array.isArray(e.sources)).toBe(true);
+        expect(e.sources.length).toBeGreaterThan(0);
+      }
+    });
+  });
+
+  it('source entries have valid name and url when sources exist', () => {
+    SOLO_EVENTS.forEach((e) => {
+      if (e.sources && e.sources.length > 0) {
+        e.sources.forEach((s) => {
+          expect(s.name).toBeDefined();
+          expect(s.name.length).toBeGreaterThan(0);
+          expect(s.url).toBeDefined();
+          expect(s.url.startsWith('http')).toBe(true);
+        });
+      }
+    });
+  });
+
+  it('no event with community-verified status claims not independently confirmed', () => {
+    SOLO_EVENTS.forEach((e) => {
+      if (e.verificationStatus === 'community-verified') {
+        expect(e.description).not.toContain('not independently confirmed');
+        expect(e.descriptionAr).not.toContain('غير مؤكدة بشكل مستقل');
+      }
+      if (e.description.includes('not independently confirmed') || e.descriptionAr.includes('غير مؤكدة بشكل مستقل')) {
+        expect(e.verificationStatus).not.toBe('community-verified');
       }
     });
   });

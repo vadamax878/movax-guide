@@ -159,6 +159,18 @@ export interface EventStrategy {
   preparationAr: string;
   commonMistakes: string[];
   commonMistakesAr: string[];
+  duringEvent?: string;
+  duringEventAr?: string;
+  afterEvent?: string;
+  afterEventAr?: string;
+  communityStrategy?: string;
+  communityStrategyAr?: string;
+  progressionStrategies?: {
+    newPlayer?: { en: string; ar: string };
+    midGame?: { en: string; ar: string };
+    advanced?: { en: string; ar: string };
+    allianceLeader?: { en: string; ar: string };
+  };
 }
 
 export interface EventTiming {
@@ -199,6 +211,14 @@ export interface Event {
   sources?: EventSource[];
   tipsAr: string[];
   relatedGenerations?: GenerationNumber[];
+  strategySummary?: {
+    eventType: { en: string; ar: string };
+    mainObjective: { en: string; ar: string };
+    preparationPriority: { en: string; ar: string };
+    participationStrategy: { en: string; ar: string };
+    mainRewardFocus: { en: string; ar: string };
+    importantWarning?: { en: string; ar: string };
+  };
 }
 
 export interface CombatPlan {

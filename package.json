@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "gallery": "vite --config vite.gallery.config.ts",
     "build": "vite build",
     "seed:registry": "node scripts/build-registry-seed.mjs",
     "collect:json": "node scripts/collectors/json-collector.mjs",
